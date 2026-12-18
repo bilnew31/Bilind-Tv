@@ -1,0 +1,14 @@
+# Logos
+- rudaw: OK https://i.imgur.com/Zo3IWOn.png
+- k24: OK https://i.imgur.com/9QWs2ms.png
+- kurdsatnews: OK https://i.imgur.com/F3XRwkt.png
+- kurdistantv: OK https://i.imgur.com/mjQptpc.png
+- kurdsat: OK https://i.imgur.com/UAbSwYA.png
+- waar: OK https://i.imgur.com/rK0y02d.png
+- zagros: OK https://i.imgur.com/9Mspf32.png
+- kurdchannel: OK https://i.imgur.com/xPwzad9.png
+- iraqiakurdi: OK https://gateway.esite-lab.com/file-storage/api/v1/public/uploads/2025/3/8/7a8a2548d8e5850e87066d2e573796189.png
+- payam: OK https://i.imgur.com/qySEibb.png
+- mixkurdy: OK https://i.imgur.com/WHeH5i7.png
+- avar: OK https://i.imgur.com/JazFBkW.jpeg
+- nrtsport: FAILED https://mixmedia.tv/wp-content/uploads/2022/08/nrt-sport.png
