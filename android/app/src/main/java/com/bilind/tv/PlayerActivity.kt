@@ -84,19 +84,24 @@ class PlayerActivity : AppCompatActivity() {
                     if (state == Player.STATE_READY) error.visibility = View.GONE
                 }
                 override fun onPlayerError(e: PlaybackException) {
-                    // پەخشا ڕاستەوخۆ پشت کەفت: ئێکسەر بزڤڕە بۆ دەمێ نوکە
-                    if (e.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
-                        p.seekToDefaultPosition(); p.prepare(); return
-                    }
                     loading.visibility = View.GONE
+                    // پەخشا ڕاستەوخۆ پاش کەفت: ئێکسەر دزڤڕیتە دەمێ نوکە
+                    if (e.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                        player?.seekToDefaultPosition(); player?.prepare(); return
+                    }
                     var cause: Throwable? = e.cause
-                    var code = 0
+                    var http = 0
                     while (cause != null) {
-                        if (cause is HttpDataSource.InvalidResponseCodeException) { code = cause.responseCode; break }
+                        if (cause is HttpDataSource.InvalidResponseCodeException) { http = cause.responseCode; break }
                         cause = cause.cause
                     }
-                    error.text = getString(R.string.stream_offline) + "\n\n(" + e.errorCodeName.removePrefix("ERROR_CODE_") + (if (code > 0) " · $code" else "") + ")"
+                    val offline = http == 404 || http == 403 || http == 410 ||
+                        e.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
+                        e.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT
+                    error.text = if (offline) getString(R.string.stream_offline)
+                        else getString(R.string.stream_error) + "\n\n(" + e.errorCodeName + (if (http > 0) " · HTTP $http" else "") + ")"
                     error.visibility = View.VISIBLE
+                    // پشتی ١٥ چرکەیان ب خۆ دیسا تاقی دکەت
                     scheduleRetry()
                 }
             })
