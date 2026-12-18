@@ -1,21 +1,21 @@
-# Channel check – 2026-12-18 19:54 UTC
+# Channel check – 2026-12-18 19:55 UTC
 
 ## Our channels.json
 | status | first line | name | url |
 |---|---|---|---|
-| 200 | <!doctype html> | Rudaw – ڕووداو | https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8 |
+| 200 | #EXTM3U | Rudaw – ڕووداو | https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8 |
+| 200 | #EXTM3U | Kurdistan 24 – کوردستان ٢٤ | https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8 |
+| 200 | #EXTM3U | Kurdsat News – کوردسات نیوز | https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8 |
 | 200 | #EXTM3U | Kurdistan TV – کوردستان تیڤی | https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8 |
-| 200 | <!doctype html> | Speda TV – سپێدە | https://svs.itworkscdn.net/spedalivestream/speda.smil/playlist.m3u8 |
-| 400 | <HTML><HEAD> | Kurdistan 24 – کوردستان ٢٤ | https://k24live-lh.akamaihd.net/i/k24live_1@507731/master.m3u8 |
-| 404 | 404 page not found | NRT 1 | https://media.streambrothers.com:1936/8022/8022/playlist.m3u8 |
-| 404 | <h1>404</h1>Publish point does | AVA Media – ئاڤا میدیا | https://hlspackager.akamaized.net/live/DB/AVA_NEWS/HLS/AVA_NEWS.m3u8 |
-| 000 |  | Kurdmax – کوردماکس | https://60a27a8298e40.streamlock.net/kurdmax/kurdmax/playlist.m3u8 |
-| 000 |  | Waar TV – وار تیڤی | https://stream.waarmedia.com/live/waartv/playlist.m3u8 |
-| 000 |  | Badinan TV – بادینان تیڤی | https://593b04c4c5670.streamlock.net/badinan/badinan/playlist.m3u8 |
-| 000 |  | Duhok TV – دهۆک تیڤی | https://stream.duhoktv.net/live/duhoktv/playlist.m3u8 |
-| 000 |  | Payam TV – پەیام | https://live.payam.tv/live/payam/playlist.m3u8 |
-| 000 |  | Kurdmax Show | https://60a27a8298e40.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8 |
-| 404 |  | Pelistank – پێلستانک | https://5a3ed7a72ed4b.streamlock.net/pelistank/pelistank/playlist.m3u8 |
+| 200 | #EXTM3U | Kurdsat – کوردسات | https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8 |
+| 200 | #EXTM3U | Waar TV – وار تیڤی | https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8 |
+| 200 | #EXTM3U | Zagros TV – زاگرۆس | https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8 |
+| 200 | #EXTM3U | Kurd Channel – کورد چەناڵ | https://kurdchhls.wns.live/hls/stream.m3u8 |
+| 200 | #EXTM3U | Al Iraqia Kurdi – عیراقیە کوردی | https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8 |
+| 200 | #EXTM3U | Payam TV – پەیام | https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8 |
+| 200 | #EXTM3U | Mix Kurdy – میکس کوردی | https://avr.host247.net/live/Mix-kurdy/playlist.m3u8 |
+| 200 | #EXTM3U | Avar TV – ئاڤار | https://avr.host247.net/live/AvarTv/playlist.m3u8 |
+| 200 | #EXTM3U | NRT Sport | https://andam.uk/ytlive/nrtsport/index.m3u8 |
 
 ## iptv-org (Iraq list) – Kurdish candidates
 | status | name | url |
