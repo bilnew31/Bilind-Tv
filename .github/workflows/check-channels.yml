@@ -22,13 +22,20 @@ jobs:
           echo "# Channel check – $(date -u '+%Y-%m-%d %H:%M UTC')" > $out
           echo "" >> $out
           echo "## Our channels.json" >> $out
-          echo "| status | first line | name | url |" >> $out
+          echo "| status (playlist / stream) | first line | name | url |" >> $out
           echo "|---|---|---|---|" >> $out
           jq -r '.channels[] | [.name, .url] | @tsv' web/channels.json | while IFS=$'\t' read -r name url; do
             body=$(curl -s -L -A "$UA" -m 15 -w '\n__CODE__%{http_code}' "$url" || true)
             code=$(echo "$body" | sed -n 's/^__CODE__//p')
             first=$(echo "$body" | head -1 | tr -d '\r|' | cut -c1-30)
-            echo "| $code | $first | $name | $url |" >> $out
+            # ئاستێ دووێ: پشکنینا یەکەم variant/chunklist
+            sub=$(echo "$body" | grep -v '^#' | grep -v '^__CODE__' | grep -v '^$' | head -1 | tr -d '\r')
+            subcode="-"
+            if [ -n "$sub" ]; then
+              case "$sub" in http*) suburl="$sub";; *) suburl="${url%/*}/$sub";; esac
+              subcode=$(curl -s -o /dev/null -L -A "$UA" -m 15 -w '%{http_code}' "$suburl" || true)
+            fi
+            echo "| $code / $subcode | $first | $name | $url |" >> $out
           done
 
           echo "" >> $out
