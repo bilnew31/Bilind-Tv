@@ -127,35 +127,35 @@
       "id": "channel8",
       "name": "Channel 8 – کەناڵ ٨",
       "category": "news",
-      "logo": "",
+      "logo": "logos/channel8.png",
       "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"
     },
     {
       "id": "trtkurdi",
       "name": "TRT Kurdî",
       "category": "general",
-      "logo": "",
+      "logo": "logos/trtkurdi.png",
       "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8"
     },
     {
       "id": "cira",
       "name": "Çira TV – چرا",
       "category": "general",
-      "logo": "",
+      "logo": "logos/cira.png",
       "url": "https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8"
     },
     {
       "id": "komala",
       "name": "Komala TV – کۆمەڵە",
       "category": "general",
-      "logo": "",
+      "logo": "logos/komala.png",
       "url": "https://komhls.wns.live/hls/stream.m3u8"
     },
     {
       "id": "sercem",
       "name": "Sercem TV",
       "category": "general",
-      "logo": "",
+      "logo": "logos/sercem.png",
       "url": "https://canli.sercemtv.com.tr/hls/0/stream.m3u8"
     },
     {
@@ -169,28 +169,28 @@
       "id": "eman",
       "name": "Eman TV – ئیمان",
       "category": "religion",
-      "logo": "",
+      "logo": "logos/eman.png",
       "url": "https://avr.host247.net/live/emantv/playlist.m3u8"
     },
     {
       "id": "farmoda",
       "name": "Farmoda TV – فەرموودە",
       "category": "religion",
-      "logo": "",
+      "logo": "logos/farmoda.png",
       "url": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8"
     },
     {
       "id": "amozhgary",
       "name": "Amozhgary TV – ئامۆژگاری",
       "category": "religion",
-      "logo": "",
+      "logo": "logos/amozhgary.png",
       "url": "https://app-live.org/live/3268334b/index.m3u8"
     },
     {
       "id": "medmuzik",
       "name": "Med Muzîk",
       "category": "art",
-      "logo": "",
+      "logo": "logos/medmuzik.png",
       "url": "http://54.36.110.140/live3/live3.m3u8"
     },
     {
@@ -204,14 +204,14 @@
       "id": "zarok",
       "name": "Zarok TV – زارۆک",
       "category": "kids",
-      "logo": "",
+      "logo": "logos/zarok.png",
       "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8"
     },
     {
       "id": "afarin",
       "name": "Afarin TV – ئافەرین",
       "category": "kids",
-      "logo": "",
+      "logo": "logos/afarin.png",
       "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"
     }
   ],
