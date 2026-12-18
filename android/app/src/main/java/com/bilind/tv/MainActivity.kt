@@ -66,6 +66,17 @@ class MainActivity : AppCompatActivity() {
             applyFilter()
             grid.post { grid.getChildAt(0)?.requestFocus() }
         }
+
+        findViewById<TextView>(R.id.version).text = "v${BuildConfig.VERSION_NAME} · ${BuildConfig.VERSION_CODE}"
+        lifecycleScope.launch {
+            val latest = UpdateChecker.latestBuild()
+            if (latest > BuildConfig.VERSION_CODE) {
+                findViewById<TextView>(R.id.update).apply {
+                    text = getString(R.string.update_available)
+                    visibility = View.VISIBLE
+                }
+            }
+        }
     }
 
     private fun buildCategories() {

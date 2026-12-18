@@ -11,10 +11,12 @@ android {
         applicationId = "com.bilind.tv"
         minSdk = 23          // Android 6+ (موبایل و تیڤی)
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.3"
+        // ژمارەیا وەشانێ ژ GitHub (run number) دهێت، دا ئەپ بزانیت کەنگی نووکرن هەیە
+        versionCode = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
+        versionName = "1.4"
 
         // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
+        buildConfigField("String", "UPDATE_API", "\"https://api.github.com/repos/bilnew31/Bilind-Tv/releases/latest\"")
         buildConfigField("String", "CHANNELS_URL", "\"https://YOUR-SITE.netlify.app/channels.json\"")
     }
 

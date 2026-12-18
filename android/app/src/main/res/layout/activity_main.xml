@@ -54,6 +54,18 @@
     </HorizontalScrollView>
 
     <TextView
+        android:id="@+id/update"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@color/accent2"
+        android:padding="10dp"
+        android:textColor="#0B1020"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
         android:id="@+id/note"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -90,5 +102,14 @@
             android:text="@string/empty"
             android:textColor="@color/mute"
             android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="6dp"
+            android:textColor="@color/mute"
+            android:textSize="12sp" />
     </FrameLayout>
 </LinearLayout>
