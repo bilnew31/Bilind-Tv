@@ -76,6 +76,18 @@ textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:
 </section>
 
 <section>
+  <h2>جهێ ڕیکلامێ (Promos)</h2>
+  <p style="color:var(--mute);font-size:14px">وێنە: 1280×400 پیکسل (PNG/JPG). فایلی بکە د فۆلدەرێ <b>promos</b> دا و ناڤێ وی بنڤیسە، وەک <code>promos/shop.png</code>.</p>
+  <div class="row">
+    <label>وێنە<input id="pimg" placeholder="promos/shop.png" dir="ltr"></label>
+    <label>ناڤێ ڕیکلامدەری<input id="ptitle"></label>
+    <label>حەتا ڕێکەفتا (نە پێدڤییە)<input id="puntil" type="date"></label>
+  </div>
+  <div class="btns"><button class="b p" id="padd" type="button">زێدەکرنا ڕیکلامێ</button></div>
+  <div class="scroll"><table><thead><tr><th>وێنە</th><th>ڕیکلامدەر</th><th>حەتا</th><th></th></tr></thead><tbody id="ptb"></tbody></table></div>
+</section>
+
+<section>
   <h2>بەلاڤکرن (Publish)</h2>
   <p>پشتی گوهۆڕینان، فایلێ <b>channels.json</b> دابەزینە و ل جهێ هۆستینگێ ل جهێ فایلێ کەڤن دانە. ئەپێ ماڵپەڕی و ئەپێ ئەندرۆیدێ هەردوو دێ ب خۆ لیستا نوی وەرگرن.</p>
   <div class="btns">
@@ -124,6 +136,9 @@ function render(){
       <button class="b" data-edit="${esc(c.id)}">دەستکاری</button>
       <button class="b" data-del="${esc(c.id)}">ژێبرن</button>
     </td></tr>`).join('');
+  data.promos = data.promos || [];
+  $('#ptb').innerHTML = data.promos.map(p=>`<tr><td class="u">${esc(p.image)}</td><td>${esc(p.title)}</td><td>${esc(p.until||'—')}</td>
+    <td><button class="b" data-pdel="${esc(p.id)}">ژێبرن</button></td></tr>`).join('');
   $('#cats').textContent = 'پۆل: ' + data.categories.map(c=>c.name).join(' · ');
   $('#json').value = JSON.stringify(data, null, 2);
 }
@@ -165,6 +180,14 @@ document.addEventListener('click', e => {
   if(t.dataset.up){ const i=+t.dataset.up; if(i>0){ const a=data.channels; [a[i-1],a[i]]=[a[i],a[i-1]]; saveDraft(); } }
 });
 
+$('#padd').onclick = () => {
+  const img=$('#pimg').value.trim(); if(!img) return toast('ناڤێ وێنەی بنڤیسە');
+  data.promos = data.promos || [];
+  data.promos.push({id:'p-'+Date.now().toString(36), image:img, title:$('#ptitle').value.trim(), until:$('#puntil').value});
+  $('#pimg').value=''; $('#ptitle').value=''; $('#puntil').value=''; saveDraft(); toast('ڕیکلام هاتە زێدەکرن');
+};
+document.addEventListener('click', e => { const id=e.target.dataset && e.target.dataset.pdel; if(!id) return;
+  data.promos = data.promos.filter(p=>p.id!==id); saveDraft(); toast('ڕیکلام هاتە ژێبرن'); });
 $('#addcat').onclick = () => {
   const n = $('#ncat').value.trim(); if(!n) return;
   data.categories.push({id:'cat-'+Date.now().toString(36), name:n}); $('#ncat').value=''; saveDraft(); toast('پۆل هاتە زێدەکرن');

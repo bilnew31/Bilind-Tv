@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 4,
+  "version": 5,
   "categories": [
     {
       "id": "news",
@@ -122,6 +122,20 @@
       "category": "sport",
       "logo": "",
       "url": "https://andam.uk/ytlive/nrtsport/index.m3u8"
+    }
+  ],
+  "promos": [
+    {
+      "id": "gali",
+      "image": "promos/gali-electronics.png",
+      "title": "Gali Electronics",
+      "until": ""
+    },
+    {
+      "id": "advertise",
+      "image": "promos/advertise-here.png",
+      "title": "ڕیکلاما خۆ ل ڤێرێ دانە",
+      "until": ""
     }
   ]
 }

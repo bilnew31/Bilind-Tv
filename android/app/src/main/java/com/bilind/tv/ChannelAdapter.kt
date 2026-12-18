@@ -50,7 +50,7 @@ class ChannelAdapter(
             h.logo.visibility = View.VISIBLE
             h.letter.visibility = View.GONE
             // لۆگۆ یان ژ ئینتەرنێتێ (https) یان ژ ناڤ ئەپی (logos/…)
-            val src = if (ch.logo.startsWith("https://")) ch.logo else "file:///android_asset/" + ch.logo
+            val src = Media.url(h.itemView.context, ch.logo)
             h.logo.load(src) { crossfade(true) }
         } else {
             h.logo.visibility = View.GONE

@@ -6,6 +6,8 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
+import coil.load
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -64,6 +66,7 @@ class MainActivity : AppCompatActivity() {
             progress.visibility = View.GONE
             buildCategories()
             applyFilter()
+            startPromos()
             grid.post { grid.getChildAt(0)?.requestFocus() }
         }
 
@@ -80,6 +83,61 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    // ---- جهێ ڕیکلامێ: هەر ٨ چرکەیان وێنەیەکێ دی ----
+    private val promoHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var promoIndex = 0
+    private val nextPromo = object : Runnable {
+        override fun run() {
+            val list = data.promos
+            if (list.isEmpty()) return
+            promoIndex = (promoIndex + 1) % list.size
+            showPromo()
+            promoHandler.postDelayed(this, 8000)
+        }
+    }
+
+    private fun startPromos() {
+        val box = findViewById<View>(R.id.promoBox)
+        if (data.promos.isEmpty()) { box.visibility = View.GONE; return }
+        box.visibility = View.VISIBLE
+        // ل سەر تیڤی: نیڤا پانیێ، دا کەنال ژی دیار بن
+        val w = resources.displayMetrics.widthPixels
+        if (Ads.isTv(this)) {
+            box.layoutParams = box.layoutParams.apply { width = (w * 0.62).toInt() }
+        }
+        val dots = findViewById<LinearLayout>(R.id.dots)
+        dots.removeAllViews()
+        val d = resources.displayMetrics.density
+        repeat(data.promos.size) {
+            dots.addView(View(this).apply {
+                layoutParams = LinearLayout.LayoutParams((8 * d).toInt(), (8 * d).toInt()).apply { marginStart = (4 * d).toInt(); marginEnd = (4 * d).toInt() }
+                background = android.graphics.drawable.GradientDrawable().apply { shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(0x88FFFFFF.toInt()) }
+            })
+        }
+        promoIndex = 0
+        showPromo()
+        promoHandler.removeCallbacks(nextPromo)
+        if (data.promos.size > 1) promoHandler.postDelayed(nextPromo, 8000)
+    }
+
+    private fun showPromo() {
+        val p = data.promos.getOrNull(promoIndex) ?: return
+        findViewById<ImageView>(R.id.promo).load(Media.url(this, p.image)) {
+            crossfade(600)
+            transformations(coil.transform.RoundedCornersTransformation(16 * resources.displayMetrics.density))
+        }
+        val dots = findViewById<LinearLayout>(R.id.dots)
+        for (i in 0 until dots.childCount) {
+            (dots.getChildAt(i).background as? android.graphics.drawable.GradientDrawable)
+                ?.setColor(if (i == promoIndex) 0xFFFFB020.toInt() else 0x88FFFFFF.toInt())
+        }
+    }
+
+    override fun onDestroy() {
+        promoHandler.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     private fun buildCategories() {

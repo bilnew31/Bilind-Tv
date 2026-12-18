@@ -13,7 +13,7 @@ android {
         targetSdk = 35
         // ژمارەیا وەشانێ ژ GitHub (run number) دهێت، دا ئەپ بزانیت کەنگی نووکرن هەیە
         versionCode = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
-        versionName = "1.5"
+        versionName = "1.6"
 
         // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
         // ⬇️ AdMob: نوکە ناسنامەیێت تاقیکرنێ یێت Google نە. پشتی ڤەکرنا ئەکاونتێ AdMob، یێت خۆ ل ڤێرێ دانە.
@@ -21,7 +21,7 @@ android {
         buildConfigField("String", "ADMOB_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
         buildConfigField("String", "UPDATE_API", "\"https://api.github.com/repos/bilnew31/Bilind-Tv/releases/latest\"")
-        buildConfigField("String", "CHANNELS_URL", "\"https://YOUR-SITE.netlify.app/channels.json\"")
+        buildConfigField("String", "CHANNELS_URL", "\"https://raw.githubusercontent.com/bilnew31/Bilind-Tv/main/web/channels.json\"")
     }
 
     buildFeatures { buildConfig = true }

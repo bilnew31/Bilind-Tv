@@ -20,7 +20,25 @@ data class Channel(
     val userAgent: String = ""
 )
 
-data class ChannelData(val categories: List<Category>, val channels: List<Channel>)
+data class Promo(val id: String, val image: String, val title: String)
+
+data class ChannelData(
+    val categories: List<Category>,
+    val channels: List<Channel>,
+    val promos: List<Promo> = emptyList()
+)
+
+/** وێنە و لۆگۆ: https ← وەک خۆ؛ ئەگەر د ناڤ ئەپی دا هەبیت ← ژ ئەپی؛ ئەگەر نە ← ژ سێرڤەری */
+object Media {
+    private val base = BuildConfig.CHANNELS_URL.substringBeforeLast('/') + "/"
+    private val inAssets = mutableMapOf<String, Boolean>()
+    fun url(ctx: Context, path: String): String {
+        if (path.startsWith("https://")) return path
+        val clean = path.trimStart('/')
+        val has = inAssets.getOrPut(clean) { runCatching { ctx.assets.open(clean).close(); true }.getOrDefault(false) }
+        return if (has) "file:///android_asset/$clean" else base + clean
+    }
+}
 
 /**
  * لیستا کەنالان ژ channels.json (هەمان فایلێ ماڵپەڕی) وەردگریت.
@@ -79,7 +97,13 @@ object ChannelRepo {
                 userAgent = o.optString("userAgent", "")
             )
         }.filter { it.url.startsWith("http") }
-        return ChannelData(categories, channels)
+        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+        val pr = root.optJSONArray("promos")
+        val promos = (0 until (pr?.length() ?: 0)).map {
+            val o = pr!!.getJSONObject(it)
+            Triple(Promo(o.optString("id"), o.optString("image"), o.optString("title")), o.optString("until", ""), 0)
+        }.filter { (p, until, _) -> p.image.isNotBlank() && (until.isBlank() || until >= today) }.map { it.first }
+        return ChannelData(categories, channels, promos)
     }
 
     // ---- کەنالێت دلخواز ----
