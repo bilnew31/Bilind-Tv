@@ -1,0 +1,55 @@
+# گەڕیان ل کەنالێت کوردی یێت نوی د لیستێت گشتی یێت iptv-org دا، و تاقیکرنا وان
+# ئەنجام: reports/discover.tsv  (status, name, url, logo, tvg-id, group)
+name: Discover Kurdish channels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and test
+        run: |
+          UA="Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          mkdir -p reports lists
+          for l in languages/kur languages/ckb languages/kmr languages/sdh languages/lki countries/iq; do
+            curl -s -m 60 "https://iptv-org.github.io/iptv/$l.m3u" -o "lists/$(basename $l).m3u" || true
+          done
+          # EXTINF + URL ← ڕێز
+          cat lists/*.m3u | awk '
+            /^#EXTINF/ { info=$0; next }
+            /^#/ { next }
+            /^http/ { if (info!="") print info "\t" $0; info="" }' | sort -u -t$'\t' -k2,2 > all.tsv
+          wc -l all.tsv
+          echo -e "status\tname\turl\tlogo\ttvgid\tgroup" > reports/discover.tsv
+          while IFS=$'\t' read -r info url; do
+            name=$(echo "$info" | sed 's/.*,//' | tr -d '\r\t')
+            logo=$(echo "$info" | sed -n 's/.*tvg-logo="\([^"]*\)".*/\1/p')
+            tvgid=$(echo "$info" | sed -n 's/.*tvg-id="\([^"]*\)".*/\1/p')
+            group=$(echo "$info" | sed -n 's/.*group-title="\([^"]*\)".*/\1/p')
+            url=$(echo "$url" | tr -d '\r')
+            body=$(curl -s -L -A "$UA" -m 12 "$url" | head -c 20000 || true)
+            status="DEAD"
+            if echo "$body" | head -1 | grep -q '#EXTM3U'; then
+              sub=$(echo "$body" | grep -v '^#' | grep -v '^\s*$' | head -1 | tr -d '\r')
+              if [ -z "$sub" ]; then status="OK"; else
+                case "$sub" in http*) su="$sub";; /*) su="$(echo "$url" | sed -E 's#(https?://[^/]+).*#\1#')$sub";; *) su="${url%/*}/$sub";; esac
+                code=$(curl -s -o /dev/null -L -A "$UA" -m 12 -w '%{http_code}' "$su" || true)
+                [ "$code" = "200" ] && status="OK" || status="SUB$code"
+              fi
+            fi
+            echo -e "$status\t$name\t$url\t$logo\t$tvgid\t$group" >> reports/discover.tsv
+          done < all.tsv
+          grep -c "^OK" reports/discover.tsv || true
+      - name: Save
+        run: |
+          git config user.name "Bilind TV bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/discover.tsv
+          git commit -m "Discover report [skip ci]" || exit 0
+          git pull --rebase -q && git push
