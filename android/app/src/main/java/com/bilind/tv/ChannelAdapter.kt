@@ -40,15 +40,18 @@ class ChannelAdapter(
     override fun onBindViewHolder(h: VH, position: Int) {
         val ch = items[position]
         h.name.text = ch.name
-        val color = colors[ch.name.sumOf { it.code } % colors.size]
+        val hasLogo = ch.logo.isNotBlank()
+        val color = if (hasLogo) 0xFF1C2547.toInt() else colors[ch.name.sumOf { it.code } % colors.size]
         h.logoBox.background = GradientDrawable().apply {
             setColor(color)
             cornerRadii = floatArrayOf(28f, 28f, 28f, 28f, 0f, 0f, 0f, 0f)
         }
-        if (ch.logo.startsWith("https://")) {
+        if (hasLogo) {
             h.logo.visibility = View.VISIBLE
             h.letter.visibility = View.GONE
-            h.logo.load(ch.logo)
+            // لۆگۆ یان ژ ئینتەرنێتێ (https) یان ژ ناڤ ئەپی (logos/…)
+            val src = if (ch.logo.startsWith("https://")) ch.logo else "file:///android_asset/" + ch.logo
+            h.logo.load(src) { crossfade(true) }
         } else {
             h.logo.visibility = View.GONE
             h.letter.visibility = View.VISIBLE

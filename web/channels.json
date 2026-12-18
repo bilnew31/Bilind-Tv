@@ -1,28 +1,127 @@
 {
   "app": "Bilind TV",
-  "version": 3,
+  "version": 4,
   "categories": [
-    { "id": "news", "name": "دەنگوباس" },
-    { "id": "general", "name": "گشتی" },
-    { "id": "badinan", "name": "بادینان و دهۆک" },
-    { "id": "religion", "name": "ئاینی" },
-    { "id": "art", "name": "هونەر و مۆسیقا" },
-    { "id": "sport", "name": "وەرزش" },
-    { "id": "kids", "name": "زارۆک" }
+    {
+      "id": "news",
+      "name": "دەنگوباس"
+    },
+    {
+      "id": "general",
+      "name": "گشتی"
+    },
+    {
+      "id": "badinan",
+      "name": "بادینان و دهۆک"
+    },
+    {
+      "id": "religion",
+      "name": "ئاینی"
+    },
+    {
+      "id": "art",
+      "name": "هونەر و مۆسیقا"
+    },
+    {
+      "id": "sport",
+      "name": "وەرزش"
+    },
+    {
+      "id": "kids",
+      "name": "زارۆک"
+    }
   ],
   "channels": [
-    { "id": "rudaw", "name": "Rudaw – ڕووداو", "category": "news", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8" },
-    { "id": "k24", "name": "Kurdistan 24 – کوردستان ٢٤", "category": "news", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8" },
-    { "id": "kurdsatnews", "name": "Kurdsat News – کوردسات نیوز", "category": "news", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8" },
-    { "id": "kurdistantv", "name": "Kurdistan TV – کوردستان تیڤی", "category": "general", "logo": "", "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8" },
-    { "id": "kurdsat", "name": "Kurdsat – کوردسات", "category": "general", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8" },
-    { "id": "waar", "name": "Waar TV – وار تیڤی", "category": "badinan", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8" },
-    { "id": "zagros", "name": "Zagros TV – زاگرۆس", "category": "general", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8" },
-    { "id": "kurdchannel", "name": "Kurd Channel – کورد چەناڵ", "category": "general", "logo": "", "url": "https://kurdchhls.wns.live/hls/stream.m3u8" },
-    { "id": "iraqiakurdi", "name": "Al Iraqia Kurdi – عیراقیە کوردی", "category": "general", "logo": "", "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8" },
-    { "id": "payam", "name": "Payam TV – پەیام", "category": "religion", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8" },
-    { "id": "mixkurdy", "name": "Mix Kurdy – میکس کوردی", "category": "art", "logo": "", "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8" },
-    { "id": "avar", "name": "Avar TV – ئاڤار", "category": "art", "logo": "", "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8" },
-    { "id": "nrtsport", "name": "NRT Sport", "category": "sport", "logo": "", "url": "https://andam.uk/ytlive/nrtsport/index.m3u8" }
+    {
+      "id": "rudaw",
+      "name": "Rudaw – ڕووداو",
+      "category": "news",
+      "logo": "logos/rudaw.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"
+    },
+    {
+      "id": "k24",
+      "name": "Kurdistan 24 – کوردستان ٢٤",
+      "category": "news",
+      "logo": "logos/k24.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8"
+    },
+    {
+      "id": "kurdsatnews",
+      "name": "Kurdsat News – کوردسات نیوز",
+      "category": "news",
+      "logo": "logos/kurdsatnews.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8"
+    },
+    {
+      "id": "kurdistantv",
+      "name": "Kurdistan TV – کوردستان تیڤی",
+      "category": "general",
+      "logo": "logos/kurdistantv.png",
+      "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
+    },
+    {
+      "id": "kurdsat",
+      "name": "Kurdsat – کوردسات",
+      "category": "general",
+      "logo": "logos/kurdsat.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"
+    },
+    {
+      "id": "waar",
+      "name": "Waar TV – وار تیڤی",
+      "category": "badinan",
+      "logo": "logos/waar.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8"
+    },
+    {
+      "id": "zagros",
+      "name": "Zagros TV – زاگرۆس",
+      "category": "general",
+      "logo": "logos/zagros.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8"
+    },
+    {
+      "id": "kurdchannel",
+      "name": "Kurd Channel – کورد چەناڵ",
+      "category": "general",
+      "logo": "logos/kurdchannel.png",
+      "url": "https://kurdchhls.wns.live/hls/stream.m3u8"
+    },
+    {
+      "id": "iraqiakurdi",
+      "name": "Al Iraqia Kurdi – عیراقیە کوردی",
+      "category": "general",
+      "logo": "logos/iraqiakurdi.png",
+      "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8"
+    },
+    {
+      "id": "payam",
+      "name": "Payam TV – پەیام",
+      "category": "religion",
+      "logo": "logos/payam.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8"
+    },
+    {
+      "id": "mixkurdy",
+      "name": "Mix Kurdy – میکس کوردی",
+      "category": "art",
+      "logo": "logos/mixkurdy.png",
+      "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8"
+    },
+    {
+      "id": "avar",
+      "name": "Avar TV – ئاڤار",
+      "category": "art",
+      "logo": "logos/avar.png",
+      "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8"
+    },
+    {
+      "id": "nrtsport",
+      "name": "NRT Sport",
+      "category": "sport",
+      "logo": "",
+      "url": "https://andam.uk/ytlive/nrtsport/index.m3u8"
+    }
   ]
 }
