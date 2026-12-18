@@ -4,4 +4,5 @@ local.properties
 .idea/
 *.iml
 *.keystore
+!android/app/bilind-test.keystore
 *.jks

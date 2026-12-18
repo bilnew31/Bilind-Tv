@@ -20,6 +20,16 @@ android {
 
     buildFeatures { buildConfig = true }
 
+    // کلیلا تاقیکرنێ: دا هەر وەشانەکا نوی ل سەر یا کەڤن بهێتە دانان (نە بۆ Google Play)
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("bilind-test.keystore")
+            storePassword = "bilindtest"
+            keyAlias = "bilindtest"
+            keyPassword = "bilindtest"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
