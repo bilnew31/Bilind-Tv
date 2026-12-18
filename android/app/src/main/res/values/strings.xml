@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bilind TV</string>
+    <string name="all">هەمی</string>
+    <string name="favorites">★ دلخواز</string>
+    <string name="search_hint">گەڕیان ل کەنالان…</string>
+    <string name="test_note">تێبینی: ئەڤ کەنالە بۆ تاقیکرنێنە.</string>
+    <string name="empty">چ کەنال نەهاتنە دیتن.</string>
+    <string name="stream_error">ئەڤ کەنالە نوکە کار ناکەت.\nکەنالەکێ دی هەلبژێرە یان پشتی کێمەکێ دیسا تاقی بکە.</string>
+    <string name="prev">کەنالێ بەری</string>
+    <string name="next">کەنالێ پشتی</string>
+    <string name="hint_long_press">بۆ دلخوازێ: OK درێژ بگرە</string>
+</resources>

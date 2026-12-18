@@ -1,0 +1,48 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.bilind.tv"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.bilind.tv"
+        minSdk = 23          // Android 6+ (موبایل و تیڤی)
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+
+        // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
+        buildConfigField("String", "CHANNELS_URL", "\"https://YOUR-SITE.netlify.app/channels.json\"")
+    }
+
+    buildFeatures { buildConfig = true }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+    lint { abortOnError = false }
+}
+
+dependencies {
+    val media3 = "1.4.1"
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("androidx.media3:media3-exoplayer:$media3")
+    implementation("androidx.media3:media3-exoplayer-hls:$media3")
+    implementation("androidx.media3:media3-ui:$media3")
+    implementation("io.coil-kt:coil:2.7.0")   // لۆگۆیێت کەنالان
+}

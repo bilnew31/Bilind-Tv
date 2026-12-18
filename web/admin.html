@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilind TV – پانێلا ئەدمینی</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#121733;--mute:#5d6688;--line:#dde2ef;--acc:#ff3d5a;--ok:#12a36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Vazirmatn,Tahoma,sans-serif}
+button,input,select{font:inherit}
+header{background:#0b1020;color:#fff;padding:16px clamp(12px,3vw,32px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;flex:1}
+header a{color:#ffb020}
+main{max-width:1100px;margin:auto;padding:20px clamp(12px,3vw,32px) 60px;display:grid;gap:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{margin:0 0 12px;font-size:19px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;color:var(--ink);background:#fff;direction:auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.b{height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600;background:#e7eaf4;color:var(--ink)}
+.b.p{background:var(--acc);color:#fff}.b.g{background:var(--ok);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+td.u{direction:ltr;text-align:left;font-size:12px;color:var(--mute);word-break:break-all;max-width:320px}
+.tag{font-size:11px;background:#fff1c2;padding:1px 6px;border-radius:5px;margin-inline-start:6px}
+.st{font-size:13px;font-weight:600}
+.okc{color:var(--ok)}.bad{color:var(--acc)}
+textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.4 monospace;direction:ltr}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#0b1020;color:#fff;padding:10px 18px;border-radius:10px;display:none}
+.scroll{overflow-x:auto}
+@media(max-width:640px){td.u{display:none}}
+</style>
+</head>
+<body>
+<header><h1>Bilind TV — پانێلا ئەدمینی</h1><a href="index.html">← ڤەکرنا ئەپی</a></header>
+<main>
+<section>
+  <h2 id="ftitle">زێدەکرنا کەنالەکێ نوی</h2>
+  <form id="f">
+    <div class="row">
+      <label>ناڤێ کەنالی<input id="name" required></label>
+      <label>پۆل<select id="cat"></select></label>
+      <label>لینکێ پەخشێ (m3u8)<input id="url" type="url" required placeholder="https://.../live.m3u8" dir="ltr"></label>
+      <label>لینکێ لۆگۆیێ (نە پێدڤییە)<input id="logo" type="url" placeholder="https://.../logo.png" dir="ltr"></label>
+    </div>
+    <div class="btns">
+      <button class="b p" type="submit" id="save">پاشەکەفتکرن</button>
+      <button class="b" type="button" id="test">تاقیکرنا لینکی</button>
+      <button class="b" type="button" id="cancel" hidden>هەلوەشاندن</button>
+      <span class="st" id="tst"></span>
+    </div>
+  </form>
+</section>
+
+<section>
+  <h2>کەنال (<span id="count">0</span>)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>ناڤ</th><th>پۆل</th><th>لینک</th><th></th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>پۆلێن</h2>
+  <div class="row">
+    <label>ناڤێ پۆلەکێ نوی<input id="ncat" placeholder="بۆ نموونە: دینی"></label>
+  </div>
+  <div class="btns"><button class="b" id="addcat" type="button">زێدەکرنا پۆلی</button></div>
+  <p id="cats"></p>
+</section>
+
+<section>
+  <h2>بەلاڤکرن (Publish)</h2>
+  <p>پشتی گوهۆڕینان، فایلێ <b>channels.json</b> دابەزینە و ل جهێ هۆستینگێ ل جهێ فایلێ کەڤن دانە. ئەپێ ماڵپەڕی و ئەپێ ئەندرۆیدێ هەردوو دێ ب خۆ لیستا نوی وەرگرن.</p>
+  <div class="btns">
+    <button class="b g" id="dl" type="button">⬇ دابەزاندنا channels.json</button>
+    <button class="b" id="copy" type="button">کۆپیکرنا JSON</button>
+    <button class="b" id="reload" type="button">بارکرنا لیستا ل سەر سێرڤەری</button>
+  </div>
+  <details style="margin-top:12px"><summary>JSON / هاوردەکرن (Import)</summary>
+    <textarea id="json"></textarea>
+    <div class="btns"><button class="b" id="imp" type="button">هاوردەکرنا ئەڤی JSON</button></div>
+  </details>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'btv.admin.draft';
+let data = null, editId = null;
+
+function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',2600); }
+function saveDraft(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} render(); }
+async function fromServer(){
+  try{ const r = await fetch('channels.json',{cache:'no-store'}); if(!r.ok) throw 0; return await r.json(); }
+  catch(e){ return {app:'Bilind TV',version:1,categories:[{id:'general',name:'گشتی'}],channels:[]}; }
+}
+async function init(){
+  try{ data = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(!data || !Array.isArray(data.channels)) data = await fromServer();
+  render();
+}
+function catName(id){ return (data.categories.find(c=>c.id===id)||{}).name || id; }
+function render(){
+  $('#cat').innerHTML = data.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('#count').textContent = data.channels.length;
+  $('#tb').innerHTML = data.channels.map((c,i)=>`<tr>
+    <td>${i+1}</td>
+    <td>${esc(c.name)}${c.test?'<span class="tag">تاقیکرن</span>':''}</td>
+    <td>${esc(catName(c.category))}</td>
+    <td class="u">${esc(c.url)}</td>
+    <td style="white-space:nowrap">
+      <button class="b" data-up="${i}" title="بلندکرن">▲</button>
+      <button class="b" data-edit="${esc(c.id)}">دەستکاری</button>
+      <button class="b" data-del="${esc(c.id)}">ژێبرن</button>
+    </td></tr>`).join('');
+  $('#cats').textContent = 'پۆل: ' + data.categories.map(c=>c.name).join(' · ');
+  $('#json').value = JSON.stringify(data, null, 2);
+}
+function resetForm(){ editId=null; $('#f').reset(); $('#ftitle').textContent='زێدەکرنا کەنالەکێ نوی'; $('#cancel').hidden=true; $('#tst').textContent=''; }
+
+$('#f').addEventListener('submit', e => {
+  e.preventDefault();
+  const url = $('#url').value.trim(), logo = $('#logo').value.trim();
+  if(!/^https?:\/\//.test(url)){ toast('لینک دڤێت ب https:// دەست پێ بکەت'); return; }
+  const ch = { id: editId || ('ch-'+Date.now().toString(36)), name: $('#name').value.trim(), category: $('#cat').value, logo, url };
+  if(editId){ const i=data.channels.findIndex(c=>c.id===editId); data.channels[i]=ch; toast('کەنال هاتە نووکرن'); }
+  else { data.channels.push(ch); toast('کەنال هاتە زێدەکرن'); }
+  resetForm(); saveDraft();
+});
+$('#cancel').onclick = resetForm;
+
+$('#test').onclick = () => {
+  const url = $('#url').value.trim(), st = $('#tst');
+  if(!url){ st.textContent='لینکەکێ بنڤیسە'; return; }
+  st.className='st'; st.textContent='تاقیکرن...';
+  if(!(window.Hls && Hls.isSupported())){ st.textContent='ئەڤ براوزەرە نەشێت تاقی بکەت'; return; }
+  const v = document.createElement('video'); v.muted=true;
+  const h = new Hls(); let done=false;
+  const end = (ok,t)=>{ if(done) return; done=true; st.className='st '+(ok?'okc':'bad'); st.textContent=t; h.destroy(); };
+  h.on(Hls.Events.MANIFEST_PARSED, (e,d)=>end(true, `✔ کار دکەت (${d.levels.length} کوالیتی)`));
+  h.on(Hls.Events.ERROR, (e,d)=>{ if(d.fatal) end(false,'✖ کار ناکەت یان ڕێگری ل CORS هەیە'); });
+  setTimeout(()=>end(false,'✖ گەلەک دەم برد – لینک بپشکنە'), 12000);
+  h.loadSource(url); h.attachMedia(v);
+};
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  if(t.dataset.del){ const c=data.channels.find(x=>x.id===t.dataset.del); if(!c) return;
+    if(t.dataset.sure!=='1'){ t.dataset.sure='1'; t.textContent='دڵنیای؟'; setTimeout(()=>{t.dataset.sure='';t.textContent='ژێبرن'},3000); return; }
+    data.channels = data.channels.filter(x=>x.id!==c.id); saveDraft(); toast('کەنال هاتە ژێبرن'); }
+  if(t.dataset.edit){ const c=data.channels.find(x=>x.id===t.dataset.edit); if(!c) return;
+    editId=c.id; $('#name').value=c.name; $('#cat').value=c.category; $('#url').value=c.url; $('#logo').value=c.logo||'';
+    $('#ftitle').textContent='دەستکاریکرنا: '+c.name; $('#cancel').hidden=false; window.scrollTo({top:0,behavior:'smooth'}); }
+  if(t.dataset.up){ const i=+t.dataset.up; if(i>0){ const a=data.channels; [a[i-1],a[i]]=[a[i],a[i-1]]; saveDraft(); } }
+});
+
+$('#addcat').onclick = () => {
+  const n = $('#ncat').value.trim(); if(!n) return;
+  data.categories.push({id:'cat-'+Date.now().toString(36), name:n}); $('#ncat').value=''; saveDraft(); toast('پۆل هاتە زێدەکرن');
+};
+$('#dl').onclick = () => {
+  const out = {...data, version:(data.version||1), updated:new Date().toISOString()};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+  a.download = 'channels.json'; a.click();
+  toast('فایل هاتە دابەزاندن – نوکە ل سەر هۆستینگێ دانە');
+};
+$('#copy').onclick = async () => { try{ await navigator.clipboard.writeText(JSON.stringify(data,null,2)); toast('هاتە کۆپیکرن'); }catch(e){ toast('کۆپی نەبوو – ژ خانەیا JSON کۆپی بکە'); } };
+$('#reload').onclick = async () => { data = await fromServer(); saveDraft(); toast('لیستا سێرڤەری هاتە بارکرن'); };
+$('#imp').onclick = () => {
+  try{ const d = JSON.parse($('#json').value); if(!Array.isArray(d.channels)||!Array.isArray(d.categories)) throw 0; data=d; saveDraft(); toast('هاتە هاوردەکرن'); }
+  catch(e){ toast('JSON نە دروستە'); }
+};
+init();
+}
+</script>
+</body>
+</html>
