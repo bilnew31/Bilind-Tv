@@ -24,9 +24,10 @@ jobs:
           echo "# Logos" > $report
           jq -r '.channels[] | [.id, .url] | @tsv' web/channels.json | while IFS=$'\t' read -r id url; do
             # EXTINF ل سەر لینکی (دبیت #EXTVLCOPT د ناڤبەرێ دا بیت)
-            info=$(grep -B3 -F "$url" iq.m3u | grep '^#EXTINF' | tail -1)
-            logo=$(echo "$info" | sed -n 's/.*tvg-logo="\([^"]*\)".*/\1/p')
-            tvgid=$(echo "$info" | sed -n 's/.*tvg-id="\([^"@]*\).*/\1/p')
+            [ -f "web/logos/$id.png" ] && { echo "- $id: exists" >> $report; continue; }
+            row=$(awk -F'\t' -v u="$url" '$3==u' reports/discover.tsv | head -1)
+            logo=$(echo "$row" | cut -f4)
+            tvgid=$(echo "$row" | cut -f5 | sed 's/@.*//')
             if [ -z "$logo" ] && [ -n "$tvgid" ]; then
               logo=$(jq -r --arg c "$tvgid" '[.[] | select(.channel==$c)] | sort_by(-.width) | .[0].url // empty' logos.json)
             fi
