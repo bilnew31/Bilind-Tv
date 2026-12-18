@@ -84,15 +84,20 @@ class PlayerActivity : AppCompatActivity() {
                     if (state == Player.STATE_READY) error.visibility = View.GONE
                 }
                 override fun onPlayerError(e: PlaybackException) {
+                    // پەخشا ڕاستەوخۆ پشت کەفت: ئێکسەر بزڤڕە بۆ دەمێ نوکە
+                    if (e.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                        p.seekToDefaultPosition(); p.prepare(); return
+                    }
                     loading.visibility = View.GONE
                     var cause: Throwable? = e.cause
-                    var http = ""
+                    var code = 0
                     while (cause != null) {
-                        if (cause is HttpDataSource.InvalidResponseCodeException) { http = " · HTTP ${cause.responseCode}"; break }
+                        if (cause is HttpDataSource.InvalidResponseCodeException) { code = cause.responseCode; break }
                         cause = cause.cause
                     }
-                    error.text = getString(R.string.stream_error) + "\n\n(" + e.errorCodeName + http + ")"
+                    error.text = getString(R.string.stream_offline) + "\n\n(" + e.errorCodeName.removePrefix("ERROR_CODE_") + (if (code > 0) " · $code" else "") + ")"
                     error.visibility = View.VISIBLE
+                    scheduleRetry()
                 }
             })
         }
@@ -101,6 +106,7 @@ class PlayerActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        handler.removeCallbacks(retry)
         player?.release()
         player = null
     }
@@ -113,6 +119,7 @@ class PlayerActivity : AppCompatActivity() {
     private fun playCurrent() {
         val p = player ?: return
         if (urls.isEmpty()) return
+        handler.removeCallbacks(retry)
         title.text = names.getOrElse(index) { "" }
         error.visibility = View.GONE
         val headers = mutableMapOf<String, String>()
@@ -131,6 +138,14 @@ class PlayerActivity : AppCompatActivity() {
         p.prepare()
         p.playWhenReady = true
         view.showController()
+    }
+
+    // تاقیکرنا ب خۆ: هەر ١٥ چرکەیان، دەمێ کەنال ڤەمری بیت
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val retry = Runnable { playCurrent() }
+    private fun scheduleRetry() {
+        handler.removeCallbacks(retry)
+        handler.postDelayed(retry, 15_000)
     }
 
     private fun change(step: Int) {

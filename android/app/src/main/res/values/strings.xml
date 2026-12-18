@@ -10,4 +10,5 @@
     <string name="prev">کەنالێ بەری</string>
     <string name="next">کەنالێ پشتی</string>
     <string name="hint_long_press">بۆ دلخوازێ: OK درێژ بگرە</string>
+    <string name="stream_offline">ئەڤ کەنالە نوکە پەخش ناکەت.\nهەر ١٥ چرکەیان ب خۆ دیسا تاقی دکەین… یان کەنالەکێ دی هەلبژێرە.</string>
 </resources>
