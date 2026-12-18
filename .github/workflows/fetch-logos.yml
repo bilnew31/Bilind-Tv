@@ -1,0 +1,51 @@
+# وەرگرتنا لۆگۆیێت کەنالان ژ لیستا گشتی یا iptv-org
+# ئەنجام: web/logos/<id>.png و android/app/src/main/assets/logos/<id>.png
+name: Fetch channel logos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download logos
+        run: |
+          sudo apt-get install -y -qq imagemagick webp librsvg2-bin >/dev/null
+          curl -s -m 60 https://iptv-org.github.io/iptv/countries/iq.m3u -o iq.m3u
+          curl -s -m 60 https://iptv-org.github.io/api/logos.json -o logos.json
+          mkdir -p web/logos tmp
+          report=reports/logos.md; mkdir -p reports
+          echo "# Logos" > $report
+          jq -r '.channels[] | [.id, .url] | @tsv' web/channels.json | while IFS=$'\t' read -r id url; do
+            # EXTINF ل سەر لینکی (دبیت #EXTVLCOPT د ناڤبەرێ دا بیت)
+            info=$(grep -B3 -F "$url" iq.m3u | grep '^#EXTINF' | tail -1)
+            logo=$(echo "$info" | sed -n 's/.*tvg-logo="\([^"]*\)".*/\1/p')
+            tvgid=$(echo "$info" | sed -n 's/.*tvg-id="\([^"@]*\).*/\1/p')
+            if [ -z "$logo" ] && [ -n "$tvgid" ]; then
+              logo=$(jq -r --arg c "$tvgid" '[.[] | select(.channel==$c)] | sort_by(-.width) | .[0].url // empty' logos.json)
+            fi
+            if [ -z "$logo" ]; then echo "- $id: NO LOGO (tvg-id=$tvgid)" >> $report; continue; fi
+            curl -s -L -m 30 "$logo" -o "tmp/$id.src" || true
+            if convert "tmp/$id.src" -background none -trim +repage -resize 400x240\> "web/logos/$id.png" 2>/dev/null; then
+              echo "- $id: OK $logo" >> $report
+            else
+              rsvg-convert -h 240 "tmp/$id.src" -o "web/logos/$id.png" 2>/dev/null && echo "- $id: OK(svg) $logo" >> $report || echo "- $id: FAILED $logo" >> $report
+            fi
+          done
+          mkdir -p android/app/src/main/assets/logos
+          cp web/logos/*.png android/app/src/main/assets/logos/ 2>/dev/null || true
+          cat $report
+
+      - name: Save
+        run: |
+          git config user.name "Bilind TV bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add web/logos android/app/src/main/assets/logos reports/logos.md
+          git commit -m "Channel logos [skip ci]" || exit 0
+          git push
