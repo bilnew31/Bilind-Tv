@@ -1,11 +1,16 @@
 # دروستکرنا ئەپێ ئەندرۆیدێ (APK) ب خۆ ل سەر GitHub – بێ Android Studio
 # پشتی هەر Push ەکێ، یان ژ تابا Actions ← Run workflow
+# APK دێ ل تابا Releases دانیت، و ئەڤ لینکە هەردەم نووترین وەشانێ دابەزینیت:
+# https://github.com/bilnew31/Bilind-Tv/releases/latest/download/Bilind-TV.apk
 name: Build Bilind TV APK
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,8 +32,18 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Bilind-TV.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: BilindTV-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: Bilind-TV.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Bilind TV – build ${{ github.run_number }}
+          body: "ئەپێ Bilind TV بۆ موبایل و Android / Google TV. فایلێ Bilind-TV.apk دابەزینە و دانە."
+          files: Bilind-TV.apk
+          make_latest: true
