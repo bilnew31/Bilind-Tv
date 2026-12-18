@@ -15,7 +15,9 @@ data class Channel(
     val category: String,
     val logo: String,
     val url: String,
-    val test: Boolean
+    val test: Boolean,
+    val referer: String = "",
+    val userAgent: String = ""
 )
 
 data class ChannelData(val categories: List<Category>, val channels: List<Channel>)
@@ -72,7 +74,9 @@ object ChannelRepo {
                 category = o.optString("category", ""),
                 logo = o.optString("logo", ""),
                 url = o.getString("url"),
-                test = o.optBoolean("test", false)
+                test = o.optBoolean("test", false),
+                referer = o.optString("referer", ""),
+                userAgent = o.optString("userAgent", "")
             )
         }.filter { it.url.startsWith("http") }
         return ChannelData(categories, channels)

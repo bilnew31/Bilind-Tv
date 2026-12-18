@@ -11,8 +11,8 @@ android {
         applicationId = "com.bilind.tv"
         minSdk = 23          // Android 6+ (موبایل و تیڤی)
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
         buildConfigField("String", "CHANNELS_URL", "\"https://YOUR-SITE.netlify.app/channels.json\"")
@@ -44,5 +44,6 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-exoplayer-hls:$media3")
     implementation("androidx.media3:media3-ui:$media3")
+    implementation("androidx.media3:media3-datasource:$media3")
     implementation("io.coil-kt:coil:2.7.0")   // لۆگۆیێت کەنالان
 }

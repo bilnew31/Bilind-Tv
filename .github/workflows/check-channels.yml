@@ -1,0 +1,54 @@
+# پشکنینا لینکێت کەنالان – ژ تابا Actions ← Check channels ← Run workflow
+# ئەنجام دێ د فایلێ reports/channel-check.md دا هێتە نڤیسین
+name: Check channels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test links
+        run: |
+          UA="Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          mkdir -p reports
+          out=reports/channel-check.md
+          echo "# Channel check – $(date -u '+%Y-%m-%d %H:%M UTC')" > $out
+          echo "" >> $out
+          echo "## Our channels.json" >> $out
+          echo "| status | first line | name | url |" >> $out
+          echo "|---|---|---|---|" >> $out
+          jq -r '.channels[] | [.name, .url] | @tsv' web/channels.json | while IFS=$'\t' read -r name url; do
+            body=$(curl -s -L -A "$UA" -m 15 -w '\n__CODE__%{http_code}' "$url" || true)
+            code=$(echo "$body" | sed -n 's/^__CODE__//p')
+            first=$(echo "$body" | head -1 | tr -d '\r|' | cut -c1-30)
+            echo "| $code | $first | $name | $url |" >> $out
+          done
+
+          echo "" >> $out
+          echo "## iptv-org (Iraq list) – Kurdish candidates" >> $out
+          echo "| status | name | url |" >> $out
+          echo "|---|---|---|" >> $out
+          curl -s -m 30 https://iptv-org.github.io/iptv/countries/iq.m3u -o iq.m3u || true
+          grep -A1 -i -E 'kurd|rudaw|k24|speda|nrt|waar|duhok|badinan|payam|zarok|pelistank|ava|gali|zagros|knn|kirkuk|aryen|vin|net tv|newroz' iq.m3u \
+            | grep -v '^--$' | paste - - | while IFS=$'\t' read -r info url; do
+              name=$(echo "$info" | sed 's/.*,//' | tr -d '\r|')
+              url=$(echo "$url" | tr -d '\r')
+              code=$(curl -s -o /dev/null -L -A "$UA" -m 15 -w '%{http_code}' "$url" || true)
+              echo "| $code | $name | $url |" >> $out
+          done
+          cat $out
+
+      - name: Save report
+        run: |
+          git config user.name "Bilind TV bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/channel-check.md
+          git commit -m "Channel check report [skip ci]" || exit 0
+          git push

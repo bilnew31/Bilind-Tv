@@ -16,7 +16,10 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.ui.PlayerView
 
 @OptIn(UnstableApi::class)
@@ -26,6 +29,10 @@ class PlayerActivity : AppCompatActivity() {
         const val EXTRA_NAMES = "names"
         const val EXTRA_URLS = "urls"
         const val EXTRA_INDEX = "index"
+        const val EXTRA_REFERERS = "referers"
+        const val EXTRA_AGENTS = "agents"
+        // هندەک سێرڤەر تنێ ب براوزەرێ بەرسڤێ ددەن
+        const val DEFAULT_UA = "Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
     }
 
     private var player: ExoPlayer? = null
@@ -35,6 +42,8 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var loading: ProgressBar
     private lateinit var names: Array<String>
     private lateinit var urls: Array<String>
+    private var referers: Array<String> = emptyArray()
+    private var agents: Array<String> = emptyArray()
     private var index = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,6 +62,8 @@ class PlayerActivity : AppCompatActivity() {
         loading = findViewById(R.id.loading)
         names = intent.getStringArrayExtra(EXTRA_NAMES) ?: emptyArray()
         urls = intent.getStringArrayExtra(EXTRA_URLS) ?: emptyArray()
+        referers = intent.getStringArrayExtra(EXTRA_REFERERS) ?: emptyArray()
+        agents = intent.getStringArrayExtra(EXTRA_AGENTS) ?: emptyArray()
         index = savedInstanceState?.getInt(EXTRA_INDEX) ?: intent.getIntExtra(EXTRA_INDEX, 0)
         if (urls.isEmpty()) { finish(); return }
 
@@ -74,6 +85,13 @@ class PlayerActivity : AppCompatActivity() {
                 }
                 override fun onPlayerError(e: PlaybackException) {
                     loading.visibility = View.GONE
+                    var cause: Throwable? = e.cause
+                    var http = ""
+                    while (cause != null) {
+                        if (cause is HttpDataSource.InvalidResponseCodeException) { http = " · HTTP ${cause.responseCode}"; break }
+                        cause = cause.cause
+                    }
+                    error.text = getString(R.string.stream_error) + "\n\n(" + e.errorCodeName + http + ")"
                     error.visibility = View.VISIBLE
                 }
             })
@@ -97,11 +115,19 @@ class PlayerActivity : AppCompatActivity() {
         if (urls.isEmpty()) return
         title.text = names.getOrElse(index) { "" }
         error.visibility = View.GONE
+        val headers = mutableMapOf<String, String>()
+        referers.getOrNull(index)?.takeIf { it.isNotBlank() }?.let { headers["Referer"] = it; headers["Origin"] = it.trimEnd('/') }
+        val source = DefaultHttpDataSource.Factory()
+            .setAllowCrossProtocolRedirects(true)
+            .setConnectTimeoutMs(15000)
+            .setReadTimeoutMs(15000)
+            .setUserAgent(agents.getOrNull(index)?.takeIf { it.isNotBlank() } ?: DEFAULT_UA)
+            .setDefaultRequestProperties(headers)
         val item = MediaItem.Builder()
             .setUri(urls[index])
             .setMimeType(if (urls[index].contains(".m3u8")) MimeTypes.APPLICATION_M3U8 else null)
             .build()
-        p.setMediaItem(item)
+        p.setMediaSource(HlsMediaSource.Factory(source).setAllowChunklessPreparation(true).createMediaSource(item))
         p.prepare()
         p.playWhenReady = true
         view.showController()

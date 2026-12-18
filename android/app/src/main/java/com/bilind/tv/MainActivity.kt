@@ -101,6 +101,8 @@ class MainActivity : AppCompatActivity() {
         startActivity(Intent(this, PlayerActivity::class.java).apply {
             putExtra(PlayerActivity.EXTRA_NAMES, shown.map { it.name }.toTypedArray())
             putExtra(PlayerActivity.EXTRA_URLS, shown.map { it.url }.toTypedArray())
+            putExtra(PlayerActivity.EXTRA_REFERERS, shown.map { it.referer }.toTypedArray())
+            putExtra(PlayerActivity.EXTRA_AGENTS, shown.map { it.userAgent }.toTypedArray())
             putExtra(PlayerActivity.EXTRA_INDEX, index)
         })
     }
