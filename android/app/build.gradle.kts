@@ -13,10 +13,12 @@ android {
         targetSdk = 35
         // ژمارەیا وەشانێ ژ GitHub (run number) دهێت، دا ئەپ بزانیت کەنگی نووکرن هەیە
         versionCode = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
-        versionName = "1.7"
+        versionName = "1.8"
 
         // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
         // ⬇️ AdMob: نوکە ناسنامەیێت تاقیکرنێ یێت Google نە. پشتی ڤەکرنا ئەکاونتێ AdMob، یێت خۆ ل ڤێرێ دانە.
+        // AdMob ڕاگرتییە. بۆ ڤەکرنێ: true و ناسنامەیێت خۆ دانە
+        buildConfigField("boolean", "ADS_ENABLED", "false")
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         buildConfigField("String", "ADMOB_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")

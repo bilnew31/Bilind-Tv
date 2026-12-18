@@ -32,6 +32,8 @@ object Ads {
     private const val EVERY = 3
     private const val MIN_GAP_MS = 3 * 60 * 1000L
 
+    private val enabled get() = BuildConfig.ADS_ENABLED
+
     fun isTv(ctx: Context): Boolean {
         val ui = ctx.getSystemService(Context.UI_MODE_SERVICE) as UiModeManager
         return ui.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
@@ -39,14 +41,14 @@ object Ads {
     }
 
     fun init(activity: Activity) {
-        if (started || isTv(activity)) return
+        if (!enabled || started || isTv(activity)) return
         started = true
         MobileAds.initialize(activity) { loadInterstitial(activity) }
     }
 
     /** بانەرا خوارێ شاشەیێ */
     fun showBanner(activity: Activity, container: ViewGroup) {
-        if (isTv(activity)) { container.visibility = View.GONE; return }
+        if (!enabled || isTv(activity)) { container.visibility = View.GONE; return }
         val dm = activity.resources.displayMetrics
         val widthDp = (dm.widthPixels / dm.density).toInt()
         val banner = AdView(activity).apply {
@@ -75,7 +77,7 @@ object Ads {
         val ad = interstitial
         opens++
         val due = opens % EVERY == 0 && System.currentTimeMillis() - lastShown > MIN_GAP_MS
-        if (isTv(activity) || ad == null || !due) { then(); return }
+        if (!enabled || isTv(activity) || ad == null || !due) { then(); return }
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
                 interstitial = null; loadInterstitial(activity); then()
