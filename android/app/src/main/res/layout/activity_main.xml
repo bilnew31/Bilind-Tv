@@ -112,4 +112,13 @@
             android:textColor="@color/mute"
             android:textSize="12sp" />
     </FrameLayout>
+
+    <!-- بانەرا ڕیکلامێ (تنێ موبایل) -->
+    <FrameLayout
+        android:id="@+id/adContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-16dp"
+        android:layout_marginEnd="-16dp"
+        android:visibility="gone" />
 </LinearLayout>

@@ -67,6 +67,9 @@ class MainActivity : AppCompatActivity() {
             grid.post { grid.getChildAt(0)?.requestFocus() }
         }
 
+        Ads.init(this)
+        Ads.showBanner(this, findViewById(R.id.adContainer))
+
         findViewById<TextView>(R.id.version).text = "v${BuildConfig.VERSION_NAME} · ${BuildConfig.VERSION_CODE}"
         lifecycleScope.launch {
             val latest = UpdateChecker.latestBuild()
@@ -109,6 +112,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun openPlayer(index: Int) {
         if (index !in shown.indices) return
+        Ads.beforeChannel(this) { startPlayer(index) }
+    }
+
+    private fun startPlayer(index: Int) {
         startActivity(Intent(this, PlayerActivity::class.java).apply {
             putExtra(PlayerActivity.EXTRA_NAMES, shown.map { it.name }.toTypedArray())
             putExtra(PlayerActivity.EXTRA_URLS, shown.map { it.url }.toTypedArray())
