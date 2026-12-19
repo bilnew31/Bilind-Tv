@@ -95,7 +95,7 @@ buildConfigField("String", "CHANNELS_URL", "\"https://YOUR-SITE.netlify.app/chan
 ## سیاسەتا تایبەتمەندیێ (Privacy Policy)
 
 - لاپەڕ: `web/privacy.html` ← پشتی بەلاڤکرنێ: `https://YOUR-SITE.netlify.app/privacy.html`
-- ⚠️ بەری بەلاڤکرنێ، `YOUR-EMAIL@example.com` ب ئیمەیلا خۆ بگوهۆڕە (دوو جه).
+- ⚠️ بەری بەلاڤکرنێ، `bilindtv@gmail.com` ب ئیمەیلا خۆ بگوهۆڕە (دوو جه).
 - ئەڤی لینکی ل Play Console ← **App content ← Privacy policy** دانە.
 
 **بەرسڤێت فۆرما Data safety ل Play Console** (بۆ ئەڤێ وەشانێ، بێ ڕیکلام):
