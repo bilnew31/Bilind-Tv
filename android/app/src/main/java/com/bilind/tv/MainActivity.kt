@@ -36,6 +36,10 @@ import java.util.Locale
 @OptIn(UnstableApi::class)
 class MainActivity : AppCompatActivity() {
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(TvScale.wrap(newBase))
+    }
+
     private enum class Tab { HOME, CATS, GROUP, QURAN, KIDS, SEARCH, FAV, SETTINGS }
     private var tab = Tab.HOME
 
@@ -544,7 +548,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun focusMenu(): Boolean {
+        if (!tv) return false
+        val menu = findViewById<LinearLayout>(R.id.menu)
+        val sel = (0 until menu.childCount).map { menu.getChildAt(it) }.firstOrNull { it.isSelected } ?: menu.getChildAt(0)
+        return sel?.requestFocus() == true
+    }
+
+    private fun inSide(v: View?) = v != null && isChild(findViewById(R.id.side), v)
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // تیرا ڕاستێ: ئەگەر ل لایێ ڕاستێ چ نەمابیت، ڕاستەوخۆ بچە مێنیوێ
+        if (tv && event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT &&
+            !(editMode && picked != null)) {
+            val cur = currentFocus
+            if (cur != null && !inSide(cur)) {
+                val content = findViewById<ViewGroup>(R.id.content)
+                val next = android.view.FocusFinder.getInstance().findNextFocus(content, cur, View.FOCUS_RIGHT)
+                if (next == null || next === cur) { if (focusMenu()) return true }
+            }
+        }
         if (event.action == KeyEvent.ACTION_DOWN && editMode && tab == Tab.GROUP && picked != null) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
@@ -586,6 +609,8 @@ class MainActivity : AppCompatActivity() {
     override fun onBackPressed() {
         if (tab == Tab.GROUP) { leaveEdit(); showTab(Tab.CATS); return }
         if (tab != Tab.HOME) { showTab(Tab.HOME); return }
+        // Back یا ئێکێ: مێنیو ڤەدبیت. Back یا دووێ (ل سەر مێنیوێ): دەرکەفتن
+        if (tv && !inSide(currentFocus)) { focusMenu(); flash(getString(R.string.back_again)); return }
         @Suppress("DEPRECATION") super.onBackPressed()
     }
 

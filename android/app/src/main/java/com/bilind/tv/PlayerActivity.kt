@@ -1,5 +1,6 @@
 package com.bilind.tv
 
+import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -36,6 +37,10 @@ import java.util.Locale
 
 @OptIn(UnstableApi::class)
 class PlayerActivity : AppCompatActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(TvScale.wrap(newBase))
+    }
 
     companion object {
         const val EXTRA_IDS = "ids"

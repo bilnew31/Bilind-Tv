@@ -70,4 +70,5 @@
     <string name="wx_pick">📍 باژێرەکێ هەلبژێرە</string>
     <string name="wx_loading">کەش و هەوا دهێتە ئینان…</string>
     <string name="wx_error">نەشیا کەش و هەوایێ بینیت</string>
+    <string name="back_again">↩ جارەکا دی Back بکە دا ژ ئەپی دەرکەڤی</string>
 </resources>

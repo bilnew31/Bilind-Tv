@@ -123,6 +123,9 @@ class CardAdapter(
 
     override fun getItemCount() = items.size
 
+    // هەر جۆرەکێ کارتێ جودا، دا کارتا بازنەیی نەکەڤیتە د ڕێزێن دی دا
+    override fun getItemViewType(position: Int) = kind.ordinal
+
     override fun onBindViewHolder(h: VH, position: Int) {
         val ch = items[position]
         bindLogo(h.logo, h.letter, ch)
