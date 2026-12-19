@@ -289,7 +289,7 @@ class MainActivity : AppCompatActivity() {
                 bottomMargin = (10 * d).toInt()
             }
             box.minimumHeight = 0
-            (hero.getChildAt(1).layoutParams as LinearLayout.LayoutParams).apply { width = ViewGroup.LayoutParams.MATCH_PARENT; weight = 0f }
+            ((hero as LinearLayout).getChildAt(1).layoutParams as LinearLayout.LayoutParams).apply { width = ViewGroup.LayoutParams.MATCH_PARENT; weight = 0f }
             listOf(R.id.wxMeta, R.id.wxDays, R.id.wxSpace).forEach { hero.findViewById<View>(it).visibility = View.GONE }
             hero.findViewById<TextView>(R.id.wxIcon).textSize = 32f
             hero.findViewById<TextView>(R.id.wxTemp).textSize = 30f
