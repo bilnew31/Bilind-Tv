@@ -108,7 +108,7 @@ class MainActivity : AppCompatActivity() {
         val widthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
         val usable = if (tv) widthDp - 120 else widthDp - 30
         gridAdapter = CardAdapter(emptyList(), CardKind.WIDE, cb, fill = true)
-        grid.layoutManager = GridLayoutManager(this, (usable / 215).toInt().coerceIn(2, 6))
+        grid.layoutManager = GridLayoutManager(this, if (tv) 5 else (usable / 215).toInt().coerceIn(2, 4))
         grid.adapter = gridAdapter
         grid.itemAnimator = null
 
