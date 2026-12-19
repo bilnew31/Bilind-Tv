@@ -13,6 +13,9 @@ EXTRA = ["https://iptv-org.github.io/iptv/languages/kur.m3u", "https://iptv-org.
 PAID = re.compile(r"bein|osn|shahid|netflix|ssc|tod\b|starz|hbo|sky sport|dazn|eurosport|tivibu|cinema|movie|film|series|xxx|adult", re.I)
 
 
+LOGOS = {}
+
+
 def get(url, n=3_000_000, t=20, api=False):
     h = {"User-Agent": UA}
     if api and TOKEN: h["Authorization"] = "Bearer " + TOKEN
@@ -39,9 +42,11 @@ def extract(text, src):
     for line in text.splitlines():
         line = line.strip()
         if line.startswith("#EXTINF"):
-            info = line.rsplit(",", 1)[-1].strip()
+            info = line
         elif line.startswith("http") and info:
-            out.append((info, line)); info = None
+            lg = (re.search(r'tvg-logo="([^"]*)"', info) or [None, ""])[1]
+            if lg: LOGOS.setdefault(line, lg)
+            out.append((info.rsplit(",", 1)[-1].strip(), line)); info = None
     # json
     try:
         def walk(o):
@@ -49,6 +54,8 @@ def extract(text, src):
                 url = next((v for v in o.values() if isinstance(v, str) and ".m3u8" in v and v.startswith("http")), None)
                 name = next((o[k] for k in ("name", "title", "channel", "label", "Name", "Title") if isinstance(o.get(k), str)), None)
                 if url and name: out.append((name, url))
+                lg = next((o[k] for k in ("logo", "image", "icon", "img", "thumbnail") if isinstance(o.get(k), str) and o[k].startswith("http")), None)
+                if url and lg: LOGOS.setdefault(url, lg)
                 for v in o.values(): walk(v)
             elif isinstance(o, list):
                 for v in o: walk(v)
@@ -94,3 +101,28 @@ good.sort(key=lambda c: c["name"].lower())
 os.makedirs("reports", exist_ok=True)
 json.dump(good, open("reports/kurdish2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("working", len(good))
+
+
+# ---- لۆگۆ بۆ کەنالێت کوردی یێت بێ لۆگۆ ----
+from PIL import Image
+import io
+norm = lambda u: u.replace("//live//DB//", "/live/DB/").replace("//HLS//", "/HLS/")
+LN = {norm(k): v for k, v in LOGOS.items()}
+ch = json.load(open("web/channels.json", encoding="utf-8"))
+os.makedirs("web/logos", exist_ok=True)
+got = 0
+for c in ch["channels"]:
+    if c["logo"] or c["id"].startswith("w-"): continue
+    lg = LN.get(c["url"])
+    if not lg: continue
+    try:
+        data = get(lg, 3_000_000, 20)[0]
+        im = Image.open(io.BytesIO(data)).convert("RGBA")
+        bb = im.getbbox()
+        if bb: im = im.crop(bb)
+        im.thumbnail((400, 240))
+        im.save(f"web/logos/{c['id']}.png"); c["logo"] = f"logos/{c['id']}.png"; got += 1
+    except Exception as e:
+        print("logo fail", c["id"], e)
+json.dump(ch, open("web/channels.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+print("logos", got)
