@@ -139,6 +139,7 @@ class MainActivity : AppCompatActivity() {
             tiles.adapter?.notifyDataSetChanged()
             startPromos()
             hero.findViewById<TextView>(R.id.welcomeText).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
+            findViewById<TextView>(R.id.topWelcome).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
             showTab(Tab.HOME)
             if (savedInstanceState == null && prefs.getBoolean("startLast", false)) {
                 prefs.getString("lastId", null)?.let { id -> channels.firstOrNull { it.id == id }?.let { openPlayer(it) } }
@@ -294,12 +295,26 @@ class MainActivity : AppCompatActivity() {
             }
             box.minimumHeight = 0
             ((hero as LinearLayout).getChildAt(1).layoutParams as LinearLayout.LayoutParams).apply { width = ViewGroup.LayoutParams.MATCH_PARENT; weight = 0f }
-            listOf(R.id.wxMeta, R.id.wxDays, R.id.wxSpace).forEach { hero.findViewById<View>(it).visibility = View.GONE }
+            listOf(R.id.wxMeta, R.id.wxDays).forEach { hero.findViewById<View>(it).visibility = View.GONE }
             hero.findViewById<TextView>(R.id.wxIcon).textSize = 32f
             hero.findViewById<TextView>(R.id.wxTemp).textSize = 30f
             hero.findViewById<TextView>(R.id.wxChg).setText(R.string.wx_change_phone)
             hero.findViewById<View>(R.id.wxBox).setPadding((12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
         }
+        if (tv) {
+            // TV: سەرێ بچووکتر — بلندیا دیارکری، ڕیکلام ب پانیا دیارکری، بخێرهاتن دچیتە سەری
+            val h = hero as LinearLayout
+            h.layoutParams = h.layoutParams.apply { height = (172 * d).toInt() }
+            box.minimumHeight = 0
+            (h.getChildAt(1).layoutParams as LinearLayout.LayoutParams).apply { width = (550 * d).toInt(); weight = 0f }
+            (box.layoutParams as LinearLayout.LayoutParams).apply { width = 0; weight = 1f }
+            hero.findViewById<View>(R.id.welcome).visibility = View.GONE
+            hero.findViewById<View>(R.id.promoBox).layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT
+            hero.findViewById<ImageView>(R.id.promo).apply {
+                layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT
+                adjustViewBounds = false
+            }
+        } else findViewById<View>(R.id.topWelcome).visibility = View.GONE
         box.setOnClickListener { pickCity() }
         loadWeather()
     }
@@ -340,14 +355,14 @@ class MainActivity : AppCompatActivity() {
         val d = resources.displayMetrics.density
         for (day in w.days.take(4)) {
             days.addView(TextView(this).apply {
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply {
                     marginStart = (3 * d).toInt(); marginEnd = (3 * d).toInt()
                 }
                 background = getDrawable(R.drawable.wx_day)
                 gravity = android.view.Gravity.CENTER
                 setPadding(0, (4 * d).toInt(), 0, (4 * d).toInt())
                 setTextColor(0xFFDFE6FF.toInt())
-                textSize = 10f
+                textSize = 11f
                 text = "${Weather.weekday(day.weekday)}\n${Weather.icon(day.code).first}\n${day.max}°  ${day.min}°"
             })
         }

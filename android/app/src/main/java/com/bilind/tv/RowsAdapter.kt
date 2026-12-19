@@ -117,7 +117,6 @@ class CardAdapter(
                 v.findViewById<TextView>(R.id.num)?.textSize = 10f
             }
         }
-        if (kind == CardKind.RECENT) v.layoutParams = v.layoutParams.apply { width = (240 * d).toInt(); height = (135 * d).toInt() }
         return VH(v)
     }
 
