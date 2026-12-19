@@ -2,13 +2,13 @@
 <!-- مێنیویا سەری (TV): هەلبژارتی = سۆر · ل سەر = ڕەخێ سپی -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true" android:state_selected="true">
-        <shape android:shape="rectangle"><solid android:color="#FF3D5A" /><corners android:radius="21dp" /><stroke android:width="3dp" android:color="#FFFFFF" /></shape>
+        <shape android:shape="rectangle"><solid android:color="#FF3D5A" /><corners android:radius="27dp" /><stroke android:width="4dp" android:color="#FFFFFF" /></shape>
     </item>
     <item android:state_focused="true">
-        <shape android:shape="rectangle"><solid android:color="#2EFFFFFF" /><corners android:radius="21dp" /><stroke android:width="3dp" android:color="#FFFFFF" /></shape>
+        <shape android:shape="rectangle"><solid android:color="#2EFFFFFF" /><corners android:radius="27dp" /><stroke android:width="4dp" android:color="#FFFFFF" /></shape>
     </item>
     <item android:state_selected="true">
-        <shape android:shape="rectangle"><solid android:color="#FF3D5A" /><corners android:radius="21dp" /></shape>
+        <shape android:shape="rectangle"><solid android:color="#FF3D5A" /><corners android:radius="27dp" /></shape>
     </item>
-    <item><shape android:shape="rectangle"><solid android:color="#00000000" /></shape></item>
+    <item><shape android:shape="rectangle"><solid android:color="#12FFFFFF" /><corners android:radius="27dp" /></shape></item>
 </selector>

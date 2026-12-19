@@ -211,35 +211,42 @@ class MainActivity : AppCompatActivity() {
             side.background = android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xF50A0F24.toInt(), 0x000A0F24))
             side.setPadding((22 * d).toInt(), 0, (22 * d).toInt(), 0)
-            side.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (66 * d).toInt())
+            side.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (84 * d).toInt())
             (side.getChildAt(0).layoutParams as LinearLayout.LayoutParams).apply {
-                width = (40 * d).toInt(); height = (40 * d).toInt(); bottomMargin = 0; marginStart = 0
+                width = (54 * d).toInt(); height = (54 * d).toInt(); bottomMargin = 0; marginStart = 0
             }
             side.addView(TextView(this).apply {
                 text = SpannableString("Bilind TV").apply { setSpan(ForegroundColorSpan(0xFFFFB020.toInt()), 7, 9, 0) }
-                setTextColor(0xFFFFFFFF.toInt()); textSize = 20f; setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setTextColor(0xFFFFFFFF.toInt()); textSize = 24f; setTypeface(typeface, android.graphics.Typeface.BOLD)
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                    marginStart = (8 * d).toInt(); marginEnd = (18 * d).toInt()
+                    marginStart = (10 * d).toInt(); marginEnd = (14 * d).toInt()
                 }
             }, 1)
             menu.orientation = LinearLayout.HORIZONTAL
-            menu.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            menu.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             for (i in 0 until menu.childCount) {
                 val v = menu.getChildAt(i) as LinearLayout
                 v.background = getDrawable(R.drawable.menu_top)
-                v.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (42 * d).toInt()).apply { marginEnd = (6 * d).toInt() }
-                v.setPadding((14 * d).toInt(), 0, (14 * d).toInt(), 0)
-                v.findViewById<TextView>(R.id.micon).apply { textSize = 17f; layoutParams.width = ViewGroup.LayoutParams.WRAP_CONTENT }
+                v.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (54 * d).toInt()).apply { marginEnd = (6 * d).toInt() }
+                v.setPadding((15 * d).toInt(), 0, (15 * d).toInt(), 0)
+                v.findViewById<TextView>(R.id.micon).apply { textSize = 22f; layoutParams.width = ViewGroup.LayoutParams.WRAP_CONTENT }
                 v.findViewById<TextView>(R.id.mlabel).apply {
-                    visibility = View.VISIBLE; textSize = 15f
+                    visibility = View.VISIBLE; textSize = 18f; setTextColor(0xFFE6EBFF.toInt())
                     (layoutParams as LinearLayout.LayoutParams).marginStart = (8 * d).toInt()
                 }
+                // دوگمەیا ل سەر: پچەکێ مەزنتر
+                v.setOnFocusChangeListener { x, f -> val k = if (f) 1.08f else 1f; x.animate().scaleX(k).scaleY(k).setDuration(130).start() }
             }
             // کاتژمێر دچیتە د مێنیوێ دا · شریتێ ناڤی یێ کەڤن نامینیت
             val brand = findViewById<View>(R.id.brand)
             val clockBox = findViewById<View>(R.id.clock).parent as View
             (clockBox.parent as ViewGroup).removeView(clockBox)
+            side.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))   // جهـ د ناڤبەرا مێنیوێ و کاتژمێرێ دا
             side.addView(clockBox)
+            findViewById<TextView>(R.id.clock).textSize = 28f
+            findViewById<TextView>(R.id.date).textSize = 14f
+            // ناڤەڕۆک: هەمی پانی + هەمی بلندیا مای ل بن مێنیوێ
+            findViewById<View>(R.id.content).layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
             (brand.parent as View).visibility = View.GONE
             (findViewById<View>(R.id.content)).setPadding((20 * d).toInt(), (4 * d).toInt(), (20 * d).toInt(), 0)
         } else {
