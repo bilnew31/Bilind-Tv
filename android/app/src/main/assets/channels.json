@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 7,
+  "version": 8,
   "categories": [
     {
       "id": "news",
@@ -190,7 +190,7 @@
       "id": "avafamily",
       "name": "AVA Family – ئاڤا فامیلی",
       "category": "general",
-      "logo": "",
+      "logo": "logos/avafamily.png",
       "url": "https://familyhls.avatv.live/hls/stream.m3u8"
     },
     {
@@ -225,7 +225,7 @@
       "id": "kurd4",
       "name": "4Kurd",
       "category": "art",
-      "logo": "",
+      "logo": "logos/kurd4.png",
       "url": "https://4kuhls.persiana.live/hls/stream.m3u8"
     },
     {
@@ -241,6 +241,272 @@
       "category": "kids",
       "logo": "logos/afarin.png",
       "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"
+    },
+    {
+      "id": "ava",
+      "name": "AVA – ئاڤا",
+      "category": "news",
+      "logo": "logos/ava.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8"
+    },
+    {
+      "id": "nrt",
+      "name": "NRT – ئێن ئاڕ تی",
+      "category": "news",
+      "logo": "logos/nrt.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8"
+    },
+    {
+      "id": "zagros24",
+      "name": "Zagros 24 – زاگرۆس ٢٤",
+      "category": "news",
+      "logo": "",
+      "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8"
+    },
+    {
+      "id": "kirkuk",
+      "name": "Kirkuk TV – کەرکووک",
+      "category": "general",
+      "logo": "logos/kirkuk.png",
+      "url": "https://live.kirkuklive.live/hls/stream/index.m3u8"
+    },
+    {
+      "id": "gkplus",
+      "name": "GK+ – گەلی کوردستان",
+      "category": "general",
+      "logo": "logos/gkplus.png",
+      "url": "https://live.host247.net/gk/gkplus/playlist.m3u8"
+    },
+    {
+      "id": "halabja",
+      "name": "Halabja TV – هەڵەبجە",
+      "category": "general",
+      "logo": "",
+      "url": "http://halabjatv.ddns.net:40/live/halabjatv/playlist.m3u8"
+    },
+    {
+      "id": "shna",
+      "name": "Shna TV – شنە",
+      "category": "general",
+      "logo": "logos/shna.png",
+      "url": "https://rebin4k.kanalakan.xyz/stream/32/wfUgca4qgiY"
+    },
+    {
+      "id": "ranya",
+      "name": "Ranya TV – ڕانیە",
+      "category": "general",
+      "logo": "logos/ranya.png",
+      "url": "https://ranyatv.avrstream.com/RanyaTV/playlist.m3u8"
+    },
+    {
+      "id": "ranyacity",
+      "name": "Ranya City",
+      "category": "general",
+      "logo": "logos/ranyacity.png",
+      "url": "https://avr.host247.net/Ranya/RanyaCity/playlist.m3u8"
+    },
+    {
+      "id": "qallat",
+      "name": "Qallat TV – قەڵات",
+      "category": "general",
+      "logo": "",
+      "url": "http://213.32.255.86:1935/live/Qellat_tv/playlist.m3u8"
+    },
+    {
+      "id": "rawshan",
+      "name": "Rawshan TV – ڕەوشەن",
+      "category": "general",
+      "logo": "",
+      "url": "http://rawshan.ddns.net:1935/live/rawshantv/playlist.m3u8"
+    },
+    {
+      "id": "eurokurd",
+      "name": "Euro Kurd TV",
+      "category": "general",
+      "logo": "logos/eurokurd.png",
+      "url": "http://baskhd.ddns.net:40/live/Eurokurd/index.m3u8"
+    },
+    {
+      "id": "bask",
+      "name": "Bask TV – باسک",
+      "category": "general",
+      "logo": "logos/bask.png",
+      "url": "http://baskhd.ddns.net:40/live/baskhd/playlist.m3u8"
+    },
+    {
+      "id": "infinity",
+      "name": "Infinity TV",
+      "category": "general",
+      "logo": "",
+      "url": "https://cdn.karwan.tv/infinity-tv/index.m3u8"
+    },
+    {
+      "id": "niroj",
+      "name": "Niroj TV – نیرۆژ",
+      "category": "general",
+      "logo": "",
+      "url": "https://cdn.karwan.tv/niroj-tv/index.m3u8"
+    },
+    {
+      "id": "wella",
+      "name": "Walla TV – واڵا",
+      "category": "general",
+      "logo": "",
+      "url": "https://cdn.karwan.tv/wallatv/index.m3u8"
+    },
+    {
+      "id": "peshang",
+      "name": "Peshang TV – پێشەنگ",
+      "category": "general",
+      "logo": "logos/peshang.png",
+      "url": "https://stream.forcaroo.com/stream/hls/desktop.m3u8"
+    },
+    {
+      "id": "shar",
+      "name": "Shar TV – شار",
+      "category": "general",
+      "logo": "logos/shar.png",
+      "url": "http://avrstream.com:1935/live/SHARTV/playlist.m3u8"
+    },
+    {
+      "id": "khak",
+      "name": "Khak TV – خاک",
+      "category": "general",
+      "logo": "",
+      "url": "http://khakhd.ddns.net:1935/stream/khakhd/playlist.m3u8"
+    },
+    {
+      "id": "derin",
+      "name": "Derin TV",
+      "category": "general",
+      "logo": "",
+      "url": "http://baskhd.ddns.net:40/live/Derin/index.m3u8?checkedby:Halabja88"
+    },
+    {
+      "id": "sharay",
+      "name": "Alternative Sharay TV",
+      "category": "general",
+      "logo": "",
+      "url": "https://hlspackager.akamaized.net/live/DB/ALTERNATIVE_SHORAI_TV/HLS/ALTERNATIVE_SHORAI_TV-avc1_1500000=10001.m3u8"
+    },
+    {
+      "id": "barin",
+      "name": "Barin Family TV",
+      "category": "general",
+      "logo": "",
+      "url": "http://baskhd.ddns.net:40/live/BarinfamilyHD/mono.m3u8"
+    },
+    {
+      "id": "denge",
+      "name": "Denge TV – دەنگ",
+      "category": "general",
+      "logo": "",
+      "url": "https://dengetv.ozelip.com:3143/live/dengelive.m3u8"
+    },
+    {
+      "id": "welat",
+      "name": "Welat TV – وەلات",
+      "category": "badinan",
+      "logo": "",
+      "url": "http://stream.welattv.net:1935/welat/tv/playlist.m3u8"
+    },
+    {
+      "id": "benar",
+      "name": "Benar TV – بەنار (زاخۆ)",
+      "category": "badinan",
+      "logo": "logos/benar.png",
+      "url": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8"
+    },
+    {
+      "id": "imk",
+      "name": "IMK TV",
+      "category": "religion",
+      "logo": "logos/imk.png",
+      "url": "http://imkhd.ddns.net:1935/live/imkhd/playlist.m3u8"
+    },
+    {
+      "id": "imkquran",
+      "name": "IMK Quran – قورئان",
+      "category": "religion",
+      "logo": "",
+      "url": "http://avrstream.com:1935/live/IMKQURANHD/playlist.m3u8"
+    },
+    {
+      "id": "ashtiquran",
+      "name": "Ashti Quran – ئاشتی قورئان",
+      "category": "religion",
+      "logo": "logos/ashtiquran.png",
+      "url": "http://avrstream.com:1935/live/AshtiTV/playlist.m3u8"
+    },
+    {
+      "id": "amozhgariacademy",
+      "name": "Academy Amozhgari",
+      "category": "religion",
+      "logo": "logos/amozhgariacademy.png",
+      "url": "https://app-live.org/live/a267c1b3/index.m3u8"
+    },
+    {
+      "id": "mihrab",
+      "name": "Mihrab TV – میحراب",
+      "category": "religion",
+      "logo": "",
+      "url": "http://baskhd.ddns.net:40/live/MihrabTV/playlist.m3u8"
+    },
+    {
+      "id": "wallaquran",
+      "name": "Walla Quran – واڵا قورئان",
+      "category": "religion",
+      "logo": "",
+      "url": "http://cdn.karwan.tv/WALAQURAN/index.m3u8"
+    },
+    {
+      "id": "sada",
+      "name": "Sada TV – سەدا",
+      "category": "religion",
+      "logo": "",
+      "url": "http://sada-hd.ddns.net:40/live/sadatv/index.m3u8?checkedby:Halabja88"
+    },
+    {
+      "id": "soran",
+      "name": "Soran Entertainment",
+      "category": "art",
+      "logo": "logos/soran.png",
+      "url": "http://avrstream.com:1935/live/SoranEntertainment/playlist.m3u8"
+    },
+    {
+      "id": "redtv",
+      "name": "Red TV",
+      "category": "art",
+      "logo": "logos/redtv.png",
+      "url": "http://avrstream.com:1935/live/REDTV/playlist.m3u8"
+    },
+    {
+      "id": "ala",
+      "name": "ALA TV",
+      "category": "art",
+      "logo": "",
+      "url": "http://avrstream.com:1935/live/ala-hd/playlist.m3u8"
+    },
+    {
+      "id": "kidco",
+      "name": "Kidco TV – زارۆک",
+      "category": "kids",
+      "logo": "logos/kidco.png",
+      "url": "http://avrstream.com:1935/live/kidcohd/playlist.m3u8"
+    },
+    {
+      "id": "superkrd",
+      "name": "Super KRD Kids",
+      "category": "kids",
+      "logo": "",
+      "url": "https://super.krd/live/kids.m3u8"
+    },
+    {
+      "id": "zaroksorani",
+      "name": "Zarok TV Soranî – زارۆک",
+      "category": "kids",
+      "logo": "logos/zaroksorani.png",
+      "url": "https://zindisorani.zaroktv.com.tr/hls/0/stream.m3u8"
     },
     {
       "id": "w-alghadtv-eg",

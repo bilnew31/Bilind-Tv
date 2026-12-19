@@ -281,7 +281,7 @@
       "id": "halabja",
       "name": "Halabja TV – هەڵەبجە",
       "category": "general",
-      "logo": "logos/halabja.png",
+      "logo": "",
       "url": "http://halabjatv.ddns.net:40/live/halabjatv/playlist.m3u8"
     },
     {
@@ -393,7 +393,7 @@
       "id": "barin",
       "name": "Barin Family TV",
       "category": "general",
-      "logo": "logos/barin.png",
+      "logo": "",
       "url": "http://baskhd.ddns.net:40/live/BarinfamilyHD/mono.m3u8"
     },
     {
@@ -407,8 +407,8 @@
       "id": "welat",
       "name": "Welat TV – وەلات",
       "category": "badinan",
-      "logo": "logos/welat.png",
-      "url": "https://stream.badinan.xyz/welat/tv/playlist.m3u8"
+      "logo": "",
+      "url": "http://stream.welattv.net:1935/welat/tv/playlist.m3u8"
     },
     {
       "id": "benar",
@@ -428,7 +428,7 @@
       "id": "imkquran",
       "name": "IMK Quran – قورئان",
       "category": "religion",
-      "logo": "logos/imkquran.png",
+      "logo": "",
       "url": "http://avrstream.com:1935/live/IMKQURANHD/playlist.m3u8"
     },
     {
@@ -484,7 +484,7 @@
       "id": "ala",
       "name": "ALA TV",
       "category": "art",
-      "logo": "logos/ala.png",
+      "logo": "",
       "url": "http://avrstream.com:1935/live/ala-hd/playlist.m3u8"
     },
     {
