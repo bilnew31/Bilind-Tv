@@ -75,6 +75,11 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
 
     override fun getItemCount() = rows.size + off
 
+    override fun onViewAttachedToWindow(holder: RecyclerView.ViewHolder) {
+        super.onViewAttachedToWindow(holder)
+        if (holder is VH && !holder.list.hasFocus()) holder.list.post { if (!holder.list.hasFocus()) holder.list.scrollToPosition(0) }
+    }
+
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder !is VH) return
         val h = holder
@@ -84,6 +89,8 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
         // ڕێزا کوردی: هەمی کەنال · ڕێزێت دی: 40
         h.list.adapter = CardAdapter(if (row.kind == CardKind.ROUND) row.channels else row.channels.take(40), row.kind, cb)
         h.list.scrollToPosition(0)   // هەردەم ژ دەستپێکێ
+        // ل سەر TV (RTL) جارنان ڕێز پشتی ئێکەمین layout دچیتە دوماهیێ: دیسان بزڤڕینە دەستپێکێ
+        h.list.post { if (!h.list.hasFocus()) h.list.scrollToPosition(0) }
     }
 }
 

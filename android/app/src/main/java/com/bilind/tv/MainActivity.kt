@@ -600,6 +600,9 @@ class MainActivity : AppCompatActivity() {
         if (p == RecyclerView.NO_POSITION) return false
         val t = p + dir
         if (t < 1 || t >= rowsAdapter.itemCount) return false   // 0 = سەر (ڕیکلام و کەش و هەوا)
+        // ڕێزا تو ژێ دەردکەڤی دزڤڕیتە دەستپێکێ
+        val from = v.findViewById<RecyclerView>(R.id.rowList)
+        if (from != null) from.post { if (!from.hasFocus()) from.scrollToPosition(0) }
         val focusFirst = {
             val inner = rows.findViewHolderForAdapterPosition(t)?.itemView?.findViewById<RecyclerView>(R.id.rowList)
             if (inner != null) {
