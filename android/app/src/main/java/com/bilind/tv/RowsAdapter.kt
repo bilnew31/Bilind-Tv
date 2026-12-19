@@ -104,6 +104,7 @@ class CardAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val v = LayoutInflater.from(parent.context).inflate(if (kind == CardKind.ROUND) R.layout.item_round else R.layout.item_card, parent, false)
         val d = parent.resources.displayMetrics.density
+        if (kind == CardKind.RECENT) v.layoutParams = v.layoutParams.apply { width = (225 * d).toInt(); height = (127 * d).toInt() }
         if (fill) {
             // ل سەر TV یێ 5 ستون: کارت ب پانیا ستونێ و ڕێژا 16:9
             val span = ((parent as? RecyclerView)?.layoutManager as? androidx.recyclerview.widget.GridLayoutManager)?.spanCount ?: 2
