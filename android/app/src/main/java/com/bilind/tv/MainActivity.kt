@@ -142,7 +142,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun buildCategories() {
         cats.removeAllViews()
-        val all = listOf(Category("all", getString(R.string.all)), Category("fav", getString(R.string.favorites))) + data.categories
+        val all = listOf(Category("all", getString(R.string.all)), Category("fav", getString(R.string.favorites)), Category("ku", getString(R.string.kurdish))) + data.categories
         for (c in all) {
             val b = layoutInflater.inflate(R.layout.item_category, cats, false) as TextView
             b.text = c.name
@@ -160,7 +160,11 @@ class MainActivity : AppCompatActivity() {
     private fun applyFilter() {
         val q = search.text.toString().trim().lowercase()
         shown = data.channels.filter {
-            (currentCat == "all" || (if (currentCat == "fav") favs.contains(it.id) else it.category == currentCat)) &&
+            (currentCat == "all" || when (currentCat) {
+                "fav" -> favs.contains(it.id)
+                "ku" -> !it.id.startsWith("w-")
+                else -> it.category == currentCat
+            }) &&
                 (q.isEmpty() || it.name.lowercase().contains(q))
         }
         adapter.items = shown
