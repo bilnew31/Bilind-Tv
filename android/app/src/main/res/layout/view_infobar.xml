@@ -8,16 +8,17 @@
     android:layout_marginEnd="28dp"
     android:layout_marginBottom="22dp"
     android:clipChildren="false"
-    android:paddingTop="16dp">
+    android:clipToPadding="false">
 
     <LinearLayout
         android:id="@+id/ibBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
         android:background="@drawable/infobar_bg"
         android:orientation="vertical"
         android:paddingStart="20dp"
-        android:paddingTop="18dp"
+        android:paddingTop="26dp"
         android:paddingEnd="20dp"
         android:paddingBottom="12dp">
 
@@ -149,14 +150,13 @@
         android:layoutDirection="ltr"
         android:orientation="horizontal"
         android:paddingStart="6dp"
-        android:paddingTop="4dp"
-        android:paddingEnd="14dp"
-        android:paddingBottom="4dp"
-        android:translationY="-16dp">
+        android:paddingTop="5dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="5dp">
 
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_launcher" />
 
@@ -164,9 +164,10 @@
             android:id="@+id/ibBrandText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="10dp"
+            android:letterSpacing="0.03"
             android:textColor="#FFFFFF"
-            android:textSize="15sp"
+            android:textSize="19sp"
             android:textStyle="bold" />
     </LinearLayout>
 </FrameLayout>

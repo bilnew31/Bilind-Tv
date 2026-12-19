@@ -214,6 +214,14 @@ class PlayerActivity : AppCompatActivity() {
                     cornerRadius = 22 * resources.displayMetrics.density
                     setStroke(1, 0x33FFFFFF)
                 }
+                // ڕەخێ نیشانا Bilind TV ب ڕەنگێ کەنالی
+                ib.findViewById<View>(R.id.ibBrand).background = android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+                    intArrayOf(0xFF0E1430.toInt(), 0xFF1C2547.toInt())
+                ).apply {
+                    cornerRadius = 999f
+                    setStroke((2 * resources.displayMetrics.density).toInt(), (c and 0x00FFFFFF) or 0xFF000000.toInt())
+                }
             }
         }
     }

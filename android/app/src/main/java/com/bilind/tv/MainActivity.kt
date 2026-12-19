@@ -20,13 +20,7 @@ import android.widget.TextView
 import androidx.annotation.OptIn
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.hls.HlsMediaSource
-import androidx.media3.ui.PlayerView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -125,7 +119,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.reset).setOnClickListener {
             UserPrefs.resetOrder(this); applyOrder(); picked = null; applyList(); buildRows(); flash(getString(R.string.order_reset))
         }
-        hero.findViewById<View>(R.id.preview).setOnClickListener { previewChannel?.let { openPlayer(it) } }
+        setupWeather()
 
         buildMenu()
         startClock()
@@ -249,7 +243,6 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.listView).visibility = if (t in listOf(Tab.GROUP, Tab.QURAN, Tab.KIDS, Tab.SEARCH, Tab.FAV)) View.VISIBLE else View.GONE
         findViewById<View>(R.id.ghead).visibility = if (t == Tab.GROUP) View.VISIBLE else View.GONE
         search.visibility = if (t == Tab.SEARCH) View.VISIBLE else View.GONE
-        if (t != Tab.HOME) stopPreview()
         when (t) {
             Tab.HOME -> { buildRows(); rows.post { focusFirstInRows() } }
             Tab.CATS -> { tiles.adapter?.notifyDataSetChanged(); tiles.post { tiles.getChildAt(0)?.requestFocus() } }
@@ -274,62 +267,86 @@ class MainActivity : AppCompatActivity() {
         list += Row("☀ " + getString(R.string.row_kurdish), channels.filter { Groups.isKurdish(it) }, CardKind.ROUND)
         for (g in Groups.all.drop(1)) list += Row("${g.icon} ${g.name}", channels.filter(g.match))
         rowsAdapter.rows = list.filter { it.channels.isNotEmpty() }
-        if (previewChannel == null) onChannelFocus(recent.firstOrNull() ?: channels.first())
+        if (!focusedOnce) onChannelFocus(recent.firstOrNull() ?: channels.first())
     }
 
-    // ---- پێشانگەها ڤیدیۆیێ (تیڤی) ----
-    private var previewChannel: Channel? = null
-    private var previewPlayer: ExoPlayer? = null
-    private var previewJob: Job? = null
+    // ---- کەش و هەوا (ل جهێ پێشانگەها ڤیدیۆیێ) ----
+    private var focusedOnce = false
+    private var wxJob: Job? = null
 
     private fun onChannelFocus(c: Channel) {
+        focusedOnce = true
         lifecycleScope.launch { Tint.apply(findViewById(R.id.tint), Tint.of(this@MainActivity, c)) }
-        if (tab != Tab.HOME) return
-        val hero = this.hero.findViewById<View>(R.id.preview)
-        if (!tv) { hero.visibility = View.GONE; return }
-        if (previewChannel?.id == c.id) return
-        previewChannel = c
-        hero.findViewById<TextView>(R.id.pvName).text = c.name
-        val g = Groups.of(c)
-        hero.findViewById<TextView>(R.id.pvMeta).text = "${numbers[c.id] ?: ""}  ·  ${g.icon} ${g.name}"
-        val logo = hero.findViewById<ImageView>(R.id.pvLogo)
-        logo.alpha = 1f
-        if (c.logo.isNotBlank()) logo.load(Media.url(this, c.logo)) else logo.setImageDrawable(null)
-        previewPlayer?.stop()
-        previewJob?.cancel()
-        if (!UserPrefs.previewOn(this)) return
-        previewJob = lifecycleScope.launch {
-            delay(1200)   // پشتی ڕاوەستیانێ ل سەر کەنالی
-            val p = previewPlayer ?: ExoPlayer.Builder(this@MainActivity).build().also { np ->
-                np.volume = 0f
-                np.trackSelectionParameters = np.trackSelectionParameters.buildUpon().setMaxVideoSize(Int.MAX_VALUE, 480).build()
-                hero.findViewById<PlayerView>(R.id.pvPlayer).player = np
-                np.addListener(object : Player.Listener {
-                    override fun onPlaybackStateChanged(state: Int) {
-                        if (state == Player.STATE_READY) logo.animate().alpha(0f).setDuration(400).start()
-                    }
-                })
-                previewPlayer = np
+    }
+
+    private fun setupWeather() {
+        val box = hero.findViewById<View>(R.id.preview)
+        val d = resources.displayMetrics.density
+        if (!tv) {
+            // موبایل: شریتەکێ بچووک ل سەر جهێ ڕیکلامێ
+            (hero as LinearLayout).orientation = LinearLayout.VERTICAL
+            box.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                bottomMargin = (10 * d).toInt()
             }
-            val src = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(PlayerActivity.DEFAULT_UA)
-            p.setMediaSource(HlsMediaSource.Factory(src).createMediaSource(MediaItem.fromUri(c.url)))
-            p.prepare()
-            p.playWhenReady = true
+            box.minimumHeight = 0
+            (hero.getChildAt(1).layoutParams as LinearLayout.LayoutParams).apply { width = ViewGroup.LayoutParams.MATCH_PARENT; weight = 0f }
+            listOf(R.id.wxMeta, R.id.wxDays, R.id.wxSpace).forEach { hero.findViewById<View>(it).visibility = View.GONE }
+            hero.findViewById<TextView>(R.id.wxIcon).textSize = 32f
+            hero.findViewById<TextView>(R.id.wxTemp).textSize = 30f
+            hero.findViewById<TextView>(R.id.wxChg).setText(R.string.wx_change_phone)
+            hero.findViewById<View>(R.id.wxBox).setPadding((12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
+        }
+        box.setOnClickListener { pickCity() }
+        loadWeather()
+    }
+
+    private fun pickCity() {
+        val names = Weather.cities.map { it.name }.toTypedArray()
+        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.wx_pick)
+            .setSingleChoiceItems(names, Weather.cityIndex(this)) { dlg, i ->
+                Weather.saveCity(this, i); dlg.dismiss(); loadWeather()
+            }
+            .show()
+    }
+
+    private fun loadWeather() {
+        val city = Weather.cities[Weather.cityIndex(this)]
+        hero.findViewById<TextView>(R.id.wxCity).text = "📍 ${city.name}"
+        val cond = hero.findViewById<TextView>(R.id.wxCond)
+        if (hero.findViewById<TextView>(R.id.wxTemp).text.isNullOrEmpty()) cond.setText(R.string.wx_loading)
+        wxJob?.cancel()
+        wxJob = lifecycleScope.launch {
+            while (true) {
+                val w = Weather.load(city)
+                if (w == null) { cond.setText(R.string.wx_error) } else showWeather(w)
+                delay(if (w == null) 60_000 else 15 * 60_000)
+            }
         }
     }
 
-    private fun stopPreview() {
-        previewJob?.cancel()
-        previewPlayer?.stop()
-        hero.findViewById<ImageView>(R.id.pvLogo).alpha = 1f
-    }
-
-    override fun onStop() {
-        super.onStop()
-        previewJob?.cancel()
-        previewPlayer?.release()
-        previewPlayer = null
-        previewChannel = null
+    private fun showWeather(w: Weather.Now) {
+        val (ic, tx) = Weather.icon(w.code)
+        hero.findViewById<TextView>(R.id.wxIcon).text = ic
+        hero.findViewById<TextView>(R.id.wxTemp).text = "${w.temp}°"
+        hero.findViewById<TextView>(R.id.wxCond).text = "$tx  ·  ${w.max}° / ${w.min}°"
+        hero.findViewById<TextView>(R.id.wxMeta).text = "💧 شێدار ${w.humidity}%     🌬 با ${w.wind} km/h"
+        val days = hero.findViewById<LinearLayout>(R.id.wxDays)
+        days.removeAllViews()
+        val d = resources.displayMetrics.density
+        for (day in w.days.take(4)) {
+            days.addView(TextView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = (3 * d).toInt(); marginEnd = (3 * d).toInt()
+                }
+                background = getDrawable(R.drawable.wx_day)
+                gravity = android.view.Gravity.CENTER
+                setPadding(0, (4 * d).toInt(), 0, (4 * d).toInt())
+                setTextColor(0xFFDFE6FF.toInt())
+                textSize = 10f
+                text = "${Weather.weekday(day.weekday)}\n${Weather.icon(day.code).first}\n${day.max}°  ${day.min}°"
+            })
+        }
     }
 
     // ================= پۆلێن =================
@@ -480,8 +497,6 @@ class MainActivity : AppCompatActivity() {
             listOf("home" to getString(R.string.set_start_home), "last" to getString(R.string.set_start_last)), "startMode", "home") {
             prefs.edit().putBoolean("startLast", it == "last").apply()
         }
-        section(R.string.set_preview, R.string.set_preview_desc,
-            listOf("on" to getString(R.string.on), "off" to getString(R.string.off)), "preview", "on")
         section(R.string.set_quality, R.string.set_quality_desc,
             listOf("auto" to getString(R.string.auto), "480" to "480p", "720" to "720p", "1080" to "1080p"), "quality", "auto")
         section(R.string.set_order, R.string.set_order_desc,
@@ -626,7 +641,6 @@ class MainActivity : AppCompatActivity() {
     private fun openPlayer(c: Channel) {
         val index = channels.indexOfFirst { it.id == c.id }
         if (index < 0) return
-        stopPreview()
         Ads.beforeChannel(this) {
             startActivity(Intent(this, PlayerActivity::class.java).apply {
                 putExtra(PlayerActivity.EXTRA_IDS, channels.map { it.id }.toTypedArray())
@@ -635,7 +649,7 @@ class MainActivity : AppCompatActivity() {
                 putExtra(PlayerActivity.EXTRA_LOGOS, channels.map { it.logo }.toTypedArray())
                 putExtra(PlayerActivity.EXTRA_GROUPS, channels.map {
                     val g = Groups.of(it)
-                    (if (Groups.isKurdish(it)) "☀ کوردی  ·  " else "") + "${g.icon} ${g.name}"
+                    (if (Groups.isKurdish(it) && g.id != "ku") "☀ کوردی  ·  " else "") + "${g.icon} ${g.name}"
                 }.toTypedArray())
                 putExtra(PlayerActivity.EXTRA_REFERERS, channels.map { it.referer }.toTypedArray())
                 putExtra(PlayerActivity.EXTRA_AGENTS, channels.map { it.userAgent }.toTypedArray())

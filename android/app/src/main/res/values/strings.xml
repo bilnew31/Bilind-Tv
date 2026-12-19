@@ -65,4 +65,9 @@
         <item>کانوونا دووێ</item><item>شوبات</item><item>ئادار</item><item>نیسان</item><item>گولان</item><item>حوزەیران</item>
         <item>تیرمەه</item><item>تەباخ</item><item>ئەیلوول</item><item>چریا ئێکێ</item><item>چریا دووێ</item><item>کانوونا ئێکێ</item>
     </string-array>
+    <string name="wx_change">OK بۆ گوهۆڕینا باژێری</string>
+    <string name="wx_change_phone">دەست لێ بدە بۆ گوهۆڕینێ</string>
+    <string name="wx_pick">📍 باژێرەکێ هەلبژێرە</string>
+    <string name="wx_loading">کەش و هەوا دهێتە ئینان…</string>
+    <string name="wx_error">نەشیا کەش و هەوایێ بینیت</string>
 </resources>
