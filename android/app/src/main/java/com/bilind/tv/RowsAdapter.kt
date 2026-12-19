@@ -30,8 +30,9 @@ fun bindLogo(logo: ImageView, letter: TextView, ch: Channel) {
     }
 }
 
-/** ڕێزا ئاسۆیی کو هەردەم ژ کەنالێ ئێکێ دەستپێدکەت (کەنالێ ئێکێ ل لایێ ڕاستێ، RTL) */
-class RowLayoutManager(ctx: android.content.Context) : LinearLayoutManager(ctx, HORIZONTAL, false) {
+/** ڕێزا ئاسۆیی: ب ئاراستەیا LTR + ڕێزکرنا بەروڤاژی، دا کەنالێ ئێکێ هەردەم ل لایێ ڕاستێ بیت
+ *  (ڕێزێت RTL ل سەر هندەک TV پشتی ڤەبوونێ ب خۆ دچوونە دوماهیێ) */
+class RowLayoutManager(ctx: android.content.Context) : LinearLayoutManager(ctx, HORIZONTAL, true) {
     var wantStart = true
     override fun onLayoutCompleted(state: RecyclerView.State) {
         super.onLayoutCompleted(state)
@@ -87,6 +88,7 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
             return holder
         }
         val h = VH(LayoutInflater.from(parent.context).inflate(R.layout.item_row, parent, false))
+        h.list.layoutDirection = View.LAYOUT_DIRECTION_LTR
         h.list.layoutManager = RowLayoutManager(parent.context)
         h.list.itemAnimator = null
         return h
@@ -131,6 +133,7 @@ class CardAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val v = LayoutInflater.from(parent.context).inflate(if (kind == CardKind.ROUND) R.layout.item_round else R.layout.item_card, parent, false)
+        v.layoutDirection = View.LAYOUT_DIRECTION_RTL   // ناڤەڕۆکا کارتێ وەک خۆ ب کوردی
         val d = parent.resources.displayMetrics.density
         if (kind == CardKind.ROUND && Ads.isTv(parent.context)) {
             // TV: بازنە 105 × 105 · ناڤ پیت 14
