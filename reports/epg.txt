@@ -1,0 +1,17 @@
+iptv-org matches: {'kurd4': [('4Kurd.fr', 0)], 'afarin': [('AfarinTV.iq', 0)], 'amozhgary': [('AmozhgaryTV.iq', 1)], 'avafamily': [('AVAFamily.ir', 0)], 'avar': [('AvarTV.iq', 0)], 'channel8': [('Channel8.iq', 0)], 'eman': [('EmanTv.iq', 0)], 'farmoda': [('FarmodaTV.iq', 0)], 'kirkuk': [('KirkukTV.iq', 1)], 'komala': [('KomalaTV.se', 0)], 'kurdchannel': [('KurdChannel.iq', 0)], 'k24': [('Kurdistan24.iq', 2)], 'kurdistantv': [('KurdistanTV.iq', 2)], 'kurdsat': [('Kurdsat.iq', 2)], 'kurdsatnews': [('KurdsatNews.iq', 0)], 'mixkurdy': [('Mixkurdy.iq', 0)], 'nrt': [('NRT.iq', 0), ('NRTTV.iq', 0)], 'nrtsport': [('NRTSport.iq', 0)], 'payam': [('PayamTV.iq', 1)], 'rudaw': [('RudawTV.iq', 1)], 'sercem': [('SercemTV.tr', 0)], 'waar': [('WaarTV.iq', 0)], 'welat': [('WelatTV.sy', 0)], 'zagros': [('ZagrosTV.iq', 0), ('ZagrosTV.ir', 0)], 'zarok': [('ZarokTV.tr', 0)]}
+xmltv matches: {}
+iptv-org ok
+epgshare01-index ok
+https://epg.pw/xmltv/epg_IQ.xml.gz error HTTP Error 404: Not Found
+https://epg.pw/xmltv/epg_TR.xml.gz error HTTP Error 404: Not Found
+https://epg.pw/xmltv/epg_IQ.xml error HTTP Error 404: Not Found
+https://www.open-epg.com/files/iraq1.xml.gz error HTTP Error 404: Not Found
+https://www.open-epg.com/files/iraq2.xml.gz error HTTP Error 404: Not Found
+https://www.open-epg.com/files/turkey1.xml.gz error HTTP Error 404: Not Found
+https://www.open-epg.com/files/kurdistan1.xml.gz error HTTP Error 404: Not Found
+https://iptv-epg.org/files/epg-iq.xml.gz error HTTP Error 404: Not Found
+https://iptv-epg.org/files/epg-tr.xml.gz ok 12119 KB
+https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz ok 1909602 KB parse-error out of memory: line 1, column 0
+https://epgshare01.online/epgshare01/epg_ripper_DISTROTV1.xml.gz ok 117 KB
+https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz ok 2364 KB
+https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz ok 18709 KB

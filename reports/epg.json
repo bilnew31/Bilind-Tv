@@ -1,0 +1,304 @@
+{
+ "iptv_org": {
+  "kurd4": [
+   {
+    "iptv_id": "4Kurd.fr",
+    "name": "4Kurd",
+    "guides": []
+   }
+  ],
+  "afarin": [
+   {
+    "iptv_id": "AfarinTV.iq",
+    "name": "Afarin TV",
+    "guides": []
+   }
+  ],
+  "amozhgary": [
+   {
+    "iptv_id": "AmozhgaryTV.iq",
+    "name": "Amozhgary TV",
+    "guides": [
+     {
+      "channel": "AmozhgaryTV.iq",
+      "feed": "SD",
+      "site": "sat.tv",
+      "site_id": "1#33#Amozhgary TV",
+      "site_name": "Amozhgary TV",
+      "lang": "en",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "avafamily": [
+   {
+    "iptv_id": "AVAFamily.ir",
+    "name": "AVA Family",
+    "guides": []
+   }
+  ],
+  "avar": [
+   {
+    "iptv_id": "AvarTV.iq",
+    "name": "Avar TV",
+    "guides": []
+   }
+  ],
+  "channel8": [
+   {
+    "iptv_id": "Channel8.iq",
+    "name": "Channel8",
+    "guides": []
+   }
+  ],
+  "eman": [
+   {
+    "iptv_id": "EmanTv.iq",
+    "name": "EmanTv",
+    "guides": []
+   }
+  ],
+  "farmoda": [
+   {
+    "iptv_id": "FarmodaTV.iq",
+    "name": "FarmodaTV",
+    "guides": []
+   }
+  ],
+  "kirkuk": [
+   {
+    "iptv_id": "KirkukTV.iq",
+    "name": "Kirkuk TV",
+    "guides": [
+     {
+      "channel": "KirkukTV.iq",
+      "feed": "SD",
+      "site": "sat.tv",
+      "site_id": "1#33#Kirkuk TV",
+      "site_name": "Kirkuk TV",
+      "lang": "en",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "komala": [
+   {
+    "iptv_id": "KomalaTV.se",
+    "name": "Komala TV",
+    "guides": []
+   }
+  ],
+  "kurdchannel": [
+   {
+    "iptv_id": "KurdChannel.iq",
+    "name": "Kurd Channel",
+    "guides": []
+   }
+  ],
+  "k24": [
+   {
+    "iptv_id": "Kurdistan24.iq",
+    "name": "Kurdistan 24",
+    "guides": [
+     {
+      "channel": "Kurdistan24.iq",
+      "feed": "SD",
+      "site": "sat.tv",
+      "site_id": "1#33#Kurdistan 24",
+      "site_name": "Kurdistan 24",
+      "lang": "en",
+      "sources": []
+     },
+     {
+      "channel": "Kurdistan24.iq",
+      "feed": "SD",
+      "site": "sky.com",
+      "site_id": "IT#5151",
+      "site_name": "Kurdistan 24 HD",
+      "lang": "it",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "kurdistantv": [
+   {
+    "iptv_id": "KurdistanTV.iq",
+    "name": "Kurdistan TV",
+    "guides": [
+     {
+      "channel": "KurdistanTV.iq",
+      "feed": "SD",
+      "site": "sat.tv",
+      "site_id": "1#33#Kurdistan TV",
+      "site_name": "Kurdistan TV",
+      "lang": "en",
+      "sources": []
+     },
+     {
+      "channel": "KurdistanTV.iq",
+      "feed": "SD",
+      "site": "tv.blue.ch",
+      "site_id": "235",
+      "site_name": "Kurdistan TV",
+      "lang": "ku",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "kurdsat": [
+   {
+    "iptv_id": "Kurdsat.iq",
+    "name": "Kurdsat",
+    "guides": [
+     {
+      "channel": "Kurdsat.iq",
+      "feed": "SD",
+      "site": "sat.tv",
+      "site_id": "1#33#Kurdsat",
+      "site_name": "Kurdsat",
+      "lang": "en",
+      "sources": []
+     },
+     {
+      "channel": "Kurdsat.iq",
+      "feed": "SD",
+      "site": "tv.blue.ch",
+      "site_id": "236",
+      "site_name": "Kurdsat",
+      "lang": "ku",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "kurdsatnews": [
+   {
+    "iptv_id": "KurdsatNews.iq",
+    "name": "Kurdsat News",
+    "guides": []
+   }
+  ],
+  "mixkurdy": [
+   {
+    "iptv_id": "Mixkurdy.iq",
+    "name": "Mixkurdy",
+    "guides": []
+   }
+  ],
+  "nrt": [
+   {
+    "iptv_id": "NRT.iq",
+    "name": "NRT",
+    "guides": []
+   },
+   {
+    "iptv_id": "NRTTV.iq",
+    "name": "NRT TV",
+    "guides": []
+   }
+  ],
+  "nrtsport": [
+   {
+    "iptv_id": "NRTSport.iq",
+    "name": "NRT Sport",
+    "guides": []
+   }
+  ],
+  "payam": [
+   {
+    "iptv_id": "PayamTV.iq",
+    "name": "Payam TV",
+    "guides": [
+     {
+      "channel": "PayamTV.iq",
+      "feed": "SD",
+      "site": "sat.tv",
+      "site_id": "1#33#Payam TV",
+      "site_name": "Payam TV",
+      "lang": "en",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "rudaw": [
+   {
+    "iptv_id": "RudawTV.iq",
+    "name": "Rudaw TV",
+    "guides": [
+     {
+      "channel": "RudawTV.iq",
+      "feed": "SD",
+      "site": "tv.blue.ch",
+      "site_id": "372",
+      "site_name": "Rudaw TV",
+      "lang": "en",
+      "sources": []
+     }
+    ]
+   }
+  ],
+  "sercem": [
+   {
+    "iptv_id": "SercemTV.tr",
+    "name": "Sercem TV",
+    "guides": []
+   }
+  ],
+  "waar": [
+   {
+    "iptv_id": "WaarTV.iq",
+    "name": "Waar TV",
+    "guides": []
+   }
+  ],
+  "welat": [
+   {
+    "iptv_id": "WelatTV.sy",
+    "name": "Welat TV",
+    "guides": []
+   }
+  ],
+  "zagros": [
+   {
+    "iptv_id": "ZagrosTV.iq",
+    "name": "Zagros TV",
+    "guides": []
+   },
+   {
+    "iptv_id": "ZagrosTV.ir",
+    "name": "Zagros TV",
+    "guides": []
+   }
+  ],
+  "zarok": [
+   {
+    "iptv_id": "ZarokTV.tr",
+    "name": "Zarok TV",
+    "guides": []
+   }
+  ]
+ },
+ "xmltv": {},
+ "sources": {
+  "iptv-org": "ok",
+  "epgshare01-index": "ok",
+  "https://epg.pw/xmltv/epg_IQ.xml.gz": "error HTTP Error 404: Not Found",
+  "https://epg.pw/xmltv/epg_TR.xml.gz": "error HTTP Error 404: Not Found",
+  "https://epg.pw/xmltv/epg_IQ.xml": "error HTTP Error 404: Not Found",
+  "https://www.open-epg.com/files/iraq1.xml.gz": "error HTTP Error 404: Not Found",
+  "https://www.open-epg.com/files/iraq2.xml.gz": "error HTTP Error 404: Not Found",
+  "https://www.open-epg.com/files/turkey1.xml.gz": "error HTTP Error 404: Not Found",
+  "https://www.open-epg.com/files/kurdistan1.xml.gz": "error HTTP Error 404: Not Found",
+  "https://iptv-epg.org/files/epg-iq.xml.gz": "error HTTP Error 404: Not Found",
+  "https://iptv-epg.org/files/epg-tr.xml.gz": "ok 12119 KB",
+  "https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz": "ok 1909602 KB parse-error out of memory: line 1, column 0",
+  "https://epgshare01.online/epgshare01/epg_ripper_DISTROTV1.xml.gz": "ok 117 KB",
+  "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz": "ok 2364 KB",
+  "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz": "ok 18709 KB"
+ }
+}
