@@ -264,16 +264,20 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ================= شاشەیا سەرەکی =================
+    /** کەنالێت کوردی ل دەستپێکێ (Rudaw، K24، AVA ئێکەم)، پاشی یێت دی ب ڕێزا ژمارێ */
+    private fun kurdishFirst(list: List<Channel>): List<Channel> {
+        val pin = listOf("rudaw", "k24", "ava")
+        val ku = list.filter { Groups.isKurdish(it) }
+        return pin.mapNotNull { id -> ku.firstOrNull { it.id == id } } + ku.filter { it.id !in pin } + list.filter { !Groups.isKurdish(it) }
+    }
+
     private fun buildRows() {
         if (channels.isEmpty()) return
         val list = mutableListOf<Row>()
         val recent = UserPrefs.recent(this).mapNotNull { id -> channels.firstOrNull { it.id == id } }
         if (recent.isNotEmpty()) list += Row(getString(R.string.row_recent), recent, CardKind.RECENT)
-        val ku = channels.filter { Groups.isKurdish(it) }
-        val pin = listOf("rudaw", "k24", "ava")   // هەردەم ل دەستپێکا ڕێزا کوردی
-        val kuRow = pin.mapNotNull { id -> ku.firstOrNull { it.id == id } } + ku.filter { it.id !in pin }
-        list += Row("☀ " + getString(R.string.row_kurdish), kuRow, CardKind.ROUND)
-        for (g in Groups.all.drop(1)) list += Row("${g.icon} ${g.name}", channels.filter(g.match))
+        list += Row("☀ " + getString(R.string.row_kurdish), kurdishFirst(channels.filter { Groups.isKurdish(it) }), CardKind.ROUND)
+        for (g in Groups.all.drop(1)) list += Row("${g.icon} ${g.name}", kurdishFirst(channels.filter(g.match)))
         rowsAdapter.rows = list.filter { it.channels.isNotEmpty() }
         if (!focusedOnce) onChannelFocus(recent.firstOrNull() ?: channels.first())
     }
@@ -389,9 +393,10 @@ class MainActivity : AppCompatActivity() {
     private fun applyList() {
         val q = search.text.toString().trim().lowercase()
         shown = when (tab) {
-            Tab.GROUP -> channels.filter { group.match(it) && (sub == "all" || it.category == sub) }
-            Tab.QURAN -> channels.filter { Groups.isQuran(it) }
-            Tab.KIDS -> channels.filter { Groups.isKids(it) }
+            // ل دەمێ ڕێزکرنێ: ب ڕێزا ژمارێ، دا گوهاستن ڕوون بیت
+            Tab.GROUP -> channels.filter { group.match(it) && (sub == "all" || it.category == sub) }.let { if (editMode) it else kurdishFirst(it) }
+            Tab.QURAN -> kurdishFirst(channels.filter { Groups.isQuran(it) })
+            Tab.KIDS -> kurdishFirst(channels.filter { Groups.isKids(it) })
             Tab.FAV -> channels.filter { favs.contains(it.id) }
             Tab.SEARCH -> if (q.isEmpty()) emptyList() else channels.filter { it.name.lowercase().contains(q) || numbers[it.id].toString() == q }
             else -> channels
@@ -584,7 +589,39 @@ class MainActivity : AppCompatActivity() {
 
     private fun inSide(v: View?) = v != null && isChild(findViewById(R.id.side), v)
 
+    /** ▲▼ د ناڤبەرا ڕێزان دا: هەردەم بچە کەنالێ ئێکێ یێ ڕێزێ */
+    private fun moveRow(dir: Int): Boolean {
+        if (tab != Tab.HOME) return false
+        val cur = currentFocus ?: return false
+        if (!isChild(rows, cur)) return false
+        var v: View = cur
+        while (v.parent !== rows) v = (v.parent as? View) ?: return false
+        val p = rows.getChildAdapterPosition(v)
+        if (p == RecyclerView.NO_POSITION) return false
+        val t = p + dir
+        if (t < 1 || t >= rowsAdapter.itemCount) return false   // 0 = سەر (ڕیکلام و کەش و هەوا)
+        val focusFirst = {
+            val inner = rows.findViewHolderForAdapterPosition(t)?.itemView?.findViewById<RecyclerView>(R.id.rowList)
+            if (inner != null) {
+                inner.scrollToPosition(0)
+                inner.post {
+                    val first = inner.layoutManager?.findViewByPosition(0)
+                    (first ?: inner.getChildAt(0))?.requestFocus()
+                }
+            }
+        }
+        if (rows.findViewHolderForAdapterPosition(t) == null) {
+            rows.scrollToPosition(t)
+            rows.post { focusFirst() }
+        } else focusFirst()
+        return true
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN && !editMode &&
+            (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN || event.keyCode == KeyEvent.KEYCODE_DPAD_UP)) {
+            if (moveRow(if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN) 1 else -1)) return true
+        }
         // تیرا ڕاستێ: ئەگەر ل لایێ ڕاستێ چ نەمابیت، ڕاستەوخۆ بچە مێنیوێ
         if (tv && event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT &&
             !(editMode && picked != null)) {
