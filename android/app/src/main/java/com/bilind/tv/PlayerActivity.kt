@@ -29,6 +29,7 @@ class PlayerActivity : AppCompatActivity() {
         const val EXTRA_NAMES = "names"
         const val EXTRA_URLS = "urls"
         const val EXTRA_INDEX = "index"
+        const val EXTRA_IDS = "ids"
         const val EXTRA_REFERERS = "referers"
         const val EXTRA_AGENTS = "agents"
         // هندەک سێرڤەر تنێ ب براوزەرێ بەرسڤێ ددەن
@@ -77,6 +78,10 @@ class PlayerActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         player = ExoPlayer.Builder(this).build().also { p ->
+            // کوالیتی ژ ڕێکخستنێ
+            getSharedPreferences("bilind", MODE_PRIVATE).getString("quality", "auto")?.toIntOrNull()?.let { h ->
+                p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setMaxVideoSize(Int.MAX_VALUE, h).build()
+            }
             view.player = p
             p.addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(state: Int) {
@@ -153,8 +158,15 @@ class PlayerActivity : AppCompatActivity() {
         handler.postDelayed(retry, 15_000)
     }
 
+    private fun saveLast() {
+        intent.getStringArrayExtra(EXTRA_IDS)?.getOrNull(index)?.let {
+            getSharedPreferences("bilind", MODE_PRIVATE).edit().putString("lastId", it).apply()
+        }
+    }
+
     private fun change(step: Int) {
         index = (index + step + urls.size) % urls.size
+        saveLast()
         playCurrent()
     }
 

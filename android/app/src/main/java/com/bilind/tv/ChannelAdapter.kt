@@ -13,7 +13,8 @@ import coil.load
 class ChannelAdapter(
     private val onPlay: (Int) -> Unit,
     private val onFav: (Channel) -> Unit,
-    private val isFav: (Channel) -> Boolean
+    private val isFav: (Channel) -> Boolean,
+    private val numberOf: (Channel) -> Int = { 0 }
 ) : RecyclerView.Adapter<ChannelAdapter.VH>() {
 
     var items: List<Channel> = emptyList()
@@ -39,7 +40,10 @@ class ChannelAdapter(
 
     override fun onBindViewHolder(h: VH, position: Int) {
         val ch = items[position]
-        h.name.text = ch.name
+        val n = numberOf(ch)
+        h.name.text = if (n > 0) android.text.SpannableString("$n  ${ch.name}").apply {
+            setSpan(android.text.style.ForegroundColorSpan(0xFFFFB020.toInt()), 0, n.toString().length, 0)
+        } else ch.name
         val hasLogo = ch.logo.isNotBlank()
         val color = if (hasLogo) 0xFF1C2547.toInt() else colors[ch.name.sumOf { it.code } % colors.size]
         h.logoBox.background = GradientDrawable().apply {

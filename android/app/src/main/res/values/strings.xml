@@ -14,4 +14,24 @@
     <string name="prev">کەنالێ بەری</string>
     <string name="next">کەنالێ پشتی</string>
     <string name="hint_long_press">بۆ دلخوازێ: OK درێژ بگرە</string>
+    <string name="tab_home">🏠 سەرەکی</string>
+    <string name="tab_channels">📺 کەنال</string>
+    <string name="tab_quran">📖 قورئان و ئاینی</string>
+    <string name="tab_kids">🧒 زارۆک</string>
+    <string name="tab_search">🔍 گەڕیان</string>
+    <string name="tab_fav">★ دلخواز</string>
+    <string name="tab_settings">⚙ ڕێکخستن</string>
+    <string name="live_now">● ڕاستەوخۆ</string>
+    <string name="empty_fav">هێشتا چ کەنالێت دلخواز نینن.\nل سەر کەنالەکی OK درێژ بگرە، یان ل سەر ★ بدە.</string>
+    <string name="search_start">ناڤێ کەنالی یان ژمارا وی بنڤیسە.</string>
+    <string name="set_start">دەمێ ئەپ ڤەدبیت</string>
+    <string name="set_start_desc">ئەپ ب شاشەیا سەرەکی ڤەببیت، یان ئێکسەر دوماهیک کەنال وەک ڕەسیڤەرێ.</string>
+    <string name="set_start_home">شاشەیا سەرەکی</string>
+    <string name="set_start_last">دوماهیک کەنال</string>
+    <string name="set_quality">کوالیتیا ڤیدیۆیێ</string>
+    <string name="set_quality_desc">ئەگەر ئینتەرنێت لاواز بیت، کوالیتیەکا نزمتر هەلبژێرە دا ڤیدیۆ ڕانەوەستیت.</string>
+    <string name="auto">خۆکار</string>
+    <string name="set_about">دەربارە</string>
+    <string name="set_about_desc">ژمارا کەنالی ب ڕیمۆتێ بنڤیسە دا ئێکسەر بچیتێ. 🔴 کەنال · 🟢 دلخواز · 🟡 گەڕیان · 🔵 ڕێکخستن</string>
+    <string name="channels_word">کەنال</string>
 </resources>
