@@ -104,6 +104,12 @@ class CardAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val v = LayoutInflater.from(parent.context).inflate(if (kind == CardKind.ROUND) R.layout.item_round else R.layout.item_card, parent, false)
         val d = parent.resources.displayMetrics.density
+        if (kind == CardKind.ROUND && Ads.isTv(parent.context)) {
+            // TV: بازنە 105 × 105 · ناڤ پیت 14
+            v.layoutParams = v.layoutParams.apply { width = (122 * d).toInt() }
+            v.findViewById<View>(R.id.ringBox).layoutParams.apply { width = (105 * d).toInt(); height = (105 * d).toInt() }
+            v.findViewById<TextView>(R.id.name).textSize = 14f
+        }
         if (kind == CardKind.RECENT) v.layoutParams = v.layoutParams.apply { width = (225 * d).toInt(); height = (127 * d).toInt() }
         if (fill) {
             // ل سەر TV یێ 5 ستون: کارت ب پانیا ستونێ و ڕێژا 16:9

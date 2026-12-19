@@ -316,6 +316,13 @@ class MainActivity : AppCompatActivity() {
             }
             hero.findViewById<TextView>(R.id.wxIcon).textSize = 44f
             hero.findViewById<TextView>(R.id.wxTemp).textSize = 42f
+            // جهێ ڕیکلامێ: 712 × 200
+            hero.findViewById<View>(R.id.promoBox).layoutParams.height = (200 * d).toInt()
+            hero.findViewById<ImageView>(R.id.promo).apply {
+                layoutParams.height = (200 * d).toInt()
+                adjustViewBounds = false
+                scaleType = ImageView.ScaleType.CENTER_CROP
+            }
         }
         box.setOnClickListener { pickCity() }
         loadWeather()
