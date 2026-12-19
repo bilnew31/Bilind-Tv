@@ -121,6 +121,11 @@ class MainActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.update).apply {
                     text = getString(R.string.update_available)
                     visibility = View.VISIBLE
+                    isFocusable = true
+                    isClickable = true
+                    setOnClickListener { v ->
+                        lifecycleScope.launch { Updater.downloadAndInstall(this@MainActivity, v as TextView) }
+                    }
                 }
             }
         }

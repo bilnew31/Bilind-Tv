@@ -8,7 +8,11 @@
     <string name="empty">چ کەنال نەهاتنە دیتن.</string>
     <string name="stream_error">ئەڤ کەنالە نوکە کار ناکەت.\nکەنالەکێ دی هەلبژێرە یان پشتی کێمەکێ دیسا تاقی بکە.</string>
     <string name="stream_offline">ئەڤ کەنالە نوکە پەخش ناکەت.\nئەپ دێ ب خۆ هەر ١٥ چرکەیان دیسا تاقی کەت…</string>
-    <string name="update_available">🔔 وەشانەکا نوی یا Bilind TV ئامادەیە. ل Downloader کۆدێ 5968330 بنڤیسە.</string>
+    <string name="update_available">🔔 وەشانەکا نوی یا Bilind TV ئامادەیە — ل ڤێرێ بدە (OK) بۆ نووکرنێ</string>
+    <string name="update_downloading">⬇ دابەزاندنا وەشانا نوی… %1$d%%</string>
+    <string name="update_install">✅ دابەزی — ل سەر «Install» بدە</string>
+    <string name="update_failed">⚠ دابەزاندن سەرنەکەفت. ئینتەرنێتێ بپشکنە و دیسا بدە.</string>
+    <string name="update_allow">⚙ ڕێکێ بدە Bilind TV ئەپان دانیت («Allow»)، پاشان بزڤڕە و دیسا ل ڤێرێ بدە.</string>
     <string name="ad_label">ڕیکلام</string>
     <string name="kurdish">☀ کوردی</string>
     <string name="prev">کەنالێ بەری</string>
