@@ -39,28 +39,46 @@ class Callbacks(
     val isPicked: (Channel) -> Boolean = { false }
 )
 
-class RowsAdapter(private val cb: Callbacks) : RecyclerView.Adapter<RowsAdapter.VH>() {
+/** ڕیزێن شاشەیا سەرەکی. [header] (پێشانگەه + ڕیکلام) دبیتە ئێکەم ئایتم و دگەل لیستێ دچیتە سەری. */
+class RowsAdapter(private val cb: Callbacks, private val header: View? = null) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     var rows: List<Row> = emptyList()
         set(v) { field = v; notifyDataSetChanged() }
 
     private val pool = RecyclerView.RecycledViewPool()
+    private val off get() = if (header != null) 1 else 0
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
         val title: TextView = v.findViewById(R.id.rowTitle)
         val list: RecyclerView = v.findViewById(R.id.rowList)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+    class HeaderVH(v: View) : RecyclerView.ViewHolder(v)
+
+    override fun getItemViewType(position: Int) = if (position < off) 1 else 0
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        if (viewType == 1) {
+            val box = android.widget.FrameLayout(parent.context)
+            box.layoutParams = RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            val hv = header!!
+            (hv.parent as? ViewGroup)?.removeView(hv)
+            box.addView(hv)
+            val holder = HeaderVH(box)
+            holder.setIsRecyclable(false)
+            return holder
+        }
         val h = VH(LayoutInflater.from(parent.context).inflate(R.layout.item_row, parent, false))
         h.list.layoutManager = LinearLayoutManager(parent.context, LinearLayoutManager.HORIZONTAL, false)
         h.list.itemAnimator = null
         return h
     }
 
-    override fun getItemCount() = rows.size
+    override fun getItemCount() = rows.size + off
 
-    override fun onBindViewHolder(h: VH, position: Int) {
-        val row = rows[position]
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        if (holder !is VH) return
+        val h = holder
+        val row = rows[position - off]
         h.title.text = "${row.title}  ·  ${row.channels.size}"
         if (row.kind == CardKind.WIDE) h.list.setRecycledViewPool(pool)
         h.list.adapter = CardAdapter(row.channels.take(40), row.kind, cb)

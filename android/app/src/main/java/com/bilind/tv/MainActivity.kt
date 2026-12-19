@@ -71,6 +71,7 @@ class MainActivity : AppCompatActivity() {
     private val ui = Handler(Looper.getMainLooper())
 
     private lateinit var cb: Callbacks
+    private lateinit var hero: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,7 +97,10 @@ class MainActivity : AppCompatActivity() {
             onLong = { toggleFav(it) },
             isPicked = { it.id == picked }
         )
-        rowsAdapter = RowsAdapter(cb)
+        // پێشانگەه و ڕیکلام دبنە پارچەک ژ لیستێ، دا دگەل دوگمەیا خوارێ بچنە سەری
+        hero = findViewById(R.id.hero)
+        (hero.parent as ViewGroup).removeView(hero)
+        rowsAdapter = RowsAdapter(cb, hero)
         rows.layoutManager = LinearLayoutManager(this)
         rows.adapter = rowsAdapter
         rows.itemAnimator = null
@@ -121,7 +125,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.reset).setOnClickListener {
             UserPrefs.resetOrder(this); applyOrder(); picked = null; applyList(); buildRows(); flash(getString(R.string.order_reset))
         }
-        findViewById<View>(R.id.preview).setOnClickListener { previewChannel?.let { openPlayer(it) } }
+        hero.findViewById<View>(R.id.preview).setOnClickListener { previewChannel?.let { openPlayer(it) } }
 
         buildMenu()
         startClock()
@@ -136,7 +140,7 @@ class MainActivity : AppCompatActivity() {
             buildRows()
             tiles.adapter?.notifyDataSetChanged()
             startPromos()
-            findViewById<TextView>(R.id.welcomeText).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
+            hero.findViewById<TextView>(R.id.welcomeText).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
             showTab(Tab.HOME)
             if (savedInstanceState == null && prefs.getBoolean("startLast", false)) {
                 prefs.getString("lastId", null)?.let { id -> channels.firstOrNull { it.id == id }?.let { openPlayer(it) } }
@@ -256,7 +260,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun focusFirstInRows() {
-        val first = rows.findViewHolderForAdapterPosition(0)?.itemView?.findViewById<RecyclerView>(R.id.rowList)
+        rows.scrollToPosition(0)
+        val first = rows.findViewHolderForAdapterPosition(1)?.itemView?.findViewById<RecyclerView>(R.id.rowList)
         first?.getChildAt(0)?.requestFocus()
     }
 
@@ -280,7 +285,7 @@ class MainActivity : AppCompatActivity() {
     private fun onChannelFocus(c: Channel) {
         lifecycleScope.launch { Tint.apply(findViewById(R.id.tint), Tint.of(this@MainActivity, c)) }
         if (tab != Tab.HOME) return
-        val hero = findViewById<View>(R.id.preview)
+        val hero = this.hero.findViewById<View>(R.id.preview)
         if (!tv) { hero.visibility = View.GONE; return }
         if (previewChannel?.id == c.id) return
         previewChannel = c
@@ -316,7 +321,7 @@ class MainActivity : AppCompatActivity() {
     private fun stopPreview() {
         previewJob?.cancel()
         previewPlayer?.stop()
-        findViewById<ImageView>(R.id.pvLogo)?.alpha = 1f
+        hero.findViewById<ImageView>(R.id.pvLogo).alpha = 1f
     }
 
     override fun onStop() {
@@ -581,10 +586,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startPromos() {
-        val box = findViewById<View>(R.id.promoBox)
+        val box = hero.findViewById<View>(R.id.promoBox)
         if (promos.isEmpty()) { box.visibility = View.GONE; return }
         box.visibility = View.VISIBLE
-        val dots = findViewById<LinearLayout>(R.id.dots)
+        val dots = hero.findViewById<LinearLayout>(R.id.dots)
         dots.removeAllViews()
         val d = resources.displayMetrics.density
         repeat(promos.size) {
@@ -601,11 +606,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun showPromo() {
         val p = promos.getOrNull(promoIndex) ?: return
-        findViewById<ImageView>(R.id.promo).load(Media.url(this, p.image)) {
+        hero.findViewById<ImageView>(R.id.promo).load(Media.url(this, p.image)) {
             crossfade(600)
             transformations(coil.transform.RoundedCornersTransformation(16 * resources.displayMetrics.density))
         }
-        val dots = findViewById<LinearLayout>(R.id.dots)
+        val dots = hero.findViewById<LinearLayout>(R.id.dots)
         for (i in 0 until dots.childCount) {
             (dots.getChildAt(i).background as? android.graphics.drawable.GradientDrawable)
                 ?.setColor(if (i == promoIndex) 0xFFFFB020.toInt() else 0x88FFFFFF.toInt())
