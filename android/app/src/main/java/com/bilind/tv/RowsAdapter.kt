@@ -34,7 +34,7 @@ class Callbacks(
     val numberOf: (Channel) -> Int,
     val isFav: (Channel) -> Boolean,
     val onFocus: (Channel) -> Unit,
-    val onPlay: (Channel) -> Unit,
+    val onPlay: (Channel, List<Channel>) -> Unit,   // کەنال + ئەو لیستا ▲▼ تێدا دگەڕن (ڤالا = هەمی)
     val onLong: (Channel) -> Unit,
     val isPicked: (Channel) -> Boolean = { false }
 )
@@ -143,7 +143,7 @@ class CardAdapter(
         h.bar?.visibility = if (kind == CardKind.RECENT) View.VISIBLE else View.GONE
         h.itemView.tag = ch
         h.itemView.isSelected = cb.isPicked(ch)
-        h.itemView.setOnClickListener { cb.onPlay(ch) }
+        h.itemView.setOnClickListener { cb.onPlay(ch, if (kind == CardKind.RECENT) emptyList() else items) }
         h.itemView.setOnLongClickListener { cb.onLong(ch); notifyItemChanged(h.bindingAdapterPosition); true }
         h.itemView.setOnFocusChangeListener { v, f ->
             val s = if (f) 1.08f else 1f

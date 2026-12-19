@@ -49,6 +49,7 @@ class PlayerActivity : AppCompatActivity() {
         const val EXTRA_LOGOS = "logos"
         const val EXTRA_GROUPS = "groups"
         const val EXTRA_INDEX = "index"
+        const val EXTRA_ORDER = "order"
         const val EXTRA_REFERERS = "referers"
         const val EXTRA_AGENTS = "agents"
         // هندەک سێرڤەر تنێ ب براوزەرێ بەرسڤێ ددەن
@@ -70,6 +71,8 @@ class PlayerActivity : AppCompatActivity() {
     private var referers: Array<String> = emptyArray()
     private var agents: Array<String> = emptyArray()
     private var index = 0
+    /** ئەو کەنالێت ▲▼ تێدا دگەڕن (ژمارێت جهێ وان د لیستا تمام دا) */
+    private var order = IntArray(0)
     private var quality = ""
     private val ui = Handler(Looper.getMainLooper())
 
@@ -98,12 +101,13 @@ class PlayerActivity : AppCompatActivity() {
         agents = intent.getStringArrayExtra(EXTRA_AGENTS) ?: emptyArray()
         index = savedInstanceState?.getInt(EXTRA_INDEX) ?: intent.getIntExtra(EXTRA_INDEX, 0)
         if (urls.isEmpty()) { finish(); return }
+        order = savedInstanceState?.getIntArray(EXTRA_ORDER) ?: intent.getIntArrayExtra(EXTRA_ORDER) ?: IntArray(urls.size) { it }
 
         findViewById<TextView>(R.id.ibBrandText).text = SpannableString("Bilind TV").apply {
             setSpan(ForegroundColorSpan(0xFFFFB020.toInt()), 7, 9, 0)
         }
-        findViewById<View>(R.id.prev).setOnClickListener { change(-1) }
-        findViewById<View>(R.id.next).setOnClickListener { change(+1) }
+        findViewById<View>(R.id.prev).setOnClickListener { change(+1) }   // ▲
+        findViewById<View>(R.id.next).setOnClickListener { change(-1) }   // ▼
         findViewById<View>(R.id.closeBtn).setOnClickListener { finish() }
         findViewById<View>(R.id.proot).setOnClickListener { showInfo() }
         infobar.alpha = 0f
@@ -166,6 +170,7 @@ class PlayerActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(EXTRA_INDEX, index)
+        outState.putIntArray(EXTRA_ORDER, order)
     }
 
     private fun playCurrent() {
@@ -250,8 +255,14 @@ class PlayerActivity : AppCompatActivity() {
         ui.postDelayed(retry, 15_000)
     }
 
+    /** +1 = کەنالا پاشتر (ژمارا مەزنتر) · −1 = کەنالا بەری — تنێ د ناڤ وێ لیستێ دا */
     private fun change(step: Int) {
-        index = (index + step + urls.size) % urls.size
+        if (order.isEmpty()) order = IntArray(urls.size) { it }
+        val pos = order.indexOf(index)
+        index = if (pos < 0) {
+            // ئەگەر کەنال نە د لیستێ دا بیت: نێزیکترین کەنال ب وێ ئاراستێ
+            (if (step > 0) order.firstOrNull { it > index } ?: order.first() else order.lastOrNull { it < index } ?: order.last())
+        } else order[(pos + step + order.size) % order.size]
         playCurrent()
     }
 
@@ -268,7 +279,7 @@ class PlayerActivity : AppCompatActivity() {
     private val numGo = Runnable {
         val n = numBuf.toIntOrNull(); numBuf = ""
         numEntry.visibility = View.GONE
-        if (n != null && n in 1..urls.size) { index = n - 1; playCurrent() }
+        if (n != null && n in 1..urls.size) { index = n - 1; order = IntArray(urls.size) { it }; playCurrent() }
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -286,8 +297,8 @@ class PlayerActivity : AppCompatActivity() {
                 return true
             }
             when (k) {
-                KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_DPAD_UP -> { change(-1); return true }
-                KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_DPAD_DOWN -> { change(+1); return true }
+                KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_DPAD_UP -> { change(+1); return true }
+                KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_DPAD_DOWN -> { change(-1); return true }
                 KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_PROG_BLUE, KeyEvent.KEYCODE_INFO -> { showInfo(); return true }
                 KeyEvent.KEYCODE_PROG_GREEN -> { toggleFav(); return true }
                 KeyEvent.KEYCODE_PROG_RED -> { finish(); return true }

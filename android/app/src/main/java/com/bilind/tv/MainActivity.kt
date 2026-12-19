@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity() {
             numberOf = { numbers[it.id] ?: 0 },
             isFav = { favs.contains(it.id) },
             onFocus = { onChannelFocus(it) },
-            onPlay = { onCardClick(it) },
+            onPlay = { c, list -> onCardClick(c, list) },
             onLong = { toggleFav(it) },
             isPicked = { it.id == picked }
         )
@@ -426,9 +426,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun onCardClick(c: Channel) {
+    private fun onCardClick(c: Channel, list: List<Channel> = emptyList()) {
         if (editMode && tab == Tab.GROUP) { togglePick(c); return }
-        openPlayer(c)
+        openPlayer(c, list)
     }
 
     private fun toggleFav(c: Channel) {
@@ -690,9 +690,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ================= پلەیەر =================
-    private fun openPlayer(c: Channel) {
+    /** [list]: ئەو لیستا ▲▼ د پلەیەری دا تێدا دگەڕن (ڤالا = هەمی کەنال ب ڕێزا ژمارێ) */
+    private fun openPlayer(c: Channel, list: List<Channel> = emptyList()) {
         val index = channels.indexOfFirst { it.id == c.id }
         if (index < 0) return
+        val pos = channels.mapIndexed { i, ch -> ch.id to i }.toMap()
+        val order = list.mapNotNull { pos[it.id] }.sortedBy { it }.toIntArray()
         Ads.beforeChannel(this) {
             startActivity(Intent(this, PlayerActivity::class.java).apply {
                 putExtra(PlayerActivity.EXTRA_IDS, channels.map { it.id }.toTypedArray())
@@ -706,6 +709,7 @@ class MainActivity : AppCompatActivity() {
                 putExtra(PlayerActivity.EXTRA_REFERERS, channels.map { it.referer }.toTypedArray())
                 putExtra(PlayerActivity.EXTRA_AGENTS, channels.map { it.userAgent }.toTypedArray())
                 putExtra(PlayerActivity.EXTRA_INDEX, index)
+                if (order.size > 1 && index in order) putExtra(PlayerActivity.EXTRA_ORDER, order)
             })
         }
     }
