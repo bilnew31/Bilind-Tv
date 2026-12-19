@@ -70,6 +70,11 @@
   "src": "HalowTV/Kurdish-Logo"
  },
  {
+  "name": "AR | AL ARABIA NEWS",
+  "url": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
   "name": "AR | AL JAZEERA",
   "url": "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8",
   "src": "HalowTV/Kurdish-Logo"
@@ -143,6 +148,11 @@
   "name": "AVA SPORT",
   "url": "http://dana8kone.com:8080/live/ioharxxc/ha731597/392644.m3u8",
   "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AVA TV",
+  "url": "http://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "src": "jamaladin24/page"
  },
  {
   "name": "Avar TV",
@@ -323,16 +333,6 @@
   "name": "Kurd channel",
   "url": "https://kurdchhls.wns.live/hls/stream.m3u8",
   "src": "HalowTV/Kurdish-Logo"
- },
- {
-  "name": "Kurdistan 24 (K24)",
-  "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8",
-  "src": "jamaladin24/page"
- },
- {
-  "name": "Kurdsat News",
-  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS-avc1_2500000=10002,mp4a_128000=20000.m3u8",
-  "src": "jamaladin24/page"
  },
  {
   "name": "KURDSAT NEWS TV",
