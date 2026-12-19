@@ -127,6 +127,12 @@ class MainActivity : AppCompatActivity() {
 
         buildMenu()
         startClock()
+        // شاشەیا دەستپێکێ: ~2 چرکە
+        val splash = findViewById<View>(R.id.splash)
+        if (savedInstanceState == null) {
+            findViewById<View>(R.id.splashLogo).apply { scaleX = 0.7f; scaleY = 0.7f; alpha = 0f; animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(600).start() }
+            ui.postDelayed({ splash.animate().alpha(0f).setDuration(500).withEndAction { splash.visibility = View.GONE }.start() }, 1800)
+        } else splash.visibility = View.GONE
 
         lifecycleScope.launch {
             progress.visibility = View.VISIBLE
@@ -197,15 +203,45 @@ class MainActivity : AppCompatActivity() {
                 v.setOnClickListener { showTab(m.tab) }
                 menu.addView(v)
             }
-            // مێنیو دەمێ ڕیمۆت دچیتێ ڤەدبیت
-            window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { _, now ->
-                val inside = now != null && isChild(side, now)
-                val w = ((if (inside) 230 else 76) * d).toInt()
-                if (side.layoutParams.width != w) {
-                    side.layoutParams = side.layoutParams.apply { width = w }
-                    for (i in 0 until menu.childCount) menu.getChildAt(i).findViewById<View>(R.id.mlabel).visibility = if (inside) View.VISIBLE else View.GONE
+            // TV: مێنیو ل سەری
+            val frame = findViewById<LinearLayout>(R.id.frame)
+            frame.orientation = LinearLayout.VERTICAL
+            side.orientation = LinearLayout.HORIZONTAL
+            side.gravity = android.view.Gravity.CENTER_VERTICAL
+            side.background = android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xF50A0F24.toInt(), 0x000A0F24))
+            side.setPadding((22 * d).toInt(), 0, (22 * d).toInt(), 0)
+            side.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (66 * d).toInt())
+            (side.getChildAt(0).layoutParams as LinearLayout.LayoutParams).apply {
+                width = (40 * d).toInt(); height = (40 * d).toInt(); bottomMargin = 0; marginStart = 0
+            }
+            side.addView(TextView(this).apply {
+                text = SpannableString("Bilind TV").apply { setSpan(ForegroundColorSpan(0xFFFFB020.toInt()), 7, 9, 0) }
+                setTextColor(0xFFFFFFFF.toInt()); textSize = 20f; setTypeface(typeface, android.graphics.Typeface.BOLD)
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    marginStart = (8 * d).toInt(); marginEnd = (18 * d).toInt()
+                }
+            }, 1)
+            menu.orientation = LinearLayout.HORIZONTAL
+            menu.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            for (i in 0 until menu.childCount) {
+                val v = menu.getChildAt(i) as LinearLayout
+                v.background = getDrawable(R.drawable.menu_top)
+                v.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (42 * d).toInt()).apply { marginEnd = (6 * d).toInt() }
+                v.setPadding((14 * d).toInt(), 0, (14 * d).toInt(), 0)
+                v.findViewById<TextView>(R.id.micon).apply { textSize = 17f; layoutParams.width = ViewGroup.LayoutParams.WRAP_CONTENT }
+                v.findViewById<TextView>(R.id.mlabel).apply {
+                    visibility = View.VISIBLE; textSize = 15f
+                    (layoutParams as LinearLayout.LayoutParams).marginStart = (8 * d).toInt()
                 }
             }
+            // کاتژمێر دچیتە د مێنیوێ دا · شریتێ ناڤی یێ کەڤن نامینیت
+            val brand = findViewById<View>(R.id.brand)
+            val clockBox = findViewById<View>(R.id.clock).parent as View
+            (clockBox.parent as ViewGroup).removeView(clockBox)
+            side.addView(clockBox)
+            (brand.parent as View).visibility = View.GONE
+            (findViewById<View>(R.id.content)).setPadding((20 * d).toInt(), (4 * d).toInt(), (20 * d).toInt(), 0)
         } else {
             side.visibility = View.GONE
             bottom.visibility = View.VISIBLE
@@ -626,7 +662,7 @@ class MainActivity : AppCompatActivity() {
             if (moveRow(if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN) 1 else -1)) return true
         }
         // تیرا ڕاستێ: ئەگەر ل لایێ ڕاستێ چ نەمابیت، ڕاستەوخۆ بچە مێنیوێ
-        if (tv && event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT &&
+        if (false && tv && event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT &&
             !(editMode && picked != null)) {
             val cur = currentFocus
             if (cur != null && !inSide(cur)) {
