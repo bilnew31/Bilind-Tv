@@ -1,0 +1,737 @@
+[
+ {
+  "name": "4Kurd",
+  "url": "https://4kuhls.persiana.live/hls/stream.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ABC KIDS TV",
+  "url": "https://c.mjh.nz/abc-kids.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ACADEMY AMOZHGARI TV",
+  "url": "https://app-live.org/live/a267c1b3/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ACTION HOLLYWOOD TV",
+  "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Afarin Tv",
+  "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Afarin TV",
+  "url": "http://afarintv.flashmediacast.com:1935/afarinTV/livestream/chunklist_w1505309502.m3u8?nimblesessionid=574377&",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Al Arabiya 1080p",
+  "url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_1080p/chunks.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Al Hadath 1080p",
+  "url": "https://live.alarabiya.net/alarabiapublish/alhadath.smil/alarabiapublish/alhadath_1080p/chunks.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Al Jazeera Arabic",
+  "url": "https://live-hls-web-aja.getaj.net/AJA/01.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Al Jazeera English",
+  "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/01.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "ALA TV",
+  "url": "http://avrstream.com:1935/live/ala-hd/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "All Sannah",
+  "url": "https://rebin4k.kanalakan.xyz/stream/225/wfUgca4qgiY",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AlTERNATIVE SHARAY TV",
+  "url": "https://hlspackager.akamaized.net/live/DB/ALTERNATIVE_SHORAI_TV/HLS/ALTERNATIVE_SHORAI_TV-avc1_1500000=10001.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Amozhgary Tv",
+  "url": "https://app-live.org/live/3268334b/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | AL JAZEERA",
+  "url": "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | ALGHAD TV HD",
+  "url": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | MBC 1 TV",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | MBC 3 TV",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | MBC 4 TV",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | MBC 5 TV",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | MBC BOLLYWOOD TV",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | MBC DRAMA TV",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | QATAR TV 2",
+  "url": "https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | QATAR TV HD",
+  "url": "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AR | WATAN TV HD",
+  "url": "https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ASHTI QURAN TV",
+  "url": "http://avrstream.com:1935/live/AshtiTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AVA Entertainment",
+  "url": "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AVA FAMILY TV",
+  "url": "https://familyhls.avatv.live/hls/stream.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "AVA SPORT",
+  "url": "http://dana8kone.com:8080/live/ioharxxc/ha731597/392644.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Avar TV",
+  "url": "http://avrstream.com:1935/live/AvarTv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "AVAR TV HD",
+  "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "BABY SHARK TV",
+  "url": "https://c0c65b821b3542c3a4dca92702f59944.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BabySharkTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Baby Shark TV",
+  "url": "https://newidco-babysharktv-1-gb.lg.wurl.tv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "BARIN FAMILY TV",
+  "url": "http://baskhd.ddns.net:40/live/BarinfamilyHD/mono.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Bask Tv",
+  "url": "http://baskhd.ddns.net:40/live/baskhd/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "BBC News HD",
+  "url": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Benar TV",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "CHANNEL 8",
+  "url": "https://live.channel8.com/Channel8-Kurdish/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Channel 8",
+  "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Channel 8",
+  "url": "https://live.channel8.com/Channel8-Kurdish/tracks-v4a1/mono.m3u8",
+  "src": "mzerem18-cpu/AshteTV"
+ },
+ {
+  "name": "CIRA TV HD",
+  "url": "https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Dangi Zelal",
+  "url": "https://dengetv.ozelip.com:3143/live/dengelive.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Derin TV",
+  "url": "http://baskhd.ddns.net:40/live/Derin/index.m3u8?checkedby:Halabja88",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "DocuBox",
+  "url": "https://dash3.antik.sk/live/test_docubox_medium_atk/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Dunya HD",
+  "url": "http://dunyahd.ddns.net/live/DunyaHd/index.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "EURO KURD TV",
+  "url": "http://baskhd.ddns.net:40/live/Eurokurd/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "FARMOODA TV HD",
+  "url": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Farmwda",
+  "url": "http://avrstream.com:1935/live/FarmodaTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Fishing TV",
+  "url": "https://fms.premio.link/fishingtv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Gali Kurdstan",
+  "url": "https://live.host247.net//gk//gksat//chunklist_w950982176.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "GK Sat",
+  "url": "https://live.host247.net/gk/gksat/chunklist_w1358946070.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "GK+ TV HD",
+  "url": "https://live.host247.net/gk/gkplus/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Halabja TV",
+  "url": "http://halabjatv.ddns.net:40/live/halabjatv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Ilke TV (1080p)",
+  "url": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "IMK QURAN TV",
+  "url": "http://avrstream.com:1935/live/IMKQURANHD/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Infinity tv",
+  "url": "https://cdn.karwan.tv/infinity-tv/tracks-v1a1/mono.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Infinity TV",
+  "url": "https://cdn.karwan.tv/infinity-tv/index.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "ISLAMIC MEDIA LIVE 1",
+  "url": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "JIN TV HD",
+  "url": "https://live.jintv.org/medialive/jintv.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Khak TV HD",
+  "url": "http://khakhd.ddns.net:1935/stream/khakhd/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "KIDCO TV HD",
+  "url": "http://avrstream.com:1935/live/kidcohd/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "KIRKUK TV HD",
+  "url": "https://live.kirkuklive.live/hls/stream/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Komala TV",
+  "url": "https://komhls.wns.live/hls/stream.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "KSA QURAN RADIO",
+  "url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Kurd channel",
+  "url": "https://kurdchhls.wns.live/hls/stream.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Kurdistan 24 (K24)",
+  "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Kurdsat News",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "KURDSAT NEWS TV",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Kurdsat Tv",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8",
+  "src": "REDIN14/kurdish-tv-playlist"
+ },
+ {
+  "name": "Kurdstan 24",
+  "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "lMK Tv",
+  "url": "http://imkhd.ddns.net:1935/live/imkhd/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Maka live",
+  "url": "https://rebin4k.kanalakan.xyz/stream/34/wfUgca4qgiY",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "MARAYA KIDS TV",
+  "url": "https://live.kwikmotion.com/smckidslive/tjkids1.smil/smckidspublish/tjkids1_source/chunks.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "MBC Persia HD",
+  "url": "https://hls.mbcpersia.live/hls/stream.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Med Muzik (1080p)",
+  "url": "http://54.36.110.140/live3/live3.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "MIHRAB FM HD",
+  "url": "http://bblserver.ddns.net:1935/live/mihrabfm/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Mihrab TV",
+  "url": "http://baskhd.ddns.net:40/live/MihrabTV/playlist.m3u8",
+  "src": "REDIN14/kurdish-tv-playlist"
+ },
+ {
+  "name": "Mihrab TV",
+  "url": "http://baskhd.ddns.net:40/live/MihrabTV/playlist.m3u8?checkedby:Halabja88",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "MIX TV HD",
+  "url": "http://avrstream.com:1935/live/Mix-kurdy/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Mixkurdy (1080p)",
+  "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "NAT GEO HD",
+  "url": "http://api.353505.xyz:80/live/123/123/528.ts",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "NEW ACTION TV",
+  "url": "https://cdn.karwan.tv/bnar-action/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "NEW FAMILY TV",
+  "url": "https://cdn.karwan.tv/bnar-family/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Niroj TV",
+  "url": "https://cdn.karwan.tv/niroj-tv/index.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Noor Tv",
+  "url": "https://rebin4k.kanalakan.xyz/stream/222/wfUgca4qgiY",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "NRT HD",
+  "url": "https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "src": "mzerem18-cpu/AshteTV"
+ },
+ {
+  "name": "NRT Sport",
+  "url": "http://185.95.184.33:25461/live/11787/2486/167.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "NRT SPORT HD",
+  "url": "https://andam.uk/ytlive/nrtsport/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "NRT TV",
+  "url": "https://hlspackager.akamaized.net//live//DB//NRT_HD//HLS//NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "NUÇÊ TV",
+  "url": "https://hlspackager.akamaized.net/live/DB/NU_TV/HLS/NU_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Payam Tv",
+  "url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "PAYAM TV HD",
+  "url": "https://media2.streambrothers.com:1936/8218/8218/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "PESHANG TV HD",
+  "url": "https://stream.forcaroo.com/stream/hls/desktop.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Qallat Tv",
+  "url": "http://213.32.255.86:1935/live/Qellat_tv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Quran Karem",
+  "url": "https://rebin4k.kanalakan.xyz/stream/224/wfUgca4qgiY",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Quran Piroz",
+  "url": "https://live.kwikmotion.com/sharjahtvquranlive/shqurantv.smil/sharjahtvquranpublish/shqurantv_source/chunks.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Raniya City",
+  "url": "https://avr.host247.net/Ranya/RanyaCity/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Ranya Tv",
+  "url": "https://ranyatv.avrstream.com/RanyaTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Rasoulallah TV",
+  "url": "http://avrstream.com:1935/live/rasoulallahtv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "RAWSHAN TV HD",
+  "url": "http://rawshan.ddns.net:1935/live/rawshantv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "RED TV HD",
+  "url": "http://avrstream.com:1935/live/REDTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "REHBER TV HD",
+  "url": "https://cdn4.yayin.com.tr/rehbertv/tracks-v1a1/mono.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Rojava Tv",
+  "url": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Ronahi Tv",
+  "url": "https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Rudaw TV Live",
+  "url": "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+  "src": "REDIN14/kurdish-tv-playlist"
+ },
+ {
+  "name": "RUDAWTV (HD)",
+  "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "RYAN AND FREINDS TV",
+  "url": "https://ryanandfriends-samsungau.amagi.tv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Sada Tv",
+  "url": "http://sada-hd.ddns.net:40/live/sadatv/tracks-v1a1/mono.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Sada TV HD",
+  "url": "http://sada-hd.ddns.net:40/live/sadatv/index.m3u8?checkedby:Halabja88",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Saudi Quran Live",
+  "url": "http://m.live.net.sa:1935/live/quran/quran.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "SAUDI QURAN TV",
+  "url": "https://win.holol.com/live/quran/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "SAUDI SUNNAH TV",
+  "url": "https://win.holol.com/live/sunnah/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Sercem TV (1080p)",
+  "url": "https://canli.sercemtv.com.tr/hls/0/stream.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "SHAR TV HD",
+  "url": "http://avrstream.com:1935/live/SHARTV/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Shna TV",
+  "url": "https://rebin4k.kanalakan.xyz/stream/32/wfUgca4qgiY",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Shna TV",
+  "url": "http://shnatv.ddns.net:1935/live/shnatv/tracks-v1a1/mono.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Shna TV",
+  "url": "http://shnatv.ddns.net:1935/live/shnatv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "SKY NEWS TV",
+  "url": "https://stream.skynewsarabia.com/hls/sna.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "SORAN ENTERTAIMENT TV",
+  "url": "http://avrstream.com:1935/live/SoranEntertainment/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Sterk Tv",
+  "url": "https://hlspackager.akamaized.net//live//DB//STERK_TV//HLS//STERK_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Sterk TV (1080p)",
+  "url": "https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "Sunat",
+  "url": "https://rebin4k.kanalakan.xyz/stream/219/wfUgca4qgiY",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Super KRD Kids",
+  "url": "https://super.krd/live/kids.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Travelxp",
+  "url": "https://travelxp-travelxp-1-eu.rakuten.wurl.tv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "TRT 1 TV",
+  "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "TRT ARABIC TV",
+  "url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "TRT KURDI TV",
+  "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "TRT MUSIC TV",
+  "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "TRT NEWS/HABER TV",
+  "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "TRT Ã‡ocuk",
+  "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+  "src": "REDIN14/kurdish-tv-playlist"
+ },
+ {
+  "name": "UFC Channel",
+  "url": "https://linear-893.frequency.stream/dist/xumo/893/hls/master/playlist.m3u8",
+  "src": "mzerem18-cpu/AshteTV"
+ },
+ {
+  "name": "Waar TV",
+  "url": "https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Waar TV (1080p)",
+  "url": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8",
+  "src": "iptv-org"
+ },
+ {
+  "name": "WAAR TV HD",
+  "url": "https://live.kwikmotion.com/waarmedialive/waarmedia.smil/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "WALLA QURAN TV",
+  "url": "http://cdn.karwan.tv/WALAQURAN/index.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Welat TV",
+  "url": "http://stream.welattv.net:1935/welat/tv/playlist.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "WELAT TV HD",
+  "url": "https://stream.badinan.xyz/welat/tv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Wella TV",
+  "url": "https://cdn.karwan.tv/wallatv/index.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "WildEarth",
+  "url": "https://wildearth-plex.amagi.tv/masterR1080p.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Wrong title",
+  "url": "http://avrstream.com:1935/live/HormzyarHD/playlist.m3u8",
+  "src": "REDIN14/kurdish-tv-playlist"
+ },
+ {
+  "name": "Zagros 24",
+  "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "src": "jamaladin24/page"
+ },
+ {
+  "name": "Zagroz 24",
+  "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "Zagroz Tv",
+  "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ZAROK TV HD",
+  "url": "https://zindisorani.zaroktv.com.tr/hls/0/stream.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ZAROK TV KURMANJI",
+  "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ZAYTOUN SPORT TV",
+  "url": "https://barham.short.gy/zvgsport.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ },
+ {
+  "name": "ZOOMOO TV HD",
+  "url": "https://zoomoo-samsungau.amagi.tv/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo"
+ }
+]
