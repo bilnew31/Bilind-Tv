@@ -81,7 +81,9 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
         val row = rows[position - off]
         h.title.text = "${row.title}  ·  ${row.channels.size}"
         if (row.kind == CardKind.WIDE) h.list.setRecycledViewPool(pool)
-        h.list.adapter = CardAdapter(row.channels.take(40), row.kind, cb)
+        // ڕێزا کوردی: هەمی کەنال · ڕێزێت دی: 40
+        h.list.adapter = CardAdapter(if (row.kind == CardKind.ROUND) row.channels else row.channels.take(40), row.kind, cb)
+        h.list.scrollToPosition(0)   // هەردەم ژ دەستپێکێ
     }
 }
 

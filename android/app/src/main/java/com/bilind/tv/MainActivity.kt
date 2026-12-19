@@ -269,7 +269,10 @@ class MainActivity : AppCompatActivity() {
         val list = mutableListOf<Row>()
         val recent = UserPrefs.recent(this).mapNotNull { id -> channels.firstOrNull { it.id == id } }
         if (recent.isNotEmpty()) list += Row(getString(R.string.row_recent), recent, CardKind.RECENT)
-        list += Row("☀ " + getString(R.string.row_kurdish), channels.filter { Groups.isKurdish(it) }, CardKind.ROUND)
+        val ku = channels.filter { Groups.isKurdish(it) }
+        val pin = listOf("rudaw", "k24", "ava")   // هەردەم ل دەستپێکا ڕێزا کوردی
+        val kuRow = pin.mapNotNull { id -> ku.firstOrNull { it.id == id } } + ku.filter { it.id !in pin }
+        list += Row("☀ " + getString(R.string.row_kurdish), kuRow, CardKind.ROUND)
         for (g in Groups.all.drop(1)) list += Row("${g.icon} ${g.name}", channels.filter(g.match))
         rowsAdapter.rows = list.filter { it.channels.isNotEmpty() }
         if (!focusedOnce) onChannelFocus(recent.firstOrNull() ?: channels.first())
