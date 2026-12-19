@@ -13,7 +13,7 @@ android {
         targetSdk = 35
         // ژمارەیا وەشانێ ژ GitHub (run number) دهێت، دا ئەپ بزانیت کەنگی نووکرن هەیە
         versionCode = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
-        versionName = "3.1"
+        versionName = "4.0"
 
         // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
         // ⬇️ AdMob: نوکە ناسنامەیێت تاقیکرنێ یێت Google نە. پشتی ڤەکرنا ئەکاونتێ AdMob، یێت خۆ ل ڤێرێ دانە.
@@ -64,5 +64,6 @@ dependencies {
     implementation("androidx.media3:media3-ui:$media3")
     implementation("androidx.media3:media3-datasource:$media3")
     implementation("io.coil-kt:coil:2.7.0")
+    implementation("androidx.palette:palette-ktx:1.0.0")
     implementation("com.google.android.gms:play-services-ads:23.6.0")   // AdMob   // لۆگۆیێت کەنالان
 }

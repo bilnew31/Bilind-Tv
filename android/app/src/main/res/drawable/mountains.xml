@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- چیایێت کوردستانێ ل خوارێ شاشەیێ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="640dp" android:height="165dp"
+    android:viewportWidth="1280" android:viewportHeight="330">
+    <path android:fillColor="#0DFFFFFF"
+        android:pathData="M0,330V170l90,-60 70,40 110,-110 90,80 60,-30 120,110 90,-70 110,90 120,-130 100,90 80,-40 110,80 130,-70V330Z" />
+    <path android:fillColor="#D90D1433"
+        android:pathData="M0,330V230l120,-70 90,50 140,-120 110,100 90,-40 130,90 120,-80 120,70 110,-60 120,80 110,-50V330Z" />
+    <path android:fillColor="#FF080C22"
+        android:pathData="M0,330V280l150,-50 120,30 160,-70 140,60 130,-30 160,50 140,-40 140,40 140,-30V330Z" />
+</vector>

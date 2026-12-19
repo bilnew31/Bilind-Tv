@@ -6,114 +6,145 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.Editable
+import android.text.SpannableString
 import android.text.TextWatcher
+import android.text.style.ForegroundColorSpan
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.annotation.OptIn
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.ui.PlayerView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
+@OptIn(UnstableApi::class)
 class MainActivity : AppCompatActivity() {
 
-    // ---- بەش (Tabs) ----
-    private enum class Tab { HOME, CHANNELS, QURAN, KIDS, SEARCH, FAV, SETTINGS }
+    private enum class Tab { HOME, CATS, GROUP, QURAN, KIDS, SEARCH, FAV, SETTINGS }
     private var tab = Tab.HOME
 
     private lateinit var rows: RecyclerView
     private lateinit var rowsAdapter: RowsAdapter
+    private lateinit var tiles: RecyclerView
     private lateinit var grid: RecyclerView
-    private lateinit var gridAdapter: ChannelAdapter
-    private lateinit var cats: LinearLayout
+    private lateinit var gridAdapter: CardAdapter
     private lateinit var search: EditText
     private lateinit var progress: ProgressBar
     private lateinit var numEntry: TextView
+    private lateinit var toast: TextView
 
-    private var data = ChannelData(emptyList(), emptyList())
-    private var favs = mutableSetOf<String>()
-    private var currentCat = "all"
-    private var shown: List<Channel> = emptyList()
+    private var original: List<Channel> = emptyList()      // ڕێزا سێرڤەری
+    private var channels: List<Channel> = emptyList()      // ڕێزا بکارئینەری (ژمارە ژ ڤێرێ)
+    private var promos: List<Promo> = emptyList()
     private var numbers = mapOf<String, Int>()
-    private var featured: Channel? = null
+    private var favs = mutableSetOf<String>()
+    private var shown: List<Channel> = emptyList()
+    private var group: Group = Groups.all[0]
+    private var sub = "all"
+    private var editMode = false
+    private var picked: String? = null
+
     private val tv by lazy { Ads.isTv(this) }
     private val prefs by lazy { getSharedPreferences("bilind", Context.MODE_PRIVATE) }
     private val ui = Handler(Looper.getMainLooper())
 
-    private val quranRx = Regex("quran|qur'an|قرآن|قران|قورئان|sunnah|iqraa|makkah|eman|farmoda|amozhgary|ئیمان|فەرموودە|ئامۆژگاری", RegexOption.IGNORE_CASE)
-    private val kidsRx = Regex("baraem|majid|minika|cocuk|çocuk|zarok|afarin|atfal|junior|kids|spacetoon|mawaheb|koogi|زارۆک|ئافەرین", RegexOption.IGNORE_CASE)
+    private lateinit var cb: Callbacks
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         rows = findViewById(R.id.rows)
+        tiles = findViewById(R.id.tiles)
         grid = findViewById(R.id.grid)
-        cats = findViewById(R.id.cats)
         search = findViewById(R.id.search)
         progress = findViewById(R.id.progress)
         numEntry = findViewById(R.id.numEntry)
+        toast = findViewById(R.id.toast)
         favs = ChannelRepo.favorites(this)
 
-        // ڕیزێت سەرەکی
-        rowsAdapter = RowsAdapter(numberOf = { numbers[it.id] ?: 0 }, onFocus = { showFeatured(it) }, onPlay = { list, i -> openPlayer(list, i) })
+        findViewById<TextView>(R.id.brand).text = SpannableString("Bilind TV").apply {
+            setSpan(ForegroundColorSpan(0xFFFFB020.toInt()), 7, 9, 0)
+        }
+
+        cb = Callbacks(
+            numberOf = { numbers[it.id] ?: 0 },
+            isFav = { favs.contains(it.id) },
+            onFocus = { onChannelFocus(it) },
+            onPlay = { onCardClick(it) },
+            onLong = { toggleFav(it) },
+            isPicked = { it.id == picked }
+        )
+        rowsAdapter = RowsAdapter(cb)
         rows.layoutManager = LinearLayoutManager(this)
         rows.adapter = rowsAdapter
         rows.itemAnimator = null
 
-        // لیستا کەنالان
-        gridAdapter = ChannelAdapter(
-            onPlay = { i -> openPlayer(shown, i) },
-            onFav = { ch -> toggleFav(ch) },
-            isFav = { favs.contains(it.id) },
-            numberOf = { numbers[it.id] ?: 0 }
-        )
         val widthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-        grid.layoutManager = GridLayoutManager(this, (widthDp / 175).toInt().coerceAtLeast(2))
+        val usable = if (tv) widthDp - 120 else widthDp - 30
+        gridAdapter = CardAdapter(emptyList(), CardKind.WIDE, cb, fill = true)
+        grid.layoutManager = GridLayoutManager(this, (usable / 215).toInt().coerceIn(2, 6))
         grid.adapter = gridAdapter
+        grid.itemAnimator = null
+
+        tiles.layoutManager = GridLayoutManager(this, if (tv) 4 else 2)
+        tiles.adapter = TilesAdapter({ g -> channels.filter(g.match) }) { g -> openGroup(g) }
 
         search.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) = applyFilter()
+            override fun afterTextChanged(s: Editable?) { if (tab == Tab.SEARCH) applyList() }
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
         })
-        findViewById<View>(R.id.featured).apply {
-            visibility = if (tv) View.VISIBLE else View.GONE
-            setOnClickListener { featured?.let { f -> openPlayer(data.channels, data.channels.indexOf(f)) } }
+        findViewById<View>(R.id.back).setOnClickListener { leaveEdit(); showTab(Tab.CATS) }
+        findViewById<View>(R.id.edit).setOnClickListener { toggleEdit() }
+        findViewById<View>(R.id.reset).setOnClickListener {
+            UserPrefs.resetOrder(this); applyOrder(); picked = null; applyList(); buildRows(); flash(getString(R.string.order_reset))
         }
+        findViewById<View>(R.id.preview).setOnClickListener { previewChannel?.let { openPlayer(it) } }
 
-        buildTabs()
+        buildMenu()
         startClock()
 
         lifecycleScope.launch {
             progress.visibility = View.VISIBLE
-            data = ChannelRepo.load(this@MainActivity)
+            val data = ChannelRepo.load(this@MainActivity)
             progress.visibility = View.GONE
-            numbers = data.channels.mapIndexed { i, c -> c.id to i + 1 }.toMap()
+            original = data.channels
+            promos = data.promos
+            applyOrder()
             buildRows()
-            buildCategories()
+            tiles.adapter?.notifyDataSetChanged()
             startPromos()
+            findViewById<TextView>(R.id.welcomeText).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
             showTab(Tab.HOME)
-            // دەستپێکرن ب دوماهیک کەنالی (ئەگەر د ڕێکخستنێ دا هاتبیتە هەلبژارتن)
             if (savedInstanceState == null && prefs.getBoolean("startLast", false)) {
-                val last = prefs.getString("lastId", null)
-                val i = data.channels.indexOfFirst { it.id == last }
-                if (i >= 0) openPlayer(data.channels, i)
+                prefs.getString("lastId", null)?.let { id -> channels.firstOrNull { it.id == id }?.let { openPlayer(it) } }
             }
         }
 
         Ads.init(this)
         Ads.showBanner(this, findViewById(R.id.adContainer))
-
         findViewById<TextView>(R.id.version).text = "v${BuildConfig.VERSION_NAME} · ${BuildConfig.VERSION_CODE}"
         lifecycleScope.launch {
             val latest = UpdateChecker.latestBuild()
@@ -121,135 +152,306 @@ class MainActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.update).apply {
                     text = getString(R.string.update_available)
                     visibility = View.VISIBLE
-                    isFocusable = true
-                    isClickable = true
-                    setOnClickListener { v ->
-                        lifecycleScope.launch { Updater.downloadAndInstall(this@MainActivity, v as TextView) }
-                    }
+                    isFocusable = true; isClickable = true
+                    setOnClickListener { v -> lifecycleScope.launch { Updater.downloadAndInstall(this@MainActivity, v as TextView) } }
                 }
             }
         }
     }
 
-    // ================= Tabs =================
-    private fun buildTabs() {
-        val tabs = findViewById<LinearLayout>(R.id.tabs)
-        val items = listOf(
-            Tab.HOME to R.string.tab_home, Tab.CHANNELS to R.string.tab_channels, Tab.QURAN to R.string.tab_quran,
-            Tab.KIDS to R.string.tab_kids, Tab.SEARCH to R.string.tab_search, Tab.FAV to R.string.tab_fav, Tab.SETTINGS to R.string.tab_settings
-        )
-        tabs.removeAllViews()
-        for ((t, label) in items) {
-            val b = layoutInflater.inflate(R.layout.item_category, tabs, false) as TextView
-            b.setText(label)
-            b.tag = t
-            b.setOnClickListener { showTab(t) }
-            tabs.addView(b)
+    override fun onResume() {
+        super.onResume()
+        favs = ChannelRepo.favorites(this)
+        if (channels.isNotEmpty() && tab == Tab.HOME) buildRows()
+    }
+
+    // ================= ڕێزکرن و ژمارە =================
+    private fun applyOrder() {
+        channels = UserPrefs.applyOrder(this, original)
+        numbers = channels.mapIndexed { i, c -> c.id to i + 1 }.toMap()
+    }
+
+    // ================= مێنیو =================
+    private data class MenuItem(val tab: Tab, val icon: String, val label: Int)
+    private val menuItems = listOf(
+        MenuItem(Tab.HOME, "🏠", R.string.tab_home), MenuItem(Tab.CATS, "🗂", R.string.tab_cats),
+        MenuItem(Tab.QURAN, "📖", R.string.tab_quran), MenuItem(Tab.KIDS, "🧒", R.string.tab_kids),
+        MenuItem(Tab.SEARCH, "🔍", R.string.tab_search), MenuItem(Tab.FAV, "★", R.string.tab_fav),
+        MenuItem(Tab.SETTINGS, "⚙", R.string.tab_settings)
+    )
+
+    private fun buildMenu() {
+        val side = findViewById<LinearLayout>(R.id.side)
+        val menu = findViewById<LinearLayout>(R.id.menu)
+        val bottom = findViewById<LinearLayout>(R.id.bottomBar)
+        val d = resources.displayMetrics.density
+        if (tv) {
+            for (m in menuItems) {
+                val v = layoutInflater.inflate(R.layout.item_menu, menu, false)
+                v.findViewById<TextView>(R.id.micon).text = m.icon
+                v.findViewById<TextView>(R.id.mlabel).setText(m.label)
+                v.tag = m.tab
+                v.setOnClickListener { showTab(m.tab) }
+                menu.addView(v)
+            }
+            // مێنیو دەمێ ڕیمۆت دچیتێ ڤەدبیت
+            window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { _, now ->
+                val inside = now != null && isChild(side, now)
+                val w = ((if (inside) 230 else 76) * d).toInt()
+                if (side.layoutParams.width != w) {
+                    side.layoutParams = side.layoutParams.apply { width = w }
+                    for (i in 0 until menu.childCount) menu.getChildAt(i).findViewById<View>(R.id.mlabel).visibility = if (inside) View.VISIBLE else View.GONE
+                }
+            }
+        } else {
+            side.visibility = View.GONE
+            bottom.visibility = View.VISIBLE
+            (findViewById<View>(R.id.adContainer).parent as View).setPadding(
+                (12 * d).toInt(), (10 * d).toInt(), (12 * d).toInt(), (62 * d).toInt())
+            for (m in menuItems) {
+                val v = layoutInflater.inflate(R.layout.item_menu, bottom, false) as LinearLayout
+                v.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+                v.orientation = LinearLayout.VERTICAL
+                v.gravity = android.view.Gravity.CENTER
+                v.setPadding(0, 0, 0, 0)
+                v.findViewById<TextView>(R.id.micon).text = m.icon
+                v.findViewById<TextView>(R.id.mlabel).apply {
+                    setText(m.label); visibility = View.VISIBLE; textSize = 9f
+                    (layoutParams as LinearLayout.LayoutParams).marginStart = 0
+                }
+                v.tag = m.tab
+                v.setOnClickListener { showTab(m.tab) }
+                bottom.addView(v)
+            }
         }
+    }
+
+    private fun isChild(parent: View, v: View): Boolean {
+        var p: View? = v
+        while (p != null) { if (p === parent) return true; p = p.parent as? View }
+        return false
     }
 
     private fun showTab(t: Tab) {
         tab = t
-        val tabs = findViewById<LinearLayout>(R.id.tabs)
-        for (i in 0 until tabs.childCount) tabs.getChildAt(i).isSelected = tabs.getChildAt(i).tag == t
+        val sel = if (t == Tab.GROUP) Tab.CATS else t
+        listOf(R.id.menu, R.id.bottomBar).forEach { id ->
+            val m = findViewById<LinearLayout>(id)
+            for (i in 0 until m.childCount) m.getChildAt(i).isSelected = m.getChildAt(i).tag == sel
+        }
         findViewById<View>(R.id.homeView).visibility = if (t == Tab.HOME) View.VISIBLE else View.GONE
+        tiles.visibility = if (t == Tab.CATS) View.VISIBLE else View.GONE
         findViewById<View>(R.id.settingsView).visibility = if (t == Tab.SETTINGS) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.listView).visibility = if (t != Tab.HOME && t != Tab.SETTINGS) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.catsScroll).visibility = if (t == Tab.CHANNELS) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.listView).visibility = if (t in listOf(Tab.GROUP, Tab.QURAN, Tab.KIDS, Tab.SEARCH, Tab.FAV)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.ghead).visibility = if (t == Tab.GROUP) View.VISIBLE else View.GONE
         search.visibility = if (t == Tab.SEARCH) View.VISIBLE else View.GONE
+        if (t != Tab.HOME) stopPreview()
         when (t) {
-            Tab.HOME -> rows.post { rows.findViewHolderForAdapterPosition(0)?.itemView?.findViewById<RecyclerView>(R.id.rowList)?.getChildAt(0)?.requestFocus() }
+            Tab.HOME -> { buildRows(); rows.post { focusFirstInRows() } }
+            Tab.CATS -> { tiles.adapter?.notifyDataSetChanged(); tiles.post { tiles.getChildAt(0)?.requestFocus() } }
             Tab.SETTINGS -> buildSettings()
-            Tab.SEARCH -> { applyFilter(); search.requestFocus() }
-            else -> { applyFilter(); grid.post { grid.getChildAt(0)?.requestFocus() } }
+            Tab.SEARCH -> { applyList(); search.requestFocus() }
+            else -> { applyList(); grid.post { grid.getChildAt(0)?.requestFocus() } }
         }
     }
 
-    // ================= ڕیزێت سەرەکی =================
+    private fun focusFirstInRows() {
+        val first = rows.findViewHolderForAdapterPosition(0)?.itemView?.findViewById<RecyclerView>(R.id.rowList)
+        first?.getChildAt(0)?.requestFocus()
+    }
+
+    // ================= شاشەیا سەرەکی =================
     private fun buildRows() {
-        val ch = data.channels
-        val catName = data.categories.associate { it.id to it.name }
+        if (channels.isEmpty()) return
         val list = mutableListOf<Row>()
-        list += Row(getString(R.string.kurdish), ch.filter { !it.id.startsWith("w-") })
-        list += Row(catName["badinan"] ?: "", ch.filter { it.category == "badinan" })
-        for (id in listOf("sport", "world", "ar_iq", "ar_gulf", "ar_eg", "ar_lb", "tr", "fa")) {
-            list += Row(catName[id] ?: id, ch.filter { it.category == id })
-        }
-        list += Row(getString(R.string.tab_quran), ch.filter { isQuran(it) })
-        list += Row(getString(R.string.tab_kids), ch.filter { isKids(it) })
-        rowsAdapter.rows = list.filter { it.channels.isNotEmpty() && it.title.isNotBlank() }
-        rowsAdapter.rows.firstOrNull()?.channels?.firstOrNull()?.let { showFeatured(it) }
+        val recent = UserPrefs.recent(this).mapNotNull { id -> channels.firstOrNull { it.id == id } }
+        if (recent.isNotEmpty()) list += Row(getString(R.string.row_recent), recent, CardKind.RECENT)
+        list += Row("☀ " + getString(R.string.row_kurdish), channels.filter { Groups.isKurdish(it) }, CardKind.ROUND)
+        for (g in Groups.all.drop(1)) list += Row("${g.icon} ${g.name}", channels.filter(g.match))
+        rowsAdapter.rows = list.filter { it.channels.isNotEmpty() }
+        if (previewChannel == null) onChannelFocus(recent.firstOrNull() ?: channels.first())
     }
 
-    private fun isQuran(c: Channel) = c.category == "religion" || quranRx.containsMatchIn(c.name)
-    private fun isKids(c: Channel) = c.category == "kids" || kidsRx.containsMatchIn(c.name)
+    // ---- پێشانگەها ڤیدیۆیێ (تیڤی) ----
+    private var previewChannel: Channel? = null
+    private var previewPlayer: ExoPlayer? = null
+    private var previewJob: Job? = null
 
-    private fun showFeatured(c: Channel) {
-        if (!tv || featured == c) return
-        featured = c
-        val box = findViewById<View>(R.id.featured)
-        bindLogo(box.findViewById<View>(R.id.featLogo).parent as View, box.findViewById(R.id.featLogo), box.findViewById(R.id.featLetter), c)
-        box.findViewById<TextView>(R.id.featName).text = c.name
-        val cat = data.categories.firstOrNull { it.id == c.category }?.name ?: ""
-        box.findViewById<TextView>(R.id.featMeta).text = "${numbers[c.id] ?: ""}  ·  $cat"
-    }
-
-    // ================= لیست =================
-    private fun buildCategories() {
-        cats.removeAllViews()
-        val all = listOf(Category("all", getString(R.string.all)), Category("ku", getString(R.string.kurdish))) + data.categories
-        for (c in all) {
-            val count = data.channels.count { matchCat(it, c.id) }
-            if (count == 0) continue
-            val b = layoutInflater.inflate(R.layout.item_category, cats, false) as TextView
-            b.text = "${c.name}  $count"
-            b.isSelected = c.id == currentCat
-            b.setOnClickListener {
-                currentCat = c.id
-                for (i in 0 until cats.childCount) cats.getChildAt(i).isSelected = false
-                b.isSelected = true
-                applyFilter()
+    private fun onChannelFocus(c: Channel) {
+        lifecycleScope.launch { Tint.apply(findViewById(R.id.tint), Tint.of(this@MainActivity, c)) }
+        if (tab != Tab.HOME) return
+        val hero = findViewById<View>(R.id.preview)
+        if (!tv) { hero.visibility = View.GONE; return }
+        if (previewChannel?.id == c.id) return
+        previewChannel = c
+        hero.findViewById<TextView>(R.id.pvName).text = c.name
+        val g = Groups.of(c)
+        hero.findViewById<TextView>(R.id.pvMeta).text = "${numbers[c.id] ?: ""}  ·  ${g.icon} ${g.name}"
+        val logo = hero.findViewById<ImageView>(R.id.pvLogo)
+        logo.alpha = 1f
+        if (c.logo.isNotBlank()) logo.load(Media.url(this, c.logo)) else logo.setImageDrawable(null)
+        previewPlayer?.stop()
+        previewJob?.cancel()
+        if (!UserPrefs.previewOn(this)) return
+        previewJob = lifecycleScope.launch {
+            delay(1200)   // پشتی ڕاوەستیانێ ل سەر کەنالی
+            val p = previewPlayer ?: ExoPlayer.Builder(this@MainActivity).build().also { np ->
+                np.volume = 0f
+                np.trackSelectionParameters = np.trackSelectionParameters.buildUpon().setMaxVideoSize(Int.MAX_VALUE, 480).build()
+                hero.findViewById<PlayerView>(R.id.pvPlayer).player = np
+                np.addListener(object : Player.Listener {
+                    override fun onPlaybackStateChanged(state: Int) {
+                        if (state == Player.STATE_READY) logo.animate().alpha(0f).setDuration(400).start()
+                    }
+                })
+                previewPlayer = np
             }
-            cats.addView(b)
+            val src = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(PlayerActivity.DEFAULT_UA)
+            p.setMediaSource(HlsMediaSource.Factory(src).createMediaSource(MediaItem.fromUri(c.url)))
+            p.prepare()
+            p.playWhenReady = true
         }
     }
 
-    private fun matchCat(c: Channel, cat: String) = when (cat) {
-        "all" -> true
-        "ku" -> !c.id.startsWith("w-")
-        else -> c.category == cat
+    private fun stopPreview() {
+        previewJob?.cancel()
+        previewPlayer?.stop()
+        findViewById<ImageView>(R.id.pvLogo)?.alpha = 1f
     }
 
-    private fun applyFilter() {
+    override fun onStop() {
+        super.onStop()
+        previewJob?.cancel()
+        previewPlayer?.release()
+        previewPlayer = null
+        previewChannel = null
+    }
+
+    // ================= پۆلێن =================
+    private fun openGroup(g: Group) {
+        group = g; sub = "all"; editMode = false; picked = null
+        showTab(Tab.GROUP)
+    }
+
+    private fun applyList() {
         val q = search.text.toString().trim().lowercase()
-        shown = data.channels.filter {
-            when (tab) {
-                Tab.CHANNELS -> matchCat(it, currentCat)
-                Tab.QURAN -> isQuran(it)
-                Tab.KIDS -> isKids(it)
-                Tab.FAV -> favs.contains(it.id)
-                Tab.SEARCH -> q.isNotEmpty() && (it.name.lowercase().contains(q) || numbers[it.id].toString() == q)
-                else -> true
-            }
+        shown = when (tab) {
+            Tab.GROUP -> channels.filter { group.match(it) && (sub == "all" || it.category == sub) }
+            Tab.QURAN -> channels.filter { Groups.isQuran(it) }
+            Tab.KIDS -> channels.filter { Groups.isKids(it) }
+            Tab.FAV -> channels.filter { favs.contains(it.id) }
+            Tab.SEARCH -> if (q.isEmpty()) emptyList() else channels.filter { it.name.lowercase().contains(q) || numbers[it.id].toString() == q }
+            else -> channels
         }
         gridAdapter.items = shown
+        gridAdapter.notifyDataSetChanged()
         findViewById<TextView>(R.id.empty).apply {
             text = getString(if (tab == Tab.FAV) R.string.empty_fav else if (tab == Tab.SEARCH && q.isEmpty()) R.string.search_start else R.string.empty)
             visibility = if (shown.isEmpty()) View.VISIBLE else View.GONE
         }
+        if (tab == Tab.GROUP) {
+            val all = channels.filter(group.match)
+            findViewById<TextView>(R.id.gtitle).text = "${group.icon} ${group.name}   ·   ${all.size} ${getString(R.string.channels_word)}"
+            findViewById<TextView>(R.id.edit).apply { setText(if (editMode) R.string.edit_done else R.string.edit_order); isSelected = editMode }
+            findViewById<View>(R.id.reset).visibility = if (editMode) View.VISIBLE else View.GONE
+            findViewById<View>(R.id.ehint).visibility = if (editMode) View.VISIBLE else View.GONE
+            val subsBox = findViewById<LinearLayout>(R.id.subs)
+            subsBox.removeAllViews()
+            findViewById<View>(R.id.subsScroll).visibility = if (group.subs.isEmpty()) View.GONE else View.VISIBLE
+            for ((id, name) in listOf("all" to getString(R.string.all)) + group.subs) {
+                val n = if (id == "all") all.size else all.count { it.category == id }
+                if (n == 0) continue
+                val b = layoutInflater.inflate(R.layout.item_category, subsBox, false) as TextView
+                b.text = "$name  $n"
+                b.isSelected = id == sub
+                b.setOnClickListener { sub = id; applyList() }
+                subsBox.addView(b)
+            }
+        } else {
+            findViewById<View>(R.id.ehint).visibility = View.GONE
+            findViewById<View>(R.id.subsScroll).visibility = View.GONE
+        }
     }
 
-    private fun toggleFav(ch: Channel) {
-        if (!favs.add(ch.id)) favs.remove(ch.id)
+    private fun onCardClick(c: Channel) {
+        if (editMode && tab == Tab.GROUP) { togglePick(c); return }
+        openPlayer(c)
+    }
+
+    private fun toggleFav(c: Channel) {
+        if (!favs.add(c.id)) favs.remove(c.id)
         ChannelRepo.saveFavorites(this, favs)
-        if (tab == Tab.FAV) applyFilter()
+        flash(getString(if (favs.contains(c.id)) R.string.fav_added else R.string.fav_removed))
+        if (tab == Tab.FAV) applyList()
+    }
+
+    // ================= ڕێزکرنا کەنالان =================
+    private fun toggleEdit() {
+        editMode = !editMode; picked = null
+        applyList()
+        findViewById<View>(R.id.edit).requestFocus()
+    }
+
+    private fun leaveEdit() { editMode = false; picked = null }
+
+    private fun togglePick(c: Channel) {
+        if (picked == null) {
+            picked = c.id
+            gridAdapter.notifyDataSetChanged()
+            focusInGrid(c.id)
+            flash(getString(R.string.edit_picked))
+        } else {
+            val id = picked!!
+            picked = null
+            UserPrefs.saveOrder(this, channels.map { it.id })
+            gridAdapter.notifyDataSetChanged()
+            focusInGrid(id)
+            flash(getString(R.string.edit_saved))
+        }
+    }
+
+    /** کەنالێ هەلبژارتی دبەتە جهێ ژمارا [globalIndex] */
+    private fun moveTo(globalIndex: Int) {
+        val id = picked ?: return
+        val list = channels.toMutableList()
+        val from = list.indexOfFirst { it.id == id }
+        if (from < 0) return
+        val c = list.removeAt(from)
+        list.add(globalIndex.coerceIn(0, list.size), c)
+        channels = list
+        numbers = channels.mapIndexed { i, ch -> ch.id to i + 1 }.toMap()
+        applyList()
+        focusInGrid(id)
+    }
+
+    private fun moveDir(keyCode: Int) {
+        val id = picked ?: return
+        val i = shown.indexOfFirst { it.id == id }
+        if (i < 0) return
+        val cols = (grid.layoutManager as GridLayoutManager).spanCount
+        val j = when (keyCode) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> i + 1    // RTL: چەپ = پاشتر
+            KeyEvent.KEYCODE_DPAD_RIGHT -> i - 1
+            KeyEvent.KEYCODE_DPAD_DOWN -> i + cols
+            KeyEvent.KEYCODE_DPAD_UP -> i - cols
+            else -> return
+        }
+        if (j !in shown.indices) return
+        moveTo(channels.indexOfFirst { it.id == shown[j].id })
+    }
+
+    private fun focusInGrid(id: String) {
+        val pos = shown.indexOfFirst { it.id == id }
+        if (pos < 0) return
+        grid.scrollToPosition(pos)
+        grid.post { grid.layoutManager?.findViewByPosition(pos)?.requestFocus() }
     }
 
     // ================= ڕێکخستن =================
     private fun buildSettings() {
         val box = findViewById<LinearLayout>(R.id.settingsList)
         box.removeAllViews()
-        fun section(title: Int, desc: Int, options: List<Pair<String, String>>, key: String, def: String) {
+        fun section(title: Int, desc: Int, options: List<Pair<String, String>>, key: String, def: String, onPick: (String) -> Unit = {}) {
             val v = layoutInflater.inflate(R.layout.item_setting, box, false)
             v.findViewById<TextView>(R.id.setTitle).setText(title)
             v.findViewById<TextView>(R.id.setDesc).setText(desc)
@@ -261,7 +463,7 @@ class MainActivity : AppCompatActivity() {
                 b.isSelected = value == cur
                 b.setOnClickListener {
                     prefs.edit().putString(key, value).apply()
-                    if (key == "startMode") prefs.edit().putBoolean("startLast", value == "last").apply()
+                    onPick(value)
                     for (i in 0 until opts.childCount) opts.getChildAt(i).isSelected = false
                     b.isSelected = true
                 }
@@ -270,30 +472,71 @@ class MainActivity : AppCompatActivity() {
             box.addView(v)
         }
         section(R.string.set_start, R.string.set_start_desc,
-            listOf("home" to getString(R.string.set_start_home), "last" to getString(R.string.set_start_last)), "startMode", "home")
+            listOf("home" to getString(R.string.set_start_home), "last" to getString(R.string.set_start_last)), "startMode", "home") {
+            prefs.edit().putBoolean("startLast", it == "last").apply()
+        }
+        section(R.string.set_preview, R.string.set_preview_desc,
+            listOf("on" to getString(R.string.on), "off" to getString(R.string.off)), "preview", "on")
         section(R.string.set_quality, R.string.set_quality_desc,
             listOf("auto" to getString(R.string.auto), "480" to "480p", "720" to "720p", "1080" to "1080p"), "quality", "auto")
-        section(R.string.set_about, R.string.set_about_desc, listOf("v" to "Bilind TV v${BuildConfig.VERSION_NAME} · ${data.channels.size} ${getString(R.string.channels_word)}"), "_about", "v")
+        section(R.string.set_order, R.string.set_order_desc,
+            listOf("x" to getString(R.string.reset_order)), "_order", "") {
+            UserPrefs.resetOrder(this); applyOrder(); flash(getString(R.string.order_reset))
+        }
+        section(R.string.set_about, R.string.set_about_desc,
+            listOf("v" to "Bilind TV v${BuildConfig.VERSION_NAME} · ${channels.size} ${getString(R.string.channels_word)}"), "_about", "v")
         box.post { box.getChildAt(0)?.findViewById<LinearLayout>(R.id.setOptions)?.getChildAt(0)?.requestFocus() }
     }
 
     // ================= دەمژمێر =================
+    private val months by lazy { resources.getStringArray(R.array.months) }
     private fun startClock() {
         val clock = findViewById<TextView>(R.id.clock)
+        val date = findViewById<TextView>(R.id.date)
         val fmt = SimpleDateFormat("HH:mm", Locale.US)
         val tick = object : Runnable {
-            override fun run() { clock.text = fmt.format(Date()); ui.postDelayed(this, 20_000) }
+            override fun run() {
+                clock.text = fmt.format(Date())
+                val c = Calendar.getInstance()
+                date.text = "${c.get(Calendar.DAY_OF_MONTH)} ${months[c.get(Calendar.MONTH)]}"
+                ui.postDelayed(this, 20_000)
+            }
         }
         tick.run()
     }
 
-    // ================= ژمارا کەنالی ب ڕیمۆتێ =================
+    private val hideToast = Runnable { toast.visibility = View.GONE }
+    private fun flash(t: String) {
+        toast.text = t
+        toast.visibility = View.VISIBLE
+        ui.removeCallbacks(hideToast)
+        ui.postDelayed(hideToast, 1800)
+    }
+
+    // ================= ڕیمۆت =================
     private var numBuf = ""
     private val numGo = Runnable {
-        val n = numBuf.toIntOrNull()
-        numBuf = ""
+        val n = numBuf.toIntOrNull(); numBuf = ""
         numEntry.visibility = View.GONE
-        if (n != null && n in 1..data.channels.size) openPlayer(data.channels, n - 1)
+        if (n != null) {
+            if (editMode && picked != null) { moveTo(n - 1); flash(getString(R.string.edit_moved, n)) }
+            else if (n in 1..channels.size) openPlayer(channels[n - 1])
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN && editMode && tab == Tab.GROUP && picked != null) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                    moveDir(event.keyCode); return true
+                }
+                KeyEvent.KEYCODE_BACK -> {
+                    val id = picked!!
+                    picked = null; applyOrder(); applyList(); focusInGrid(id); return true
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -310,9 +553,8 @@ class MainActivity : AppCompatActivity() {
             ui.postDelayed(numGo, 1500)
             return true
         }
-        // 🔴 پۆل · 🟢 دلخواز · 🟡 گەڕیان · 🔵 ڕێکخستن
         when (keyCode) {
-            KeyEvent.KEYCODE_PROG_RED -> { showTab(Tab.CHANNELS); return true }
+            KeyEvent.KEYCODE_PROG_RED -> { showTab(Tab.CATS); return true }
             KeyEvent.KEYCODE_PROG_GREEN -> { showTab(Tab.FAV); return true }
             KeyEvent.KEYCODE_PROG_YELLOW -> { showTab(Tab.SEARCH); return true }
             KeyEvent.KEYCODE_PROG_BLUE -> { showTab(Tab.SETTINGS); return true }
@@ -322,6 +564,7 @@ class MainActivity : AppCompatActivity() {
 
     @Deprecated("Back")
     override fun onBackPressed() {
+        if (tab == Tab.GROUP) { leaveEdit(); showTab(Tab.CATS); return }
         if (tab != Tab.HOME) { showTab(Tab.HOME); return }
         @Suppress("DEPRECATION") super.onBackPressed()
     }
@@ -330,9 +573,8 @@ class MainActivity : AppCompatActivity() {
     private var promoIndex = 0
     private val nextPromo = object : Runnable {
         override fun run() {
-            val list = data.promos
-            if (list.isEmpty()) return
-            promoIndex = (promoIndex + 1) % list.size
+            if (promos.isEmpty()) return
+            promoIndex = (promoIndex + 1) % promos.size
             showPromo()
             ui.postDelayed(this, 8000)
         }
@@ -340,12 +582,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun startPromos() {
         val box = findViewById<View>(R.id.promoBox)
-        if (data.promos.isEmpty()) { box.visibility = View.GONE; return }
+        if (promos.isEmpty()) { box.visibility = View.GONE; return }
         box.visibility = View.VISIBLE
         val dots = findViewById<LinearLayout>(R.id.dots)
         dots.removeAllViews()
         val d = resources.displayMetrics.density
-        repeat(data.promos.size) {
+        repeat(promos.size) {
             dots.addView(View(this).apply {
                 layoutParams = LinearLayout.LayoutParams((8 * d).toInt(), (8 * d).toInt()).apply { marginStart = (4 * d).toInt(); marginEnd = (4 * d).toInt() }
                 background = android.graphics.drawable.GradientDrawable().apply { shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(0x88FFFFFF.toInt()) }
@@ -354,11 +596,11 @@ class MainActivity : AppCompatActivity() {
         promoIndex = 0
         showPromo()
         ui.removeCallbacks(nextPromo)
-        if (data.promos.size > 1) ui.postDelayed(nextPromo, 8000)
+        if (promos.size > 1) ui.postDelayed(nextPromo, 8000)
     }
 
     private fun showPromo() {
-        val p = data.promos.getOrNull(promoIndex) ?: return
+        val p = promos.getOrNull(promoIndex) ?: return
         findViewById<ImageView>(R.id.promo).load(Media.url(this, p.image)) {
             crossfade(600)
             transformations(coil.transform.RoundedCornersTransformation(16 * resources.displayMetrics.density))
@@ -376,20 +618,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ================= پلەیەر =================
-    private fun openPlayer(list: List<Channel>, index: Int) {
-        if (index !in list.indices) return
-        Ads.beforeChannel(this) { startPlayer(list, index) }
-    }
-
-    private fun startPlayer(list: List<Channel>, index: Int) {
-        prefs.edit().putString("lastId", list[index].id).apply()
-        startActivity(Intent(this, PlayerActivity::class.java).apply {
-            putExtra(PlayerActivity.EXTRA_IDS, list.map { it.id }.toTypedArray())
-            putExtra(PlayerActivity.EXTRA_NAMES, list.map { "${numbers[it.id] ?: ""}  ${it.name}" }.toTypedArray())
-            putExtra(PlayerActivity.EXTRA_URLS, list.map { it.url }.toTypedArray())
-            putExtra(PlayerActivity.EXTRA_REFERERS, list.map { it.referer }.toTypedArray())
-            putExtra(PlayerActivity.EXTRA_AGENTS, list.map { it.userAgent }.toTypedArray())
-            putExtra(PlayerActivity.EXTRA_INDEX, index)
-        })
+    private fun openPlayer(c: Channel) {
+        val index = channels.indexOfFirst { it.id == c.id }
+        if (index < 0) return
+        stopPreview()
+        Ads.beforeChannel(this) {
+            startActivity(Intent(this, PlayerActivity::class.java).apply {
+                putExtra(PlayerActivity.EXTRA_IDS, channels.map { it.id }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_NAMES, channels.map { it.name }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_URLS, channels.map { it.url }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_LOGOS, channels.map { it.logo }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_GROUPS, channels.map {
+                    val g = Groups.of(it)
+                    (if (Groups.isKurdish(it)) "☀ کوردی  ·  " else "") + "${g.icon} ${g.name}"
+                }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_REFERERS, channels.map { it.referer }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_AGENTS, channels.map { it.userAgent }.toTypedArray())
+                putExtra(PlayerActivity.EXTRA_INDEX, index)
+            })
+        }
     }
 }

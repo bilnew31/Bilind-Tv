@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/proot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black"
@@ -10,11 +11,9 @@
         android:id="@+id/playerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:focusable="true"
+        android:focusable="false"
         app:show_buffering="never"
-        app:show_next_button="false"
-        app:show_previous_button="false"
-        app:show_shuffle_button="false" />
+        app:use_controller="false" />
 
     <ProgressBar
         android:id="@+id/loading"
@@ -34,48 +33,58 @@
         android:textSize="18sp"
         android:visibility="gone" />
 
+    <!-- دوگمێت سەری (بۆ موبایلێ) -->
     <LinearLayout
         android:id="@+id/top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:background="#99000000"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp">
-
-        <TextView
-            android:id="@+id/title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/prev"
-            android:layout_width="52dp"
-            android:layout_height="48dp"
-            android:background="@drawable/chip_bg"
-            android:contentDescription="@string/prev"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="▲"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+        android:padding="14dp">
 
         <TextView
             android:id="@+id/next"
-            android:layout_width="52dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/chip_bg"
+            style="@style/RoundBtn"
             android:contentDescription="@string/next"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="▼"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+            android:text="▼" />
+
+        <TextView
+            android:id="@+id/prev"
+            style="@style/RoundBtn"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/prev"
+            android:text="▲" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/closeBtn"
+            style="@style/RoundBtn"
+            android:text="→" />
     </LinearLayout>
+
+    <!-- ژمارا کەنالی ب ڕیمۆتێ -->
+    <TextView
+        android:id="@+id/numEntry"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="24dp"
+        android:background="@drawable/num_bg"
+        android:paddingStart="24dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="6dp"
+        android:textColor="#0B1020"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/infobar"
+        layout="@layout/view_infobar" />
 </FrameLayout>

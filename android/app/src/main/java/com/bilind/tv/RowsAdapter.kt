@@ -1,46 +1,45 @@
 package com.bilind.tv
 
-import android.text.SpannableString
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 
-/** ڕیزەک: ناڤ + لیستا کەنالان */
-data class Row(val title: String, val channels: List<Channel>)
+enum class CardKind { WIDE, ROUND, RECENT }
 
-private val COLORS = intArrayOf(
-    0xFFFF3D5A.toInt(), 0xFF2F6BFF.toInt(), 0xFF12A36B.toInt(), 0xFFFF8A00.toInt(),
-    0xFF8B5CF6.toInt(), 0xFF0EA5B7.toInt(), 0xFFE11D74.toInt(), 0xFF64748B.toInt()
-)
+/** ڕیزەک ل شاشەیا سەرەکی */
+data class Row(val title: String, val channels: List<Channel>, val kind: CardKind = CardKind.WIDE)
 
 /** لۆگۆ یان پیتا ئێکێ یا کەنالی */
-fun bindLogo(box: View, logo: ImageView, letter: TextView, ch: Channel) {
+fun bindLogo(logo: ImageView, letter: TextView, ch: Channel) {
     if (ch.logo.isNotBlank()) {
-        box.setBackgroundResource(R.drawable.logo_box)
         logo.visibility = View.VISIBLE
         letter.visibility = View.GONE
-        logo.load(Media.url(box.context, ch.logo)) { crossfade(true) }
+        logo.load(Media.url(logo.context, ch.logo)) { crossfade(true) }
     } else {
-        box.background = android.graphics.drawable.GradientDrawable().apply {
-            setColor(COLORS[ch.name.sumOf { it.code } % COLORS.size]); cornerRadius = 12 * box.resources.displayMetrics.density
-        }
         logo.visibility = View.GONE
         letter.visibility = View.VISIBLE
         letter.text = ch.name.trim().take(1)
+        letter.setTextColor(Tint.fallback(ch))
     }
 }
 
-class RowsAdapter(
-    private val numberOf: (Channel) -> Int,
-    private val onFocus: (Channel) -> Unit,
-    private val onPlay: (List<Channel>, Int) -> Unit
-) : RecyclerView.Adapter<RowsAdapter.VH>() {
+class Callbacks(
+    val numberOf: (Channel) -> Int,
+    val isFav: (Channel) -> Boolean,
+    val onFocus: (Channel) -> Unit,
+    val onPlay: (Channel) -> Unit,
+    val onLong: (Channel) -> Unit,
+    val isPicked: (Channel) -> Boolean = { false }
+)
 
+class RowsAdapter(private val cb: Callbacks) : RecyclerView.Adapter<RowsAdapter.VH>() {
     var rows: List<Row> = emptyList()
         set(v) { field = v; notifyDataSetChanged() }
 
@@ -54,7 +53,6 @@ class RowsAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val h = VH(LayoutInflater.from(parent.context).inflate(R.layout.item_row, parent, false))
         h.list.layoutManager = LinearLayoutManager(parent.context, LinearLayoutManager.HORIZONTAL, false)
-        h.list.setRecycledViewPool(pool)
         h.list.itemAnimator = null
         return h
     }
@@ -64,41 +62,104 @@ class RowsAdapter(
     override fun onBindViewHolder(h: VH, position: Int) {
         val row = rows[position]
         h.title.text = "${row.title}  ·  ${row.channels.size}"
-        h.list.adapter = CardAdapter(row.channels, numberOf, onFocus) { i -> onPlay(row.channels, i) }
+        if (row.kind == CardKind.WIDE) h.list.setRecycledViewPool(pool)
+        h.list.adapter = CardAdapter(row.channels.take(40), row.kind, cb)
     }
 }
 
 class CardAdapter(
-    private val items: List<Channel>,
-    private val numberOf: (Channel) -> Int,
-    private val onFocus: (Channel) -> Unit,
-    private val onPlay: (Int) -> Unit
+    var items: List<Channel>,
+    private val kind: CardKind,
+    private val cb: Callbacks,
+    private val fill: Boolean = false
 ) : RecyclerView.Adapter<CardAdapter.VH>() {
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
-        val box: View = v.findViewById(R.id.logoBox)
         val logo: ImageView = v.findViewById(R.id.logo)
         val letter: TextView = v.findViewById(R.id.letter)
-        val num: TextView = v.findViewById(R.id.num)
         val name: TextView = v.findViewById(R.id.name)
+        val num: TextView? = v.findViewById(R.id.num)
+        val star: View? = v.findViewById(R.id.star)
+        val bar: View? = v.findViewById(R.id.bar)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_card, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val v = LayoutInflater.from(parent.context).inflate(if (kind == CardKind.ROUND) R.layout.item_round else R.layout.item_card, parent, false)
+        val d = parent.resources.displayMetrics.density
+        if (fill) v.layoutParams = v.layoutParams.apply { width = ViewGroup.LayoutParams.MATCH_PARENT }
+        if (kind == CardKind.RECENT) v.layoutParams = v.layoutParams.apply { width = (240 * d).toInt(); height = (135 * d).toInt() }
+        return VH(v)
+    }
 
     override fun getItemCount() = items.size
 
     override fun onBindViewHolder(h: VH, position: Int) {
         val ch = items[position]
-        bindLogo(h.box, h.logo, h.letter, ch)
-        h.num.text = numberOf(ch).toString()
-        h.name.text = ch.name
-        h.itemView.setOnClickListener { onPlay(h.bindingAdapterPosition) }
+        bindLogo(h.logo, h.letter, ch)
+        h.name.text = if (kind == CardKind.ROUND) ch.name.substringBefore(" – ") else ch.name
+        h.num?.text = cb.numberOf(ch).toString()
+        h.star?.visibility = if (cb.isFav(ch)) View.VISIBLE else View.GONE
+        h.bar?.visibility = if (kind == CardKind.RECENT) View.VISIBLE else View.GONE
+        h.itemView.tag = ch
+        h.itemView.isSelected = cb.isPicked(ch)
+        h.itemView.setOnClickListener { cb.onPlay(ch) }
+        h.itemView.setOnLongClickListener { cb.onLong(ch); notifyItemChanged(h.bindingAdapterPosition); true }
         h.itemView.setOnFocusChangeListener { v, f ->
-            val s = if (f) 1.1f else 1f
-            v.animate().scaleX(s).scaleY(s).setDuration(120).start()
-            v.elevation = if (f) 12f else 0f
-            if (f) onFocus(ch)
+            val s = if (f) 1.08f else 1f
+            v.animate().scaleX(s).scaleY(s).setDuration(130).start()
+            v.elevation = if (f) 14f else 0f
+            if (f) cb.onFocus(ch)
+        }
+    }
+}
+
+/** کارتێت پۆلان */
+class TilesAdapter(
+    private val counts: (Group) -> List<Channel>,
+    private val onOpen: (Group) -> Unit
+) : RecyclerView.Adapter<TilesAdapter.VH>() {
+
+    class VH(v: View) : RecyclerView.ViewHolder(v) {
+        val bg: View = v.findViewById(R.id.tileBg)
+        val icon: TextView = v.findViewById(R.id.icon)
+        val name: TextView = v.findViewById(R.id.tname)
+        val count: TextView = v.findViewById(R.id.count)
+        val mini: LinearLayout = v.findViewById(R.id.mini)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_tile, parent, false))
+
+    override fun getItemCount() = Groups.all.size
+
+    override fun onBindViewHolder(h: VH, position: Int) {
+        val g = Groups.all[position]
+        val list = counts(g)
+        val d = h.itemView.resources.displayMetrics.density
+        val dark = (g.color and 0xFEFEFE shr 1) or 0xFF000000.toInt()
+        h.bg.background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(g.color, dark)).apply { cornerRadius = 20 * d }
+        h.icon.text = g.icon
+        h.name.text = g.name
+        h.count.text = "${list.size} " + h.itemView.context.getString(R.string.channels_word)
+        h.mini.removeAllViews()
+        list.filter { it.logo.isNotBlank() && !it.logo.contains("/t-") }.take(3).forEach { c ->
+            val iv = ImageView(h.itemView.context).apply {
+                layoutParams = LinearLayout.LayoutParams((44 * d).toInt(), (30 * d).toInt()).apply { marginStart = (6 * d).toInt() }
+                setBackgroundColor(0x66000000)
+                setPadding((3 * d).toInt(), (3 * d).toInt(), (3 * d).toInt(), (3 * d).toInt())
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                load(Media.url(context, c.logo))
+            }
+            h.mini.addView(iv)
+        }
+        h.itemView.setOnClickListener { onOpen(g) }
+        h.itemView.setOnFocusChangeListener { v, f ->
+            val s = if (f) 1.06f else 1f
+            v.animate().scaleX(s).scaleY(s).setDuration(130).start()
+            v.elevation = if (f) 16f else 0f
+            v.foreground = if (f) android.graphics.drawable.GradientDrawable().apply {
+                setStroke((3 * d).toInt(), 0xFFFFFFFF.toInt()); cornerRadius = 20 * d
+            } else null
         }
     }
 }

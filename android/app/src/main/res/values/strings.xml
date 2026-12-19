@@ -18,13 +18,13 @@
     <string name="prev">کەنالێ بەری</string>
     <string name="next">کەنالێ پشتی</string>
     <string name="hint_long_press">بۆ دلخوازێ: OK درێژ بگرە</string>
-    <string name="tab_home">🏠 سەرەکی</string>
+    <string name="tab_home">سەرەکی</string>
     <string name="tab_channels">📺 کەنال</string>
-    <string name="tab_quran">📖 قورئان و ئاینی</string>
-    <string name="tab_kids">🧒 زارۆک</string>
-    <string name="tab_search">🔍 گەڕیان</string>
-    <string name="tab_fav">★ دلخواز</string>
-    <string name="tab_settings">⚙ ڕێکخستن</string>
+    <string name="tab_quran">ئایینی و قورئان</string>
+    <string name="tab_kids">زارۆک</string>
+    <string name="tab_search">گەڕیان</string>
+    <string name="tab_fav">دلخواز</string>
+    <string name="tab_settings">ڕێکخستن</string>
     <string name="live_now">● ڕاستەوخۆ</string>
     <string name="empty_fav">هێشتا چ کەنالێت دلخواز نینن.\nل سەر کەنالەکی OK درێژ بگرە، یان ل سەر ★ بدە.</string>
     <string name="search_start">ناڤێ کەنالی یان ژمارا وی بنڤیسە.</string>
@@ -38,4 +38,31 @@
     <string name="set_about">دەربارە</string>
     <string name="set_about_desc">ژمارا کەنالی ب ڕیمۆتێ بنڤیسە دا ئێکسەر بچیتێ. 🔴 کەنال · 🟢 دلخواز · 🟡 گەڕیان · 🔵 ڕێکخستن</string>
     <string name="channels_word">کەنال</string>
+    <string name="tab_cats">پۆلێن</string>
+    <string name="back_cats">→ پۆلێن</string>
+    <string name="edit_order">✏ ڕێزکرنا کەنالان</string>
+    <string name="edit_done">✔ تەمام</string>
+    <string name="reset_order">↺ ڕێزکرنا ئەسڵی</string>
+    <string name="edit_hint">✏ ڕێزکرن: ل سەر کەنالەکی OK بکە دا هەلبژێری ← ب تیران بگوهۆڕە یان ژمارا نوی بنڤیسە (بۆ نموونە 27) ← OK بۆ دانانێ.</string>
+    <string name="edit_picked">ب تیران بگوهۆڕە یان ژمارێ بنڤیسە</string>
+    <string name="edit_saved">✅ هاتە دانان</string>
+    <string name="edit_moved">✔ کەنال چوو ژمارە %1$d</string>
+    <string name="order_reset">↺ ڕێزکرنا ئەسڵی هاتە زڤڕاندن</string>
+    <string name="fav_added">★ زێدە بوو بۆ دلخوازێ</string>
+    <string name="fav_removed">ژ دلخوازێ هاتە ژێبرن</string>
+    <string name="color_keys">🔴 پۆلێن · 🟢 دلخواز · 🟡 گەڕیان · 🔵 ڕێکخستن</string>
+    <string name="ib_keys">🔴 پۆلێن    🟢 دلخواز    🔵 زانیاری    ▲▼ کەنال    0-9 ژمارە    Back زڤڕین</string>
+    <string name="row_recent">▶ دوماهیک کەنالێت تە دیتین</string>
+    <string name="row_kurdish">کەنالێت کوردی</string>
+    <string name="welcome">بخێر بێی بۆ Bilind TV · %1$d کەنال · %2$d کەنالێت کوردی</string>
+    <string name="set_preview">پێشانگەها ڤیدیۆیێ</string>
+    <string name="set_preview_desc">دەمێ تو ل سەر کەنالەکی ڕادوەستی، ل سەری ب بێدەنگی لێ بدەت.</string>
+    <string name="on">ڤەکری</string>
+    <string name="off">گرتی</string>
+    <string name="set_order">ڕێزکرنا کەنالان</string>
+    <string name="set_order_desc">بۆ گوهۆڕینا ڕێزێ: پۆلێن ← پۆلەک ← ✏ ڕێزکرنا کەنالان. ل ڤێرێ دشێی هەمی تشتی بزڤڕینی.</string>
+    <string-array name="months">
+        <item>کانوونا دووێ</item><item>شوبات</item><item>ئادار</item><item>نیسان</item><item>گولان</item><item>حوزەیران</item>
+        <item>تیرمەه</item><item>تەباخ</item><item>ئەیلوول</item><item>چریا ئێکێ</item><item>چریا دووێ</item><item>کانوونا ئێکێ</item>
+    </string-array>
 </resources>
