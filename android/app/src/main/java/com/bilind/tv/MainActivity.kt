@@ -602,11 +602,11 @@ class MainActivity : AppCompatActivity() {
         if (t < 1 || t >= rowsAdapter.itemCount) return false   // 0 = سەر (ڕیکلام و کەش و هەوا)
         // ڕێزا تو ژێ دەردکەڤی دزڤڕیتە دەستپێکێ
         val from = v.findViewById<RecyclerView>(R.id.rowList)
-        if (from != null) from.post { if (!from.hasFocus()) from.scrollToPosition(0) }
+        if (from != null) from.post { resetRow(from) }
         val focusFirst = {
             val inner = rows.findViewHolderForAdapterPosition(t)?.itemView?.findViewById<RecyclerView>(R.id.rowList)
             if (inner != null) {
-                inner.scrollToPosition(0)
+                (inner.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0) ?: inner.scrollToPosition(0)
                 inner.post {
                     val first = inner.layoutManager?.findViewByPosition(0)
                     (first ?: inner.getChildAt(0))?.requestFocus()

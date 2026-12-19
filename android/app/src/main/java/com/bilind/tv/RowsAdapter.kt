@@ -30,6 +30,25 @@ fun bindLogo(logo: ImageView, letter: TextView, ch: Channel) {
     }
 }
 
+/** ڕێزا ئاسۆیی کو هەردەم ژ کەنالێ ئێکێ دەستپێدکەت (کەنالێ ئێکێ ل لایێ ڕاستێ، RTL) */
+class RowLayoutManager(ctx: android.content.Context) : LinearLayoutManager(ctx, HORIZONTAL, false) {
+    var wantStart = true
+    override fun onLayoutCompleted(state: RecyclerView.State) {
+        super.onLayoutCompleted(state)
+        if (wantStart && state.itemCount > 0 && childCount > 0) {
+            wantStart = false
+            if (findFirstCompletelyVisibleItemPosition() != 0) scrollToPositionWithOffset(0, 0)
+        }
+    }
+}
+
+/** ڕێزەکێ بزڤڕینە دەستپێکێ (ئەگەر نە ل سەر وێ بیت) */
+fun resetRow(rv: RecyclerView) {
+    if (rv.hasFocus()) return
+    (rv.layoutManager as? RowLayoutManager)?.let { it.wantStart = true; it.scrollToPositionWithOffset(0, 0) }
+        ?: rv.scrollToPosition(0)
+}
+
 class Callbacks(
     val numberOf: (Channel) -> Int,
     val isFav: (Channel) -> Boolean,
@@ -68,7 +87,7 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
             return holder
         }
         val h = VH(LayoutInflater.from(parent.context).inflate(R.layout.item_row, parent, false))
-        h.list.layoutManager = LinearLayoutManager(parent.context, LinearLayoutManager.HORIZONTAL, false)
+        h.list.layoutManager = RowLayoutManager(parent.context)
         h.list.itemAnimator = null
         return h
     }
@@ -77,7 +96,7 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
 
     override fun onViewAttachedToWindow(holder: RecyclerView.ViewHolder) {
         super.onViewAttachedToWindow(holder)
-        if (holder is VH && !holder.list.hasFocus()) holder.list.post { if (!holder.list.hasFocus()) holder.list.scrollToPosition(0) }
+        if (holder is VH) { resetRow(holder.list); holder.list.post { resetRow(holder.list) } }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
@@ -88,9 +107,9 @@ class RowsAdapter(private val cb: Callbacks, private val header: View? = null) :
         if (row.kind == CardKind.WIDE) h.list.setRecycledViewPool(pool)
         // ڕێزا کوردی: هەمی کەنال · ڕێزێت دی: 40
         h.list.adapter = CardAdapter(if (row.kind == CardKind.ROUND) row.channels else row.channels.take(40), row.kind, cb)
-        h.list.scrollToPosition(0)   // هەردەم ژ دەستپێکێ
+        resetRow(h.list)   // هەردەم ژ دەستپێکێ
         // ل سەر TV (RTL) جارنان ڕێز پشتی ئێکەمین layout دچیتە دوماهیێ: دیسان بزڤڕینە دەستپێکێ
-        h.list.post { if (!h.list.hasFocus()) h.list.scrollToPosition(0) }
+        h.list.post { resetRow(h.list) }
     }
 }
 
