@@ -31,9 +31,14 @@ jobs:
       - name: Signing key (from GitHub Secrets)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::KEYSTORE_BASE64 secret is missing"; exit 1; fi
-          echo "$KEYSTORE_BASE64" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/bilind.jks"
+          # هەر پیتەکا ل دەرڤەی base64 (بۆشایی، ڕێز، BOM) دهێتە ڕاکرن
+          CLEAN=$(printf '%s' "$KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=')
+          echo "::notice::KEYSTORE_BASE64 length after cleaning: ${#CLEAN} (expected 5800)"
+          printf '%s' "$CLEAN" | base64 -d > "$RUNNER_TEMP/bilind.jks" || { echo "::error::KEYSTORE_BASE64 is not valid base64 — paste the whole file again"; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/bilind.jks" -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1 || { echo "::error::Keystore and KEYSTORE_PASSWORD do not match (or the key was pasted incompletely)"; exit 1; }
 
       - name: Build release APK
         env:
