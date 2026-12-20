@@ -1,0 +1,20 @@
+name: Find local Kurdish channels
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/find_local.py | tee reports/local.txt
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save
+        run: |
+          git config user.name "Bilind TV bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/local.json reports/local.txt
+          git commit -qm "local channels report [skip ci]" || exit 0
+          git pull --rebase -q && git push -q
