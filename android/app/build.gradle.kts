@@ -13,7 +13,7 @@ android {
         targetSdk = 35
         // ژمارەیا وەشانێ ژ GitHub (run number) دهێت، دا ئەپ بزانیت کەنگی نووکرن هەیە
         versionCode = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
-        versionName = "5.5"
+        versionName = "6.0"
 
         // ⬇️ لینکێ channels.json ل سەر هۆستینگا تە – پشتی بەلاڤکرنا ماڵپەڕی بگوهۆڕە
         // ⬇️ AdMob: نوکە ناسنامەیێت تاقیکرنێ یێت Google نە. پشتی ڤەکرنا ئەکاونتێ AdMob، یێت خۆ ل ڤێرێ دانە.
@@ -28,20 +28,24 @@ android {
 
     buildFeatures { buildConfig = true }
 
-    // کلیلا تاقیکرنێ: دا هەر وەشانەکا نوی ل سەر یا کەڤن بهێتە دانان (نە بۆ Google Play)
+    // کلیلا ڕاستەقینە: ژ GitHub Secrets دهێت (KEYSTORE_BASE64 + KEYSTORE_PASSWORD)، چ جاران نەکەڤیتە د repoیێ دا
     signingConfigs {
-        getByName("debug") {
-            storeFile = file("bilind-test.keystore")
-            storePassword = "bilindtest"
-            keyAlias = "bilindtest"
-            keyPassword = "bilindtest"
+        create("release") {
+            val ks = System.getenv("BILIND_KEYSTORE")
+            if (ks != null) {
+                storeFile = file(ks)
+                storePassword = System.getenv("BILIND_KEYSTORE_PASSWORD")
+                keyAlias = "bilindtv"
+                keyPassword = System.getenv("BILIND_KEYSTORE_PASSWORD")
+            }
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            isMinifyEnabled = false   // R8 پاشی، دا کێشە دروست نەبن
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
