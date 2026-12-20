@@ -1,0 +1,114 @@
+[
+ {
+  "name": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.",
+  "url": "http://sada-hd.ddns.net:40/live/sadatv/tracks-v1a1/mono.m3u8",
+  "src": "HalowTV/Kurdish-Logo:Sport/HalowTV.m3u",
+  "ok": true,
+  "status": 200
+ },
+ {
+  "name": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/tracks-v",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/tracks-v2a1/mono.m3u8",
+  "src": "stvplus1/KURDISH:Atv.m3u8",
+  "ok": true,
+  "status": 200
+ },
+ {
+  "name": "{ name: \"Biner Zaxo\", url: \"https://cdn.karwan.tv/biner-zaxo",
+  "url": "http://avrstream.com:1935/live/kidcohd/playlist.m3u8",
+  "src": "jamaladin24/page:index.html",
+  "ok": true,
+  "status": 200
+ },
+ {
+  "name": "{ name: \"Biner Zaxo\", url: \"https://cdn.karwan.tv/biner-zaxo",
+  "url": "https://cdn.karwan.tv/infinity-tv/index.m3u8",
+  "src": "jamaladin24/page:index.html",
+  "ok": true,
+  "status": 200
+ },
+ {
+  "name": "{ name: \"Parwardayi Duhok\", url: \"https://parwarda.unitedmix",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Hawler/tracks-v2a1/mono.m3u8",
+  "src": "jamaladin24/page:index.html",
+  "ok": true,
+  "status": 200
+ },
+ {
+  "name": "{ name: \"Parwardayi Duhok\", url: \"https://parwarda.unitedmix",
+  "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8",
+  "src": "jamaladin24/page:index.html",
+  "ok": true,
+  "status": 200
+ },
+ {
+  "name": "Biner Zaxo",
+  "url": "https://cdn.karwan.tv/biner-zaxo/index.m3u8",
+  "src": "jamaladin24/el24:iptv.m3u8",
+  "ok": false,
+  "status": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "UTV 2",
+  "url": "https://live20.bozztv.com/giatv/giatv-utv2_h88ottplayer/utv2_h88ottplayer/chunks.m3u8",
+  "src": "jamaladin24/el24:iptv.m3u8",
+  "ok": false,
+  "status": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert"
+ },
+ {
+  "name": "document.write( '   file: \\\"https://heny007.github.io/hls/du",
+  "url": "https://heny007.github.io/hls/duhok.m3u8\\",
+  "src": "HeNy007/HeNy007.github.io:live/main.js",
+  "ok": false,
+  "status": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1",
+  "url": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1500000.m3u8",
+  "src": "HeNy007/HeNy007.github.io:hls/duhok.m3u8",
+  "ok": false,
+  "status": "<urlopen error timed out>"
+ },
+ {
+  "name": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1",
+  "url": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1200000.m3u8",
+  "src": "HeNy007/HeNy007.github.io:hls/duhok.m3u8",
+  "ok": false,
+  "status": "<urlopen error timed out>"
+ },
+ {
+  "name": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1",
+  "url": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w625000.m3u8",
+  "src": "HeNy007/HeNy007.github.io:hls/duhok.m3u8",
+  "ok": false,
+  "status": "<urlopen error timed out>"
+ },
+ {
+  "name": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w6",
+  "url": "http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w375000.m3u8",
+  "src": "HeNy007/HeNy007.github.io:hls/duhok.m3u8",
+  "ok": false,
+  "status": "<urlopen error timed out>"
+ },
+ {
+  "name": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8",
+  "src": "HalowTV/Kurdish-Logo:Sport/HalowTV.m3u",
+  "ok": false,
+  "status": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "{ name: \"Biner Zaxo\", url: \"https://cdn.karwan.tv/biner-zaxo",
+  "url": "https://183.bozztv.com/giatv/giatv-parwardasuli/parwardasuli/playlist.m3u8",
+  "src": "jamaladin24/page:index.html",
+  "ok": false,
+  "status": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "name": "{ name: \"Parwardayi Duhok\", url: \"https://parwarda.unitedmix",
+  "url": "http://mmn.mypsx.net:1935/live/mmnhddshow/playlist.m3u8",
+  "src": "jamaladin24/page:index.html",
+  "ok": false,
+  "status": "<urlopen error timed out>"
+ }
+]

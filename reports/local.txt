@@ -1,0 +1,16 @@
+OK  https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo http://sada-hd.ddns.net:40/live/sadatv/tracks-v1a1/mono.m3u8 HalowTV/Kurdish-Logo:Sport/HalowTV.m3u
+OK  https://parwarda.unitedmixmedia.tv/Parwardayi_Duho https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/tracks-v2a1/mono.m3u8 stvplus1/KURDISH:Atv.m3u8
+OK  { name: "Biner Zaxo", url: "https://cdn.karwan.tv/ http://avrstream.com:1935/live/kidcohd/playlist.m3u8 jamaladin24/page:index.html
+OK  { name: "Biner Zaxo", url: "https://cdn.karwan.tv/ https://cdn.karwan.tv/infinity-tv/index.m3u8 jamaladin24/page:index.html
+OK  { name: "Parwardayi Duhok", url: "https://parwarda https://parwarda.unitedmixmedia.tv/Parwardayi_Hawler/tracks-v2a1/mono.m3u8 jamaladin24/page:index.html
+OK  { name: "Parwardayi Duhok", url: "https://parwarda https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8 jamaladin24/page:index.html
+BAD Biner Zaxo https://cdn.karwan.tv/biner-zaxo/index.m3u8 jamaladin24/el24:iptv.m3u8
+BAD UTV 2 https://live20.bozztv.com/giatv/giatv-utv2_h88ottplayer/utv2_h88ottplayer/chunks.m3u8 jamaladin24/el24:iptv.m3u8
+BAD document.write( '   file: \"https://heny007.github https://heny007.github.io/hls/duhok.m3u8\ HeNy007/HeNy007.github.io:live/main.js
+BAD http://88.198.32.36:1935/live/Duhok--Sports--HD/ch http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1500000.m3u8 HeNy007/HeNy007.github.io:hls/duhok.m3u8
+BAD http://88.198.32.36:1935/live/Duhok--Sports--HD/ch http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w1200000.m3u8 HeNy007/HeNy007.github.io:hls/duhok.m3u8
+BAD http://88.198.32.36:1935/live/Duhok--Sports--HD/ch http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w625000.m3u8 HeNy007/HeNy007.github.io:hls/duhok.m3u8
+BAD http://88.198.32.36:1935/live/Duhok--Sports--HD/ch http://88.198.32.36:1935/live/Duhok--Sports--HD/chunklist_w375000.m3u8 HeNy007/HeNy007.github.io:hls/duhok.m3u8
+BAD https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8 HalowTV/Kurdish-Logo:Sport/HalowTV.m3u
+BAD { name: "Biner Zaxo", url: "https://cdn.karwan.tv/ https://183.bozztv.com/giatv/giatv-parwardasuli/parwardasuli/playlist.m3u8 jamaladin24/page:index.html
+BAD { name: "Parwardayi Duhok", url: "https://parwarda http://mmn.mypsx.net:1935/live/mmnhddshow/playlist.m3u8 jamaladin24/page:index.html
