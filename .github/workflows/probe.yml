@@ -6,6 +6,7 @@ permissions:
 jobs:
   find:
     runs-on: ubuntu-latest
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow && sudo apt-get install -y -qq ffmpeg >/dev/null

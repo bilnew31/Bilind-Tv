@@ -19,9 +19,12 @@ for repo in REPOS:
         tr=json.loads(get(f"https://api.github.com/repos/{repo}/git/trees/{br}?recursive=1",api=True)).get("tree",[])
     except Exception as e: print("repo",repo,e); continue
     ps=[x["path"] for x in tr if x["type"]=="blob" and x.get("size",0)<4_000_000 and re.search(r"\.(m3u8?|json|txt|js|html?|php)$|^[^.]+$",x["path"],re.I)][:250]
-    for p in ps:
-        try: t=get(f"https://raw.githubusercontent.com/{repo}/{br}/{urllib.parse.quote(p)}").decode("utf8","ignore")
-        except Exception: continue
+    def rd(p):
+        try: return get(f"https://raw.githubusercontent.com/{repo}/{br}/{urllib.parse.quote(p)}",t=10).decode("utf8","ignore")
+        except Exception: return ""
+    with cf.ThreadPoolExecutor(16) as ex: texts=list(ex.map(rd,ps))
+    print(repo,len(ps),flush=True)
+    for t in texts:
         info=None
         for l in t.splitlines():
             l=l.strip()
@@ -39,22 +42,25 @@ for u,(n,lg,g,repo) in f.items():
     k=re.sub(r"[^a-z0-9]|tv|hd","",n.lower())
     if u.split("?")[0] in hosts or (k and k in names) or BAD.search(n+" "+g) or XT.search(u): continue
     c.append({"name":n,"url":u,"logo":lg,"group":g,"repo":repo})
-print("new",len(c))
+print("new",len(c),flush=True)
+def curl(u):
+    return subprocess.run(["curl","-sL","-A",UA,"--max-time","10","--max-filesize","400000",u],capture_output=True,timeout=15).stdout[:60000].decode("utf8","ignore")
 def test(e):
     try:
-        t=get(e["url"],40000,12).decode("utf8","ignore")
+        t=curl(e["url"])
         if "#EXT-X-STREAM-INF" in t:
-            s=[l for l in t.splitlines() if l and l[0]!="#"]; t=get(urllib.parse.urljoin(e["url"],s[0]),40000,12).decode("utf8","ignore")
+            q=[l for l in t.splitlines() if l and l[0]!="#"]; t=curl(urllib.parse.urljoin(e["url"],q[0]))
         return e if "#EXTINF" in t and "ENDLIST" not in t else None
     except Exception: return None
-with cf.ThreadPoolExecutor(32) as ex: ok=[e for e in ex.map(test,c) if e]
-ok=[{"name":"KURD7 retest","url":"http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8","logo":"","group":"","repo":""}]+sorted(ok,key=lambda e:(e["group"],e["name"]))[:149]
+with cf.ThreadPoolExecutor(48) as ex: ok=[e for e in ex.map(test,c[:3000]) if e]
+print("alive",len(ok),flush=True)
+ok=[{"name":"KURD7 retest","url":"http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8","logo":"","group":"","repo":""}]+sorted(ok,key=lambda e:(e["group"],e["name"]))[:119]
 def shot(ie):
     i,e=ie
-    try: subprocess.run(["ffmpeg","-loglevel","error","-y","-user_agent",UA,"-i",e["url"],"-frames:v","1","-vf","scale=320:180",f"/tmp/{i:03d}.jpg"],timeout=45,capture_output=True)
+    try: subprocess.run(["ffmpeg","-loglevel","error","-y","-user_agent",UA,"-i",e["url"],"-frames:v","1","-vf","scale=320:180",f"/tmp/{i:03d}.jpg"],timeout=25,capture_output=True)
     except Exception: pass
     e["frame"]=os.path.exists(f"/tmp/{i:03d}.jpg")
-with cf.ThreadPoolExecutor(8) as ex: list(ex.map(shot,enumerate(ok)))
+with cf.ThreadPoolExecutor(12) as ex: list(ex.map(shot,enumerate(ok)))
 for old in os.listdir("reports/k3"):
     if old.startswith("p4"): os.remove("reports/k3/"+old)
 for p in range(0,len(ok),30):
