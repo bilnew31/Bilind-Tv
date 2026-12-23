@@ -1,9 +1,962 @@
-{
- "Parwardayi_Duhok": "variant tracks-v1a1/mono.m3u8 segfail Remote end closed connection without response after 1.0s",
- "Parwardayi_Hawler": "variant tracks-v1a1/mono.m3u8 segfail Remote end closed connection without response after 1.0s",
- "Parwarda": "variant tracks-v1a1/mono.m3u8 segfail Remote end closed connection without response after 1.0s",
- "dunya": "",
- "kurd7": "645f4ac2c80] Error opening input: Server returned 404 Not Found\nError opening input file http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8.\nError opening input files: Server returned 404 Not Found\n",
- "rehber": "",
- "trtarabi": ""
-}
+[
+ {
+  "name": "KURD7 retest",
+  "url": "http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"100\" tvg-name=\"Al Madina 720p\" group-title=\"kudish 2026",
+  "url": "https://streaming.zaytonatube.com:8081/AlMadinatv/almadina21/index.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1001\" tvg-name=\"Anger Management\" tvg-logo=\"https://logo.m3uassets.com/angermanagement.png\" group-title=\"Comedy",
+  "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-angermanagement-lgus/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/angermanagement.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"101\" tvg-name=\"Alkarma TV North America Canada 1080p Not 24\" tvg-logo=\"https://logo.m3uassets.com/alkarmatvnorthamerica&canada.png\" group-title=\"kudish 2026",
+  "url": "https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmana1.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alkarmatvnorthamerica&canada.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1013\" tvg-name=\"At Home with Family Handyman\" tvg-logo=\"https://logo.m3uassets.com/athomewithfamilyhandyman.png\" group-title=\"Lifestyle",
+  "url": "https://tmbijukin.global.transmit.live/hls/68d5b949f1814c6c39825027/v1/jukin_homefamilyhandyman_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/athomewithfamilyhandyman.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1014\" tvg-name=\"Antiques Roadshow UK\" tvg-logo=\"https://logo.m3uassets.com/antiquesroadshowuk.png\" group-title=\"Lifestyle",
+  "url": "https://wurlbbcstudiosamericas.global.transmit.live/hls/69404535b2ba0958c094e27c/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/antiquesroadshowuk.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1016\" tvg-name=\"Todays Home\" group-title=\"Lifestyle",
+  "url": "https://wurljansonmedia.global.transmit.live/hls/67910ced0b2848c81efe74d1/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1017\" tvg-name=\"Hungry\" tvg-logo=\"https://logo.m3uassets.com/hungry.png\" group-title=\"Lifestyle",
+  "url": "https://wurljansonmedia.global.transmit.live/hls/67dd78702f042c9565eb1cfe/v1/food/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/hungry.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1018\" tvg-name=\"Majordomo TV with David Chang\" group-title=\"Lifestyle",
+  "url": "https://wurllg.global.transmit.live/hls/68dd53c86c8601319550732f/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1019\" tvg-name=\"Tiny House Nation\" tvg-logo=\"https://logo.m3uassets.com/tinyhousenation.png\" group-title=\"Lifestyle",
+  "url": "https://aenetworks.global.transmit.live/hls/68b780622bcf083f5d65623d/v1/aenetworks_tinyhousenation_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/tinyhousenation.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1020\" tvg-name=\"Home.Made.Nation\" tvg-logo=\"https://logo.m3uassets.com/homemadenation.png\" group-title=\"Lifestyle",
+  "url": "https://aenetworks.global.transmit.live/hls/68b729088da3641997c664b0/v1/aenetworks_ae_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/homemadenation.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1021\" tvg-name=\"The Bob Ross Channel\" tvg-logo=\"https://logo.m3uassets.com/thebobrosschannel.png\" group-title=\"Lifestyle",
+  "url": "https://wurlcineverse.global.transmit.live/hls/678862e6ce42a042c23acdfd/v1/cinedigm_entertainment_corp_thebobrosschannel_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/thebobrosschannel.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1022\" tvg-name=\"Deal Zone\" group-title=\"Reality",
+  "url": "https://aenetworks.global.transmit.live/hls/68b7739a2bcf083f5d65622d/v1/aenetworks_dealzone_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1023\" tvg-name=\"UnXplained Zone\" tvg-logo=\"https://logo.m3uassets.com/unexplained.png\" group-title=\"Reality",
+  "url": "https://aenetworks.global.transmit.live/hls/68b782252bcf083f5d656241/v1/aenetworks_unxplainedzone_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/unexplained.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1024\" tvg-name=\"Ice Road Truckers\" tvg-logo=\"https://logo.m3uassets.com/iceroadtruckers.png\" group-title=\"Reality",
+  "url": "https://aenetworks.global.transmit.live/hls/67be3d9fb3714a9e22d8288b/v1/aenetworks_iceroadtruckers_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/iceroadtruckers.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1025\" tvg-name=\"Xtreme Outdoor Presented by HISTORY\" group-title=\"Reality",
+  "url": "https://aenetworks.global.transmit.live/hls/68b77e2b2119c010f1166488/v1/aenetworks_skills_thrills_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1026\" tvg-name=\"Ax Men\" group-title=\"Reality",
+  "url": "https://aenetworks.global.transmit.live/hls/68b761618762b0c1ea8af17e/v1/aenetworks_axmen_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1027\" tvg-name=\"Torque\" group-title=\"Reality",
+  "url": "https://aenetworks.global.transmit.live/hls/68b7814f793640e982cd6718/v1/aenetworks_torque_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1028\" tvg-name=\"Dance Moms\" group-title=\"Reality",
+  "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00276-aetelevisionnet-dancemoms-lgus/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"103\" tvg-name=\"Al-Fady TV 1080p Not 247\" group-title=\"kudish 2026",
+  "url": "https://5d658d7e9f562.streamlock.net/alfadytv.tv/alfadytv.smil/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1030\" tvg-name=\"Grit Xtra\" group-title=\"Westerns",
+  "url": "https://wurlewscripps.global.transmit.live/hls/68f6af393617a3dcae3e8c17/v1/scripps_gritxtra_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1031\" tvg-name=\"Crime ThrillHer\" tvg-logo=\"https://logo.m3uassets.com/thrillercrime.png\" group-title=\"Crime",
+  "url": "https://aenetworks.global.transmit.live/hls/68b77f472119c010f116648d/v1/aenetworks_thrillher_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/thrillercrime.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1032\" tvg-name=\"TruBlu\" group-title=\"Crime",
+  "url": "https://wurltrublufactual.global.transmit.live/hls/6994cb0f5ee6d4ddfbe7d7e7/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1033\" tvg-name=\"AE Crime 360\" tvg-logo=\"https://logo.m3uassets.com/crime360.png\" group-title=\"Crime",
+  "url": "https://aenetworks.global.transmit.live/hls/68b76f7c793640e982cd670c/v1/aenetworks_crime360_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/crime360.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1034\" tvg-name=\"Court TV\" tvg-logo=\"https://logo.m3uassets.com/courttv.png\" group-title=\"Crime",
+  "url": "https://wurlewscripps.global.transmit.live/hls/68dd8c9a9af97b14350c66f6/v1/scripps_courttv_4/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/courttv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1035\" tvg-name=\"Crimes Cults Killers by AE\" group-title=\"Crime",
+  "url": "https://aenetworks.global.transmit.live/hls/68b779592bcf083f5d656235/v1/aenetworks_kriminal_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1039\" tvg-name=\"Game Show Central\" tvg-logo=\"https://logo.m3uassets.com/gameshowcentral.png\" group-title=\"Game Shows",
+  "url": "https://wurlgameshownetwork.global.transmit.live/hls/68d174d50531b397b61a7797/v1/gsn_gameshowchannnel_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/gameshowcentral.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1042\" tvg-name=\"The Price Is Right\" tvg-logo=\"https://logo.m3uassets.com/plutotvthepriceisright.png\" group-title=\"Game Shows",
+  "url": "https://amg00145-amg00145c16-lg-us-5075.playouts.now.amagi.tv/playlist/amg00145-fremantlemediafast-thepriceisright-lgus/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/plutotvthepriceisright.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1051\" tvg-name=\"Buzzr\" tvg-logo=\"https://logo.m3uassets.com/buzzr.png\" group-title=\"Game Shows",
+  "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-buzzr-lgus/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/buzzr.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1054\" tvg-name=\"BBC Earth\" tvg-logo=\"https://logo.m3uassets.com/bbcearth.png\" group-title=\"Nature",
+  "url": "https://amg00793-bbcstudios-amg00793c3-lg-us-2528.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearta-lgus/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/bbcearth.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1055\" tvg-name=\"Estrella News\" tvg-logo=\"https://logo.m3uassets.com/estrellanews.png\" group-title=\"Latin",
+  "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellanews-lgus/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/estrellanews.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1056\" tvg-name=\"Cine Estrella\" tvg-logo=\"https://logo.m3uassets.com/estrella.png\" group-title=\"Latin",
+  "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-cineestrella-lgus/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/estrella.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1057\" tvg-name=\"Modern Marvels\" tvg-logo=\"https://logo.m3uassets.com/modernmarvels.png\" group-title=\"Documentary",
+  "url": "https://aenetworks.global.transmit.live/hls/68b77b1a8da3641997c664ec/v1/aenetworks_modernmarvels_1/lg_us/latest/main/hls/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/modernmarvels.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"106\" tvg-name=\"Almagd TV North America 1080p\" tvg-logo=\"https://logo.m3uassets.com/almagdtvnorthamerica.png\" group-title=\"kudish 2026",
+  "url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/almagdtvnorthamerica.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"115\" tvg-name=\"Amman TV 720p\" tvg-logo=\"https://logo.m3uassets.com/ammantv.png\" group-title=\"kudish 2026",
+  "url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8",
+  "logo": "https://logo.m3uassets.com/ammantv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"117\" tvg-name=\"Alkarma TV Family 1080p Not 247\" tvg-logo=\"https://logo.m3uassets.com/alkarmatvfamily.png\" group-title=\"kudish 2026",
+  "url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmaNA2.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alkarmatvfamily.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"118\" tvg-name=\"Bahrain International 720p Not 247\" tvg-logo=\"https://logo.m3uassets.com/bahraininternational.png\" group-title=\"kudish 2026",
+  "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraininternational_all/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/bahraininternational.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"119\" tvg-name=\"Alkarma TV Talmaza Discipleship 1080p Not 24\" tvg-logo=\"https://logo.m3uassets.com/alkarmatvtalmazadiscipleship.png\" group-title=\"kudish 2026",
+  "url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame2.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alkarmatvtalmazadiscipleship.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1192\" tvg-name=\"HSN\" tvg-logo=\"https://logo.m3uassets.com/hsn.png\" group-title=\"Travel Lifestyle",
+  "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn1usott/master.m3u8",
+  "logo": "https://logo.m3uassets.com/hsn.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1193\" tvg-name=\"QVC\" tvg-logo=\"https://logo.m3uassets.com/qvc.png\" group-title=\"Travel Lifestyle",
+  "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc1usott/master.m3u8",
+  "logo": "https://logo.m3uassets.com/qvc.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"121\" tvg-name=\"Bahrain TV 720p Not 247\" tvg-logo=\"https://logo.m3uassets.com/bahraintv.png\" group-title=\"kudish 2026",
+  "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/bahraintv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"123\" tvg-name=\"ATVSat 1080p Not 247\" group-title=\"kudish 2026",
+  "url": "https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"125\" tvg-name=\"Alkarma TV Middle East 1080p Not 247\" tvg-logo=\"https://logo.m3uassets.com/alkarmatvmiddle.png\" group-title=\"kudish 2026",
+  "url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alkarmatvmiddle.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"127\" tvg-name=\"Alkarma TV Praise 720p Not 247\" tvg-logo=\"https://logo.m3uassets.com/alkarmatvpraise.png\" group-title=\"kudish 2026",
+  "url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmapa.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alkarmatvpraise.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1308\" tvg-name=\"TVE LA 1\" tvg-logo=\"https://logo.m3uassets.com/tvela1.png\" group-title=\"gshty tv",
+  "url": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8",
+  "logo": "https://logo.m3uassets.com/tvela1.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1309\" tvg-name=\"TVE LA 2\" tvg-logo=\"https://logo.m3uassets.com/tvela2.png\" group-title=\"gshty tv",
+  "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8",
+  "logo": "https://logo.m3uassets.com/tvela2.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1310\" tvg-name=\"TVE 24 H\" tvg-logo=\"https://logo.m3uassets.com/tve24h.png\" group-title=\"gshty tv",
+  "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+  "logo": "https://logo.m3uassets.com/tve24h.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1314\" tvg-name=\"SONY\" tvg-logo=\"https://logo.m3uassets.com/sony.png\" group-title=\"gshty tv",
+  "url": "https://a-cdn.klowdtv.com/live1/cine_720p/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/sony.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1315\" tvg-name=\"TVE TDP\" group-title=\"gshty tv",
+  "url": "https://ztnr.rtve.es/ztnr/1712295.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1316\" tvg-name=\"TU UNIVERSO\" tvg-logo=\"https://logo.m3uassets.com/universo.png\" group-title=\"gshty tv",
+  "url": "https://5bf8041cb3fed.streamlock.net/TUUNIVERSOTV/TUUNIVERSOTV/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/universo.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1317\" tvg-name=\"TVE LA 2\" tvg-logo=\"https://logo.m3uassets.com/tvela2.png\" group-title=\"gshty tv",
+  "url": "https://ztnr.rtve.es/ztnr/1688885.m3u8",
+  "logo": "https://logo.m3uassets.com/tvela2.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1318\" tvg-name=\"TVE SOMOS CINE\" group-title=\"gshty tv",
+  "url": "https://ztnr.rtve.es/ztnr/6909845.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1319\" tvg-name=\"Autntica Televisin\" tvg-logo=\"https://logo.m3uassets.com/autenticatelevision.png\" group-title=\"gshty tv",
+  "url": "https://live.obslivestream.com/autenticatvmux/index.m3u8",
+  "logo": "https://logo.m3uassets.com/autenticatelevision.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"132\" tvg-name=\"Dabanga TV 1080p\" tvg-logo=\"https://logo.m3uassets.com/dabangatv.png\" group-title=\"kudish 2026",
+  "url": "https://hls.dabangasudan.org/hls/stream.m3u8",
+  "logo": "https://logo.m3uassets.com/dabangatv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1323\" tvg-name=\"Hollywood\" tvg-logo=\"https://logo.m3uassets.com/hollywood.png\" group-title=\"gshty tv",
+  "url": "https://jmp2.uk/plex-64305451fc3be5947773c339-66be944f8711311880995280.m3u8",
+  "logo": "https://logo.m3uassets.com/hollywood.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1325\" tvg-name=\"RTHK TV 31\" tvg-logo=\"https://logo.m3uassets.com/rthktv31.png\" group-title=\"Hong Kong",
+  "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+  "logo": "https://logo.m3uassets.com/rthktv31.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1326\" tvg-name=\"Gi Television 720p Not 247\" tvg-logo=\"https://logo.m3uassets.com/gitelevision.png\" group-title=\"Azerbaijan",
+  "url": "https://canal.gitelevisionserver.com/live/DIEEFIh506fL8huspvl0f0c2PZF3/index.m3u8",
+  "logo": "https://logo.m3uassets.com/gitelevision.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1329\" tvg-name=\"PORTO CANAL\" tvg-logo=\"https://logo.m3uassets.com/portocanal.png\" group-title=\"news",
+  "url": "https://pull-live-156-1.global.ssl.fastly.net/pc5865dc25400thmb-ea6bf03b14fa318f7133/smil:pc1-jhrgyuoqe5865db-68tkgb14fa318f7133f03.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/portocanal.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1330\" tvg-name=\"Pulari TV\" tvg-logo=\"https://logo.m3uassets.com/pularitv.png\" group-title=\"South Korea",
+  "url": "https://royalstarindia.co.in/pularitv_hls/pularitv.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/pularitv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1331\" tvg-name=\"Kalaignar Murasu\" tvg-logo=\"https://logo.m3uassets.com/kalaignarmurasu.png\" group-title=\"South Korea",
+  "url": "https://segment.yuppcdn.net/050522/murasu/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/kalaignarmurasu.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1332\" tvg-name=\"Twenty Four News\" tvg-logo=\"https://logo.m3uassets.com/twentyfournews.png\" group-title=\"South Korea",
+  "url": "https://segment.yuppcdn.net/110322/channel24/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/twentyfournews.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1333\" tvg-name=\"WION\" tvg-logo=\"https://logo.m3uassets.com/wion.png\" group-title=\"South Korea",
+  "url": "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/wion.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1334\" tvg-name=\"Kaumudy TV\" tvg-logo=\"https://logo.m3uassets.com/kaumudytv.png\" group-title=\"South Korea",
+  "url": "https://oqgdrkxby4rm-hls-live.5centscdn.com/kaumudytv/live.stream/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/kaumudytv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1336\" tvg-name=\"Real News Kerala\" tvg-logo=\"https://logo.m3uassets.com/realnewskerala.png\" group-title=\"South Korea",
+  "url": "https://bk7l298nyx53-hls-live.5centscdn.com/realnews/e7dee419f91aa9e65939d3677fb9c4f5.sdp/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/realnewskerala.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1337\" tvg-name=\"Prudent Media\" tvg-logo=\"https://logo.m3uassets.com/prudentmedia.png\" group-title=\"South Korea",
+  "url": "https://prudentmcdn.rixcast.com/prudentm.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/prudentmedia.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1338\" tvg-name=\"Sadhna\" tvg-logo=\"https://logo.m3uassets.com/sadhna.png\" group-title=\"South Korea",
+  "url": "https://6n3yow8pl9ok-hls-live.5centscdn.com/sadhanalivetv/live.stream/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/sadhna.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1340\" tvg-name=\"Vyas NIC\" group-title=\"South Korea",
+  "url": "https://playhls.media.nic.in/hls/live/vyas/vyas.m3u8?checkedby:iptvcat.com",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1341\" tvg-name=\"Safari TV\" tvg-logo=\"https://logo.m3uassets.com/safaritv.png\" group-title=\"South Korea",
+  "url": "https://j78dp346yq5r-hls-live.5centscdn.com/safari/live.stream/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/safaritv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1342\" tvg-name=\"Lok Sabha TV\" tvg-logo=\"https://logo.m3uassets.com/loksabhatv.png\" group-title=\"South Korea",
+  "url": "https://playhls.media.nic.in/hls/live/lstv/lstv.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/loksabhatv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1343\" tvg-name=\"Shubhsandesh\" tvg-logo=\"https://logo.m3uassets.com/shubhsandesh.png\" group-title=\"South Korea",
+  "url": "https://6284rn2xr7xv-hls-live.wmncdn.net/shubhsandeshtv1/live123.stream/index.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/shubhsandesh.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1344\" tvg-name=\"Sadhna Plus News\" tvg-logo=\"https://logo.m3uassets.com/sadhnaplusnews.png\" group-title=\"South Korea",
+  "url": "https://6n3yow8pl9ok-hls-live.5centscdn.com/sadhananewstv/live.stream/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/sadhnaplusnews.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1345\" tvg-name=\"Subhavaartha TV\" tvg-logo=\"https://logo.m3uassets.com/subhavaarthatv.png\" group-title=\"South Korea",
+  "url": "https://2mk9qae4rwyb-hls-live.wmncdn.net/shubhavartha/live.stream/playlist.m3u8?checkedby:iptvcat.com",
+  "logo": "https://logo.m3uassets.com/subhavaarthatv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1348\" tvg-name=\"BLOOMBERG HT backup\" tvg-logo=\"https://logo.m3uassets.com/bloomberght.png\" group-title=\"turkish",
+  "url": "https://tv.ensonhaber.com/bloomberght/bloomberght.m3u8",
+  "logo": "https://logo.m3uassets.com/bloomberght.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"135\" tvg-name=\"Imam Hussein TV 2 1080p Not 247\" tvg-logo=\"https://logo.m3uassets.com/imamhusseintv2.png\" group-title=\"kudish 2026",
+  "url": "https://live.imamhossaintv.com/live/ih2.m3u8",
+  "logo": "https://logo.m3uassets.com/imamhusseintv2.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1353\" tvg-name=\"BLOOMBERG HT backup\" tvg-logo=\"https://logo.m3uassets.com/bloomberght.png\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/bloomberght/bloomberght.m3u8",
+  "logo": "https://logo.m3uassets.com/bloomberght.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1354\" tvg-name=\"BENG TRK backup\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/benguturk/benguturk.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1355\" tvg-name=\"HABER GLOBAL\" tvg-logo=\"https://logo.m3uassets.com/haberglobal.png\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/haberglobal/haberglobal.m3u8",
+  "logo": "https://logo.m3uassets.com/haberglobal.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1357\" tvg-name=\"FLASH HABER\" tvg-logo=\"https://logo.m3uassets.com/flashhabertv.png\" group-title=\"turkish",
+  "url": "https://flashhaber-live.ercdn.net/flashhaber/flashhaber.m3u8",
+  "logo": "https://logo.m3uassets.com/flashhabertv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1359\" tvg-name=\"HABER TRK backup\" tvg-logo=\"https://logo.m3uassets.com/trthaber.png\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/haberturk/haberturk.m3u8",
+  "logo": "https://logo.m3uassets.com/trthaber.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"136\" tvg-name=\"Alkarma TV Australia 1080p\" tvg-logo=\"https://logo.m3uassets.com/alkarmatvaustralia.png\" group-title=\"kudish 2026",
+  "url": "https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alkarmatvaustralia.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1360\" tvg-name=\"TRT HABER backup\" tvg-logo=\"https://logo.m3uassets.com/trthaber.png\" group-title=\"turkish",
+  "url": "https://tv.ensonhaber.com/trthaber/trthaber.m3u8",
+  "logo": "https://logo.m3uassets.com/trthaber.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1361\" tvg-name=\"TV 100 backup\" tvg-logo=\"https://logo.m3uassets.com/tv100.png\" group-title=\"turkish",
+  "url": "https://tv.ensonhaber.com/tv100/tv100.m3u8",
+  "logo": "https://logo.m3uassets.com/tv100.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1365\" tvg-name=\"HABER TRK backup\" tvg-logo=\"https://logo.m3uassets.com/trthaber.png\" group-title=\"turkish",
+  "url": "https://ciner.daioncdn.net/haberturktv/haberturktv.m3u8?app=c98ab0b0-50cc-495b-bb37-778e91f5ff5b",
+  "logo": "https://logo.m3uassets.com/trthaber.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1366\" tvg-name=\"TV 100 backup\" tvg-logo=\"https://logo.m3uassets.com/tv100.png\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/tv100/tv100.m3u8",
+  "logo": "https://logo.m3uassets.com/tv100.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1367\" tvg-name=\"TRT HABER\" tvg-logo=\"https://logo.m3uassets.com/trthaber.png\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/trthaber/trthaber.m3u8",
+  "logo": "https://logo.m3uassets.com/trthaber.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"137\" tvg-name=\"Falastini TV 1080p\" tvg-logo=\"https://logo.m3uassets.com/falastinitv.png\" group-title=\"kudish 2026",
+  "url": "https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/falastinitv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1372\" tvg-name=\"MK TV\" tvg-logo=\"https://logo.m3uassets.com/tv.png\" group-title=\"turkish",
+  "url": "https://live.artidijitalmedya.com/artidijital_mavikaradeniz/mavikaradeniz/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/tv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1373\" tvg-name=\"HALK TV backup\" tvg-logo=\"https://logo.m3uassets.com/halktv.png\" group-title=\"turkish",
+  "url": "https://halktv.daioncdn.net/halktv/halktv.m3u8?app=c86957d3-74a7-44da-9ad2-dc358c769609",
+  "logo": "https://logo.m3uassets.com/halktv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1378\" tvg-name=\"MOR TV\" tvg-logo=\"https://logo.m3uassets.com/motortv.png\" group-title=\"turkish",
+  "url": "https://live.euromediacenter.com/tvmor/index.m3u8",
+  "logo": "https://logo.m3uassets.com/motortv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1379\" tvg-name=\"SALIK CHANNEL\" tvg-logo=\"https://logo.m3uassets.com/channeli.png\" group-title=\"turkish",
+  "url": "https://live.euromediacenter.com/saglikchannel/index.m3u8",
+  "logo": "https://logo.m3uassets.com/channeli.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"138\" tvg-name=\"FX2 Farsi\" tvg-logo=\"https://logo.m3uassets.com/tv2farsi.png\" group-title=\"kudish 2026",
+  "url": "https://toonixhls.wns.live/hls/stream.m3u8",
+  "logo": "https://logo.m3uassets.com/tv2farsi.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1385\" tvg-name=\"Al-Zahra Turk\" tvg-logo=\"https://logo.m3uassets.com/alzahratvturkic.png\" group-title=\"turkish",
+  "url": "https://live.al-zahratv.com/live/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/alzahratvturkic.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1386\" tvg-name=\"Al Qanat 9\" tvg-logo=\"https://logo.m3uassets.com/alqanat9.png\" group-title=\"turkish",
+  "url": "https://cdn.bestream.io:19360/alqanat9/alqanat9.m3u8",
+  "logo": "https://logo.m3uassets.com/alqanat9.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1387\" tvg-name=\"EBA OrtaOkul\" tvg-logo=\"https://logo.m3uassets.com/trtebaortaokul.png\" group-title=\"turkish",
+  "url": "https://tv-e-okul01.medya.trt.com.tr/master_720.m3u8",
+  "logo": "https://logo.m3uassets.com/trtebaortaokul.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1388\" tvg-name=\"ATV NEWS\" tvg-logo=\"https://logo.m3uassets.com/4tvnews.png\" group-title=\"turkish",
+  "url": "https://live.zendzend.com/cmaf/29375_107244/master.m3u8?HLS_version=ts",
+  "logo": "https://logo.m3uassets.com/4tvnews.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1389\" tvg-name=\"TEVE 2\" tvg-logo=\"https://logo.m3uassets.com/teve2.png\" group-title=\"turkish",
+  "url": "https://live.duhnet.tv/S2/HLS_LIVE/teve2np/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/teve2.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1390\" tvg-name=\"Deniz postas\" tvg-logo=\"https://logo.m3uassets.com/denizpostasitv.png\" group-title=\"turkish",
+  "url": "https://live.artidijitalmedya.com/artidijital_denizpostasi/denizpostasi/chunks.m3u8",
+  "logo": "https://logo.m3uassets.com/denizpostasitv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1391\" tvg-name=\"BRTV Geo-blocked\" tvg-logo=\"https://logo.m3uassets.com/~geoblockedtv~.png\" group-title=\"turkish",
+  "url": "https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/~geoblockedtv~.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1392\" tvg-name=\"TEVE 2 backup\" tvg-logo=\"https://logo.m3uassets.com/teve2.png\" group-title=\"turkish",
+  "url": "https://demiroren.daioncdn.net/teve2/teve2.m3u8?app=6aab838a-437e-4a1b-bbd0-e30f79cdbbbd",
+  "logo": "https://logo.m3uassets.com/teve2.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1395\" tvg-name=\"benguturk\" tvg-logo=\"https://logo.m3uassets.com/benguturk.png\" group-title=\"turkish",
+  "url": "https://ensonhaber-live.ercdn.net/benguturk/benguturk_720p.m3u8",
+  "logo": "https://logo.m3uassets.com/benguturk.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1396\" tvg-name=\"TV8 BUUK backup\" group-title=\"turkish",
+  "url": "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8bucuk/tv8bucuk.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1399\" tvg-name=\"Beyaz TV\" tvg-logo=\"https://logo.m3uassets.com/beyaztv.png\" group-title=\"turkish",
+  "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv_720p.m3u8",
+  "logo": "https://logo.m3uassets.com/beyaztv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"140\" tvg-name=\"Almagd TV Middle East 1080p Not 247\" tvg-logo=\"https://logo.m3uassets.com/almagdtvmiddle.png\" group-title=\"kudish 2026",
+  "url": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/almagdtvmiddle.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1403\" tvg-name=\"TV8 BUUK backup\" group-title=\"turkish",
+  "url": "https://tv8.daioncdn.net/tv8bucuk/tv8bucuk.m3u8?app=bf58ab52-4865-4c81-b223-26b41009801e",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1404\" tvg-name=\"TV8 BUUK\" group-title=\"turkish",
+  "url": "https://tv8.daioncdn.net/tv8bucuk/tv8bucuk.m3u8?app=tv8bucuk_web",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": false
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1407\" tvg-name=\"Haber 61\" tvg-logo=\"https://logo.m3uassets.com/haber61.png\" group-title=\"turkish",
+  "url": "https://win8.yayin.com.tr/haber61tv/smil:haber61tv.smil/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/haber61.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1408\" tvg-name=\"kanal 7 eu\" tvg-logo=\"https://logo.m3uassets.com/kanal7.png\" group-title=\"turkish",
+  "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/chunklist.m3u8",
+  "logo": "https://logo.m3uassets.com/kanal7.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1409\" tvg-name=\"Halk TV\" tvg-logo=\"https://logo.m3uassets.com/halktv.png\" group-title=\"turkish",
+  "url": "https://halktv-live.daioncdn.net/halktv/halktv_720p.m3u8",
+  "logo": "https://logo.m3uassets.com/halktv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"141\" tvg-name=\"France 24 Arabic 1080p\" tvg-logo=\"https://logo.m3uassets.com/earabic.png\" group-title=\"kudish 2026",
+  "url": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+  "logo": "https://logo.m3uassets.com/earabic.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1411\" tvg-name=\"Kanal 26\" tvg-logo=\"https://logo.m3uassets.com/kanal26.png\" group-title=\"turkish",
+  "url": "https://live.artidijitalmedya.com/artidijital_kanal26/kanal26/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/kanal26.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1418\" tvg-name=\"KANAL D\" tvg-logo=\"https://logo.m3uassets.com/kanald.png\" group-title=\"turkish",
+  "url": "https://live.duhnet.tv/S2/HLS_LIVE/kanalddainp/track_4_1250/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/kanald.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1420\" tvg-name=\"Meclis TV\" tvg-logo=\"https://logo.m3uassets.com/eclipstv.png\" group-title=\"turkish",
+  "url": "https://meclistv-live.ercdn.net/meclistv/meclistv_720p.m3u8",
+  "logo": "https://logo.m3uassets.com/eclipstv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1423\" tvg-name=\"MERCAN TV\" tvg-logo=\"https://logo.m3uassets.com/mercantv.png\" group-title=\"turkish",
+  "url": "https://live.artidijitalmedya.com/artidijital_mercantv/mercantv/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/mercantv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1425\" tvg-name=\"KANAL D\" tvg-logo=\"https://logo.m3uassets.com/kanald.png\" group-title=\"turkish",
+  "url": "https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=da2109ea-5dfe-4107-89ab-23593336ed61&ce=3",
+  "logo": "https://logo.m3uassets.com/kanald.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1429\" tvg-name=\"Syria TV\" tvg-logo=\"https://logo.m3uassets.com/syriatv.png\" group-title=\"turkish",
+  "url": "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+  "logo": "https://logo.m3uassets.com/syriatv.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"143\" tvg-name=\"Hala TV 1080p Not 247\" group-title=\"kudish 2026",
+  "url": "https://stream.panet.com/edge/halaTV/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1431\" tvg-name=\"KANAL D FHD\" tvg-logo=\"https://logo.m3uassets.com/kanald.png\" group-title=\"turkish",
+  "url": "https://kdlive.duhnet.tv/S2/HLS_LIVE/kanalddainp/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/kanald.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1432\" tvg-name=\"SUN RTV MERSiN\" group-title=\"turkish",
+  "url": "https://live.artidijitalmedya.com/artidijital_sunrtv/sunrtv/playlist.m3u8",
+  "logo": "",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1434\" tvg-name=\"TRT Arabi\" tvg-logo=\"https://logo.m3uassets.com/trtarabi.png\" group-title=\"turkish",
+  "url": "https://tv-trtarabi.medya.trt.com.tr/master_720.m3u8",
+  "logo": "https://logo.m3uassets.com/trtarabi.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"1435\" tvg-name=\"TRT Muzik\" tvg-logo=\"https://logo.m3uassets.com/trtmuzik.png\" group-title=\"turkish",
+  "url": "https://tv-trtmuzik.medya.trt.com.tr/master_480.m3u8",
+  "logo": "https://logo.m3uassets.com/trtmuzik.png",
+  "group": "",
+  "repo": "serverblbas-svg/kamalblbas-TV-2027",
+  "frame": true
+ }
+]
