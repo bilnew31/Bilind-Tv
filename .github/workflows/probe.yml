@@ -1,0 +1,21 @@
+name: Probe links
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 scripts/probe.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save
+        run: |
+          git config user.name "Bilind TV bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/probe.json reports/k3
+          git commit -qm "probe report [skip ci]" || exit 0
+          git pull --rebase -q && git push -q
