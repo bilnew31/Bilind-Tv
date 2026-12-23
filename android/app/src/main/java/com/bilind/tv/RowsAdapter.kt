@@ -56,7 +56,8 @@ class Callbacks(
     val onFocus: (Channel) -> Unit,
     val onPlay: (Channel, List<Channel>) -> Unit,   // کەنال + ئەو لیستا ▲▼ تێدا دگەڕن (ڤالا = هەمی)
     val onLong: (Channel) -> Unit,
-    val isPicked: (Channel) -> Boolean = { false }
+    val isPicked: (Channel) -> Boolean = { false },
+    val showNumbers: () -> Boolean = { false }      // ژمارێن زەر: تنێ دەمێ ڕێزکرنا کەنالان
 )
 
 /** ڕیزێن شاشەیا سەرەکی. [header] (پێشانگەه + ڕیکلام) دبیتە ئێکەم ئایتم و دگەل لیستێ دچیتە سەری. */
@@ -168,6 +169,7 @@ class CardAdapter(
         bindLogo(h.logo, h.letter, ch)
         h.name.text = if (kind == CardKind.ROUND) ch.name.substringBefore(" – ") else ch.name
         h.num?.text = cb.numberOf(ch).toString()
+        h.num?.visibility = if (cb.showNumbers()) View.VISIBLE else View.GONE
         h.star?.visibility = if (cb.isFav(ch)) View.VISIBLE else View.GONE
         h.bar?.visibility = if (kind == CardKind.RECENT) View.VISIBLE else View.GONE
         h.itemView.tag = ch

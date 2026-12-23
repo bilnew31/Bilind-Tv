@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 9,
+  "version": 10,
   "categories": [
     {
       "id": "news",
@@ -411,11 +411,11 @@
       "url": "http://stream.welattv.net:1935/welat/tv/playlist.m3u8"
     },
     {
-      "id": "benar",
-      "name": "Benar TV – بەنار (زاخۆ)",
+      "id": "parwardaduhok",
+      "name": "Parwardayi Duhok – پەروەردەیا دهۆکێ",
       "category": "badinan",
-      "logo": "logos/benar.png",
-      "url": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8"
+      "logo": "logos/parwardaduhok.png",
+      "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/index.m3u8"
     },
     {
       "id": "imk",

@@ -93,7 +93,8 @@ class MainActivity : AppCompatActivity() {
             onFocus = { onChannelFocus(it) },
             onPlay = { c, list -> onCardClick(c, list) },
             onLong = { toggleFav(it) },
-            isPicked = { it.id == picked }
+            isPicked = { it.id == picked },
+            showNumbers = { editMode && tab == Tab.GROUP }
         )
         // پێشانگەه و ڕیکلام دبنە پارچەک ژ لیستێ، دا دگەل دوگمەیا خوارێ بچنە سەری
         hero = findViewById(R.id.hero)
