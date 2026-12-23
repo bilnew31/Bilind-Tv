@@ -1,0 +1,586 @@
+[
+ {
+  "name": "#EXTINF:0 CUID=\"1690\" tvg-name=\"Gali Kurdistan\" tvg-logo=\"https://logo.m3uassets.com/galikurdistan.png\" group-title=\"KRD News",
+  "url": "https://live.host247.net/gk/gksat/chunklist_w950982176.m3u8",
+  "logo": "https://logo.m3uassets.com/galikurdistan.png",
+  "src": [
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"48\" tvg-name=\"KURD AFARIN KIDS tv\" group-title=\"kudish 2026",
+  "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/chunklist_w453545939.m3u8",
+  "logo": "",
+  "src": [
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "#EXTINF:0 CUID=\"859\" tvg-name=\"RT Documentary English\" tvg-logo=\"https://logo.m3uassets.com/rtdocumentaryenglish.png\" group-title=\"Documentaries EN",
+  "url": "https://rt-rtd.rttv.com/dvr/rtdoc/playlist.m3u8",
+  "logo": "https://logo.m3uassets.com/rtdocumentaryenglish.png",
+  "src": [
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Channel 8 Kurdish",
+  "url": "https://live.channel8.com/Channel8-Kurdish/tracks-v4a1/mono.m3u8",
+  "logo": "",
+  "src": [
+   "jamaladin24/el24",
+   "jamaladin24/page"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Channel 8 kurdish",
+  "url": "https://live.channel8.com/Channel8-Kurdish/tracks-v2a1/mono.m3u8",
+  "logo": "",
+  "src": [
+   "soulnous/mybabe"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Channel 8 Kurdish (720p)",
+  "url": "https://live.channel8.com/Channel8-Kurdish/index.m3u8",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Channel8corp.png/960px-Channel8corp.png",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "CO 93 MP 008.80 SB at Westgate Rd in Golden",
+  "url": "https://publicstreamer3.cotrip.org:443/rtplive/093S00880CAM1SWC/playlist.m3u8",
+  "logo": "https://cocam.carsprogram.org/Snapshots/093S00880CAM1SWC.flv.png",
+  "src": [
+   "UzunMuhalefet/Legal-IPTV"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "DUHOK TV",
+  "url": "http://ztv01.info:8080/play/live.php?mac=00:1A:79:6E:2A:20&stream=802141&extension=m3u8",
+  "logo": "https://i.postimg.cc/vYtrJ7t3/duhok.png",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "DUHOK TV",
+  "url": "https://derste247liveint.akamaized.net/hls/live/662735/daserste_int/master.m3u8",
+  "logo": "https://i.postimg.cc/vYtrJ7t3/duhok.png",
+  "src": [
+   "KaneenApp/NeuroSources",
+   "koyarsaeed123-afk/koyar_tv_zone",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "EKURD",
+  "url": "http://avrstream.com:1935/live/IMKQURANHD/tracks-v1a1/mono.m3u8",
+  "logo": "",
+  "src": [
+   "hershsaeed/Hersh"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Euro Kurd TV",
+  "url": "http://eurokurd.mymediapc.net:40/live/Eurokurd/playlist.m3u8",
+  "logo": "",
+  "src": [
+   "hussobaba/tbrt_medya",
+   "lee-kimyuang/TBRT_TV"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Gali kurdisatn",
+  "url": "https://live.host247.net/gk/gksat/chunklist_w1358946070.m3u8",
+  "logo": "https://logo.m3uassets.com/galikurdistan.png",
+  "src": [
+   "KaneenApp/NeuroSources",
+   "kurdikebord/kurdikebord.github.io",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Gali Kurdistan TV",
+  "url": "https://live.host247.net/gk/gksat/playlist.m3u8",
+  "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/iraq/gali-kurdistan-tv-iq.png",
+  "src": [
+   "arya-coding/stream",
+   "pashaelectronic7-cloud/Crown-TV",
+   "sahanddler/json",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Gali Kurdstan",
+  "url": "https://live.host247.net//gk//gksat//chunklist_w950982176.m3u8",
+  "logo": "https://rebin4k.kanalakan.xyz/uploads/91e0c81185230510449bf92512ed54e2.png",
+  "src": [
+   "HalowTV/Kurdish-Logo"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "K24 HD",
+  "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "logo": "http://194.163.160.164/KURDY/K24.png",
+  "src": [
+   "4116161-sketch/kurd-iptv",
+   "jamaladin24/el24",
+   "koyarsaeed123-afk/koyar_tv_zone"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "KURD7 TV HD",
+  "url": "http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8",
+  "logo": "https://rebin4k.kanalakan.xyz/uploads/665f4cf967361a3f33cf375416d65e29.jpeg",
+  "src": [
+   "HalowTV/Kurdish-Logo"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Kurdish",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD-mp4a_128000_eng=20000.m3u8",
+  "logo": "",
+  "src": [
+   "stvplus1/KURDISH"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "Kurdistan 24",
+  "url": "http://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
+  "logo": "",
+  "src": [
+   "sahanddler/json"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "kurdsat",
+  "url": "http://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD-mp4a_128000_eng=20000.m3u8",
+  "logo": "",
+  "src": [
+   "KaneenApp/NeuroSources"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "KurdSat HD",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "logo": "http://194.163.160.164/KURDY/KURDSAT.png",
+  "src": [
+   "4116161-sketch/kurd-iptv",
+   "hershsaeed/Hersh",
+   "jamaladin24/el24"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "kurdsat news",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS-mp4a_128000_eng=20000.m3u8",
+  "logo": "https://logo.m3uassets.com/kurdsatnews.png",
+  "src": [
+   "KaneenApp/NeuroSources",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "Kurdsat News",
+  "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS-avc1_2500000=10002,mp4a_128000=20000.m3u8",
+  "logo": "",
+  "src": [
+   "jamaladin24/el24"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "Lao Net TV (720p)",
+  "url": "https://livefta.malimarcdn.com/ftaedge00/laonet.sdp/playlist.m3u8",
+  "logo": "https://i.imgur.com/ohbRT05.png",
+  "src": [
+   "maximmur/iptvlist"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "MATUR Baskurdistan",
+  "url": "https://public.streaming.matur-tv.ru/hls/h264_aac/stream.m3u8",
+  "logo": "",
+  "src": [
+   "hussobaba/tbrt_medya"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Mix Kurd",
+  "url": "http://avrstream.com:1935/live/Mix-kurdy/playlist.m3u8",
+  "logo": "https://karwan.tv/wp-content/uploads/mix-tv-528x297.png",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV",
+   "HalowTV/Kurdish-Logo",
+   "hemnqader-ui/kurdistan",
+   "jamaladin24/el24",
+   "jamaladin24/page",
+   "koyarsaeed123-afk/koyar_tv_zone"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "MIX KURDI",
+  "url": "http://avrstream.com:1935/live/Mix-kurdy/tracks-v1a1/mono.m3u8",
+  "logo": "",
+  "src": [
+   "hershsaeed/Hersh"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Móra-Net TV (576p)",
+  "url": "https://stream.moranettv.hu/live/index.m3u8",
+  "logo": "https://i.imgur.com/yT0RmKi.png",
+  "src": [
+   "maximmur/iptvlist"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Net TV",
+  "url": "https://unlimited1-us.dps.live/nettv/nettv.smil/playlist.m3u8",
+  "logo": "https://i.imgur.com/EWmshtx.png",
+  "src": [
+   "MrJeffAgency/iptv.html",
+   "adir92781/ADIR",
+   "maximmur/iptvlist",
+   "nikoxp/iptv",
+   "phantasea/dotfiles",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Net TV",
+  "url": "https://list.iptvcat.com/my_list/s/e2d7691b49d3914faab81eeff6c9defd.m3u8",
+  "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEir8Ts-GE4_aKUlrBs4fYXfmQB52xAOn7C4kzj7IY2bfCCeJy2dUAVPwmKE1HkuhA6jnwrOjoFG-wKpoJH3tSRvgiMpHs2_VRhk2FwhVn4gpcLiga84G4rPg73GNlZeZ5YrSkWdjAJvv5hcGUgFgL8aazNE6ykfb02hFiCK9vYZEn3ZYD47Hp1Kvu_xifYs/s320/Net%20TV.png",
+  "src": [
+   "noxgrunge/m3u"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "NET TV (720p)",
+  "url": "https://unlimited6-cl.dps.live/nettv/nettv.smil/playlist.m3u8",
+  "logo": "",
+  "src": [
+   "adir92781/ADIR"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Parwarda TV Duhok",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/index.m3u8",
+  "logo": "https://i.ytimg.com/vi/_vWqldgsgSk/sddefault.jpg",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "Parwarda TV Hawler",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Hawler/index.m3u8",
+  "logo": "https://i.ytimg.com/vi/_vWqldgsgSk/sddefault.jpg",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "Parwarda TV Sulaimaniah",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwarda/index.m3u8",
+  "logo": "https://i.ytimg.com/vi/_vWqldgsgSk/sddefault.jpg",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "PARWARDAYI DUHOK TV",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/tracks-v2a1/mono.m3u8",
+  "logo": "https://i.postimg.cc/Hk4T4PNm/Picsart-26-04-01-13-51-19-055.jpg",
+  "src": [
+   "HalowTV/Kurdish-Logo",
+   "hemnqader-ui/kurdistan",
+   "jamaladin24/el24",
+   "jamaladin24/page",
+   "kurdikebord/kurdikebord.github.io",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "PARWARDAYI HEWLER TV",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Hawler/tracks-v2a1/mono.m3u8",
+  "logo": "https://i.postimg.cc/Hk4T4PNm/Picsart-26-04-01-13-51-19-055.jpg",
+  "src": [
+   "HalowTV/Kurdish-Logo",
+   "hemnqader-ui/kurdistan",
+   "jamaladin24/el24",
+   "jamaladin24/page",
+   "kurdikebord/kurdikebord.github.io",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "PARWARDAYI SLEMANI TV",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwarda/tracks-v2a1/mono.m3u8",
+  "logo": "https://i.postimg.cc/Hk4T4PNm/Picsart-26-04-01-13-51-19-055.jpg",
+  "src": [
+   "HalowTV/Kurdish-Logo",
+   "hemnqader-ui/Tazatrin",
+   "hemnqader-ui/kurdistan",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "Rudaw HD",
+  "url": "https://live.rudaw.net/hls/rudaw-tv/stream_1080p.m3u8",
+  "logo": "http://194.163.160.164/KURDY/RUDAW.png",
+  "src": [
+   "4116161-sketch/kurd-iptv",
+   "hershsaeed/Hersh"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Rudaw TV (1080p)",
+  "url": "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+  "logo": "https://i.imgur.com/Zo3IWOn.png",
+  "src": [
+   "9z44yj4h8m-afk/Z",
+   "Bashdarsarbaz/Kurdish-TV",
+   "HalowTV/Kurdish-Logo",
+   "IMAN-Py/open-tv-atlas",
+   "arya-coding/stream",
+   "famelack/famelack-data",
+   "hemnqader-ui/kurdistan",
+   "iptv-org/iptv",
+   "jamaladin24/el24",
+   "jamaladin24/page",
+   "kilirushi/iptv",
+   "koyarsaeed123-afk/koyar_tv_zone",
+   "kurdikebord/kurdikebord.github.io",
+   "pashaelectronic7-cloud/Crown-TV",
+   "safaothman1631/tv",
+   "sahanddler/json",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "TRT KURDI",
+  "url": "https://tv-trtkurdi.medya.trt.com.tr/master_720.m3u8",
+  "logo": "https://i.postimg.cc/Skh5bzhg/TRT.png",
+  "src": [
+   "KaneenApp/NeuroSources",
+   "hemnqader-ui/kurdistan",
+   "hershsaeed/Hersh",
+   "hussobaba/tbrt_medya",
+   "koyarsaeed123-afk/koyar_tv_zone",
+   "kurdikebord/kurdikebord.github.io",
+   "merhmet/YENI-2025",
+   "serverblbas-svg/kamalblbas-TV-2027",
+   "soulnous/mybabe"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "TRT KURDI",
+  "url": "https://s7.iptv-24.net/blocked/index.m3u8",
+  "logo": "",
+  "src": [
+   "Rafail1082GitHUB/rafail1982.ru"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "TRT Kurdi",
+  "url": "https://tv-trtkurdi.medya.trt.com.tr/master_1440.m3u8",
+  "logo": "",
+  "src": [
+   "sahanddler/json"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "TRT Kurdî",
+  "url": "https://tv-trtkurdi.medya.trt.com.tr/master_480.m3u8",
+  "logo": "https://www.tvlogo.org/turkey/trt-kurdi-tr.png",
+  "src": [
+   "woodyytalo/playlist.canais.turcos"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "TRT Radyo Kurdî",
+  "url": "https://radio-trtradyo6.medya.trt.com.tr/master.m3u8",
+  "logo": "",
+  "src": [
+   "0zBug/Music",
+   "junguler/m3u-radio-music-playlists",
+   "junguler/m3u-temp"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "TRT Radyo Kurdî",
+  "url": "https://radio-trtradyo6.medya.trt.com.tr/master.m3u8?n=db43081520658bf88587",
+  "logo": "",
+  "src": [
+   "junguler/m3u-radio-music-playlists"
+  ],
+  "vod": false,
+  "frame": false
+ },
+ {
+  "name": "VOA KURDI",
+  "url": "https://voa-ingest.akamaized.net/hls/live/2033781/tvmc02/playlist_1080.m3u8",
+  "logo": "",
+  "src": [
+   "sahanddler/json"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Zarok TV Sorani",
+  "url": "https://zindisorani.zaroktv.com.tr/hls/stream.m3u8",
+  "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/iraq/zarok-tv-iq.png",
+  "src": [
+   "arya-coding/stream",
+   "famelack/famelack-data",
+   "iptv-o114/iptv",
+   "iptv-org/iptv",
+   "kilirushi/iptv",
+   "mnbz-sol/iptv-org",
+   "pashaelectronic7-cloud/Crown-TV",
+   "sahanddler/json",
+   "serverblbas-svg/kamalblbas-TV-2027",
+   "sohelkhan812421/boss",
+   "spookyhost1/yarr-stremio",
+   "testforfree-ai/iptv-clone",
+   "woodyytalo/playlist.canais.turcos",
+   "xroot/Public"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "Zarok TV Sorani (720p)",
+  "url": "https://zindisorani.zaroktv.com.tr/hls/stream.m3u8?checkedby:iptvcat.com",
+  "logo": "https://i.imgur.com/o0eevnb.png",
+  "src": [
+   "Mohammed5778/Films"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "ZarokKids",
+  "url": "https://zindikurmanci.zaroktv.com.tr/hls/0/stream.m3u8",
+  "logo": "https://i.postimg.cc/J8x0qQhq/ZARO.png",
+  "src": [
+   "KaneenApp/NeuroSources",
+   "hemnqader-ui/kurdistan",
+   "koerddev/ZindiTok",
+   "koyarsaeed123-afk/koyar_tv_zone",
+   "serverblbas-svg/kamalblbas-TV-2027"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "ZAXO HD TV",
+  "url": "http://ztv01.info:8080/play/live.php?mac=00:1A:79:6E:2A:20&stream=802100&extension=m3u8",
+  "logo": "https://karwan.tv/wp-content/uploads/zaxo-tv-528x297.jpg",
+  "src": [
+   "Bashdarsarbaz/Kurdish-TV"
+  ],
+  "vod": false,
+  "frame": true
+ },
+ {
+  "name": "™Anadolu Net TV Kayseri 38",
+  "url": "https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/chunks.m3u8",
+  "logo": "",
+  "src": [
+   "hussobaba/tbrt_medya"
+  ],
+  "vod": false,
+  "frame": true
+ }
+]
