@@ -1,0 +1,86 @@
+[
+ {
+  "name": "Parwarda Duhok",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/tracks-v2a1/mono.m3u8",
+  "frame": false,
+  "err": "timeout",
+  "head": "#EXTM3U\n#EXT-X-TARGETDURATION:5\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:4604601\n#EXT-X-PROGRAM-DATE-TIME:2026-12-23T00:44:39Z\n#EXTINF:5.000,\n2026/12/23/00/44/39-05000.ts\n#EXTINF:5.000,\n2026/12/23/00/44/44-05000.ts\n#EXTINF:5.000,\n2026/12/23/00/44/49-05000.ts\n#EXTINF:5.000,\n2026/12/23/00/44/54-05000.ts\n"
+ },
+ {
+  "name": "Parwarda Duhok idx",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/index.m3u8",
+  "frame": false,
+  "err": "timeout",
+  "head": "#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1180000,BANDWIDTH=1480000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS=\"avc1.64001f,mp4a.40.2\",CLOSED-CAPTIONS=NONE\ntracks-v1a1/mono.m3u8\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=3280000,BANDWIDTH=4100000,RESOLUTION=1920x1080,FRAME-RATE=25.000,CODECS=\"avc1.64002a,mp4a.40.2\",CLOSED-CAPTIONS=NONE\ntracks-v2a1/mono.m3u8\n"
+ },
+ {
+  "name": "Parwarda Hawler",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwardayi_Hawler/tracks-v2a1/mono.m3u8",
+  "frame": false,
+  "err": "timeout",
+  "head": "#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:4601594\n#EXT-X-PROGRAM-DATE-TIME:2026-12-23T00:47:11Z\n#EXTINF:5.021,\n2026/12/23/00/47/11-05021.ts\n#EXTINF:5.009,\n2026/12/23/00/47/16-05009.ts\n#EXTINF:5.009,\n2026/12/23/00/47/21-05009.ts\n#EXTINF:5.019,\n2026/12/23/00/47/26-05019.ts\n"
+ },
+ {
+  "name": "Parwarda Slemani",
+  "url": "https://parwarda.unitedmixmedia.tv/Parwarda/tracks-v2a1/mono.m3u8",
+  "frame": false,
+  "err": "timeout",
+  "head": "#EXTM3U\n#EXT-X-TARGETDURATION:5\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:5744887\n#EXT-X-PROGRAM-DATE-TIME:2026-12-23T00:48:28Z\n#EXTINF:5.000,\n2026/12/23/00/48/28-05000.ts\n#EXTINF:5.000,\n2026/12/23/00/48/33-05000.ts\n#EXTINF:5.000,\n2026/12/23/00/48/38-05000.ts\n#EXTINF:5.000,\n2026/12/23/00/48/43-05000.ts\n"
+ },
+ {
+  "name": "Kurd7",
+  "url": "http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8",
+  "frame": true,
+  "err": "",
+  "head": "#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=6540000,BANDWIDTH=8170000,RESOLUTION=1280x720,FRAME-RATE=30.000,CODECS=\"avc1.64001f,mp4a.40.2\",CLOSED-CAPTIONS=NONE\ntracks-v1a1/mono.m3u8\n"
+ },
+ {
+  "name": "Hormzyar",
+  "url": "http://avrstream.com:1935/live/HormzyarHD/playlist.m3u8",
+  "frame": false,
+  "err": "[in#0 @ 0x55f287143cc0] Error opening input: Server returned 404 Not Found\nError opening input file http://avrstream.com:1935/live/HormzyarHD/playlist.m3u8.\nError opening input files: Server returned 404 Not Found\n",
+  "head": "ERR HTTP Error 404: Not Found"
+ },
+ {
+  "name": "Rehber",
+  "url": "https://cdn4.yayin.com.tr/rehbertv/tracks-v1a1/mono.m3u8",
+  "frame": true,
+  "err": "",
+  "head": "#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"ses\",NAME=\"ses\",DEFAULT=YES,AUTOSELECT=YES,CHANNELS=\"2\",URI=\"/rehbertv/ses-fmp4.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1598300,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\",AUDIO=\"ses\"\n/rehbertv/kaynak-fmp4.m3u8\n"
+ },
+ {
+  "name": "Bnar Family",
+  "url": "https://cdn.karwan.tv/bnar-family/index.m3u8",
+  "frame": true,
+  "err": "",
+  "head": "#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=2300000,BANDWIDTH=2880000,RESOLUTION=1920x1080,FRAME-RATE=25.000,CODECS=\"avc1.640028,mp4a.40.2\",CLOSED-CAPTIONS=NONE\ntracks-v1a1/mono.m3u8\n"
+ },
+ {
+  "name": "Bnar Action",
+  "url": "https://cdn.karwan.tv/bnar-action/index.m3u8",
+  "frame": true,
+  "err": "",
+  "head": "#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=2930000,BANDWIDTH=3660000,RESOLUTION=1920x1080,FRAME-RATE=30.000,CODECS=\"avc1.640028,mp4a.40.2\",CLOSED-CAPTIONS=NONE\ntracks-v1a1/mono.m3u8\n"
+ },
+ {
+  "name": "Dunya HD",
+  "url": "http://dunyahd.ddns.net/live/DunyaHd/index.m3u8",
+  "frame": true,
+  "err": "",
+  "head": "#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=7640000,BANDWIDTH=9550000,RESOLUTION=1920x1080,FRAME-RATE=30.000,CODECS=\"hvc1.1.4.H120.90,mp4a.40.2\",CLOSED-CAPTIONS=NONE\ntracks-v1a1/mono.m3u8\n"
+ },
+ {
+  "name": "Benar (in app)",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8",
+  "frame": false,
+  "err": "[in#0 @ 0x55926d5d4cc0] Error opening input: Server returned 404 Not Found\nError opening input file https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8.\nError opening input files: Server returned 404 Not Found\n",
+  "head": "ERR HTTP Error 404: Not Found"
+ },
+ {
+  "name": "Biner karwan",
+  "url": "https://cdn.karwan.tv/biner-zaxo/index.m3u8",
+  "frame": false,
+  "err": "[in#0 @ 0x5615dbd3acc0] Error opening input: Server returned 404 Not Found\nError opening input file https://cdn.karwan.tv/biner-zaxo/index.m3u8.\nError opening input files: Server returned 404 Not Found\n",
+  "head": "ERR HTTP Error 404: Not Found"
+ }
+]
