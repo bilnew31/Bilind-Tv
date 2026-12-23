@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 8,
+  "version": 9,
   "categories": [
     {
       "id": "news",
@@ -507,6 +507,20 @@
       "category": "kids",
       "logo": "logos/zaroksorani.png",
       "url": "https://zindisorani.zaroktv.com.tr/hls/0/stream.m3u8"
+    },
+    {
+      "id": "gksat",
+      "name": "Gali Kurdistan – گەلی کوردستان",
+      "category": "general",
+      "logo": "logos/gksat.png",
+      "url": "https://live.host247.net/gk/gksat/playlist.m3u8"
+    },
+    {
+      "id": "barinquran",
+      "name": "Barin Quran – بارین قورئان",
+      "category": "religion",
+      "logo": "logos/t-barinquran.png",
+      "url": "http://baskhd.ddns.net:40/live/QURANHDTV/mono.m3u8"
     },
     {
       "id": "w-alghadtv-eg",
@@ -2712,6 +2726,62 @@
       "category": "world",
       "logo": "logos/w/t-trtworld-tr.png",
       "url": "https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8"
+    },
+    {
+      "id": "w-aliraqiya-iq",
+      "name": "Al Iraqiya",
+      "category": "ar_iq",
+      "logo": "logos/w/aliraqiya-iq.png",
+      "url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8"
+    },
+    {
+      "id": "w-aliraqianews-iq",
+      "name": "Al Iraqia News",
+      "category": "ar_iq",
+      "logo": "logos/w/aliraqianews-iq.png",
+      "url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8"
+    },
+    {
+      "id": "w-alsharqiya-iq",
+      "name": "Al Sharqiya",
+      "category": "ar_iq",
+      "logo": "logos/w/alsharqiya-iq.png",
+      "url": "http://ns8.indexforce.com:1935/home/mystream/playlist.m3u8"
+    },
+    {
+      "id": "w-ashursat-iq",
+      "name": "Ashur Sat",
+      "category": "ar_iq",
+      "logo": "logos/w/t-ashursat-iq.png",
+      "url": "https://5afd52b55ff79.streamlock.net/AshurSat/myStream2023-05/playlist.m3u8"
+    },
+    {
+      "id": "w-sharjahquran-ae",
+      "name": "Sharjah Quran TV",
+      "category": "ar_gulf",
+      "logo": "logos/w/t-sharjahquran-ae.png",
+      "url": "https://live.kwikmotion.com/sharjahtvquranlive/shqurantv.smil/playlist.m3u8"
+    },
+    {
+      "id": "w-trtarabi-tr",
+      "name": "TRT Arabi",
+      "category": "world",
+      "logo": "logos/w/trtarabi-tr.png",
+      "url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "id": "w-aljazeeraenglish-qa",
+      "name": "Al Jazeera English",
+      "category": "world",
+      "logo": "logos/w/aljazeeraenglish-qa.png",
+      "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8"
+    },
+    {
+      "id": "w-dwenglish-de",
+      "name": "DW English",
+      "category": "world",
+      "logo": "logos/w/t-dwenglish-de.png",
+      "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
     }
   ],
   "promos": [
