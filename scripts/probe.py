@@ -31,7 +31,7 @@ for repo in REPOS:
             if l.startswith("#EXTINF"): info=l
             elif l.startswith("http") and info:
                 lg=(re.search(r'tvg-logo="([^"]*)"',info) or [0,""])[1]; g=(re.search(r'group-title="([^"]*)"',info) or [0,""])[1]
-                f.setdefault(l.split("|")[0],(info.rsplit(",",1)[-1].strip(),lg,g,repo)); info=None
+                tn=(re.search(r'tvg-name="([^"]*)"',info) or [0,""])[1]; nn=info.rsplit(",",1)[-1].strip(); f.setdefault(l.split("|")[0],(nn if not nn.startswith("#EXTINF") else tn,lg,g,repo)); info=None
         if "#EXTINF" not in t:
             for m in re.finditer(r"https?://[^\s\"'<>\\,)]+\.m3u8[^\s\"'<>\\,)]*",t):
                 nm=re.findall(r"(?:name|title|label)[\"']?\s*[:=]\s*[\"'`]([^\"'`]{2,60})[\"'`]",t[max(0,m.start()-220):m.start()],re.I)
@@ -41,8 +41,9 @@ c=[]
 for u,(n,lg,g,repo) in f.items():
     k=re.sub(r"[^a-z0-9]|tv|hd","",n.lower())
     if u.split("?")[0] in hosts or (k and k in names) or BAD.search(n+" "+g) or XT.search(u): continue
+    if repo in ("serverblbas-svg/kamalblbas-TV-2027","KaneenApp/NeuroSources","sieutv/livetv","koyarsaeed123-afk/koyar_tv_zone") and not re.search(r"kurd|k[uû]rd|کورد|كورد",n+" "+g+" "+u,re.I): continue
     c.append({"name":n,"url":u,"logo":lg,"group":g,"repo":repo})
-print("new",len(c),flush=True)
+print("new",len(c),{r:sum(1 for x in c if x["repo"]==r) for r in REPOS},flush=True)
 def curl(u):
     return subprocess.run(["curl","-sL","-A",UA,"--max-time","10","--max-filesize","400000",u],capture_output=True,timeout=15).stdout[:60000].decode("utf8","ignore")
 def test(e):
