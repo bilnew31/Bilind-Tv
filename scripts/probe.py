@@ -1,30 +1,27 @@
-"""تاقیکرنا هوور یا چەند لینکان: وێنە + ئەگەرێ خەلەتیێ. تنێ ڕاپۆرت."""
-import subprocess, os, json, urllib.request
+import subprocess, os, json, time, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 UA="Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-L=[("Parwarda Duhok","https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/tracks-v2a1/mono.m3u8"),
-("Parwarda Duhok idx","https://parwarda.unitedmixmedia.tv/Parwardayi_Duhok/index.m3u8"),
-("Parwarda Hawler","https://parwarda.unitedmixmedia.tv/Parwardayi_Hawler/tracks-v2a1/mono.m3u8"),
-("Parwarda Slemani","https://parwarda.unitedmixmedia.tv/Parwarda/tracks-v2a1/mono.m3u8"),
-("Kurd7","http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8"),
-("Hormzyar","http://avrstream.com:1935/live/HormzyarHD/playlist.m3u8"),
-("Rehber","https://cdn4.yayin.com.tr/rehbertv/tracks-v1a1/mono.m3u8"),
-("Bnar Family","https://cdn.karwan.tv/bnar-family/index.m3u8"),
-("Bnar Action","https://cdn.karwan.tv/bnar-action/index.m3u8"),
-("Dunya HD","http://dunyahd.ddns.net/live/DunyaHd/index.m3u8"),
-("Benar (in app)","https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8"),
-("Biner karwan","https://cdn.karwan.tv/biner-zaxo/index.m3u8")]
-im=Image.new("RGB",(4*320,3*204)); d=ImageDraw.Draw(im); out=[]
-for i,(n,u) in enumerate(L):
-    f=f"/tmp/p{i}.jpg"; err=""
+def get(u,n=6_000_000,t=60): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=t).read(n)
+out={}
+for n in ("Parwardayi_Duhok","Parwardayi_Hawler","Parwarda"):
+    b=f"https://parwarda.unitedmixmedia.tv/{n}/"
     try:
-        t=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=15).read(3000).decode("utf8","ignore")
-    except Exception as e: t=f"ERR {e}"
-    try:
-        r=subprocess.run(["ffmpeg","-loglevel","error","-y","-user_agent",UA,"-i",u,"-frames:v","1","-vf","scale=320:180",f],timeout=80,capture_output=True,text=True); err=r.stderr[-400:]
-    except subprocess.TimeoutExpired: err="timeout"
-    ok=os.path.exists(f)
-    if ok: im.paste(Image.open(f),(i%4*320,i//4*204))
-    d.text((i%4*320+4,i//4*204+184),n,fill="yellow")
-    out.append({"name":n,"url":u,"frame":ok,"err":err,"head":t[:700]})
-os.makedirs("reports/k3",exist_ok=True); im.save("reports/k3/probe.jpg"); json.dump(out,open("reports/probe.json","w"),ensure_ascii=False,indent=1)
+        m=get(b+"index.m3u8").decode(); s=[l for l in m.splitlines() if l and l[0]!="#"][0]; u=urllib.parse.urljoin(b,s)
+        v=get(u).decode(); seg=urllib.parse.urljoin(u,[l for l in v.splitlines() if l and l[0]!="#"][-1])
+        t0=time.time()
+        try: d=get(seg,t=90); out[n]=f"variant {s} seg {len(d)} bytes in {time.time()-t0:.1f}s"
+        except Exception as e: out[n]=f"variant {s} segfail {e} after {time.time()-t0:.1f}s"
+    except Exception as e: out[n]=f"fail {e}"
+L=[("dunya","http://dunyahd.ddns.net/live/DunyaHd/index.m3u8"),("kurd7","http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8"),("rehber","https://cdn4.yayin.com.tr/rehbertv/index.m3u8"),("trtarabi","https://tv-trtarabi.medya.trt.com.tr/master.m3u8")]
+im=Image.new("RGB",(3*640,4*360))
+for r,(n,u) in enumerate(L):
+    for c in range(3):
+        f=f"/tmp/{n}{c}.png"
+        try: p=subprocess.run(["ffmpeg","-loglevel","error","-y","-user_agent",UA,"-i",u,"-frames:v","1","-update","1",f],timeout=60,capture_output=True,text=True); out.setdefault(n,p.stderr[-200:])
+        except Exception as e: out[n]=str(e)[:80]
+        if os.path.exists(f): im.paste(Image.open(f).convert("RGB").resize((640,360)),(c*640,r*360))
+        time.sleep(25)
+os.makedirs("reports/k3",exist_ok=True); im.save("reports/k3/probe.jpg",quality=88)
+if os.path.exists("/tmp/kurd70.png"): Image.open("/tmp/kurd70.png").convert("RGB").save("reports/k3/kurd7.png")
+if os.path.exists("/tmp/rehber0.png"): Image.open("/tmp/rehber0.png").convert("RGB").save("reports/k3/rehber.png")
+json.dump(out,open("reports/probe.json","w"),indent=1); print(out)
