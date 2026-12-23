@@ -109,6 +109,7 @@ def find(c):
     if tid and tid in logo_of_id: cands.append(logo_of_id[tid])
     nid = name_to_id.get(key(c["name"]))
     if nid and nid in logo_of_id: cands.append(logo_of_id[nid])
+    cands = [x for x in cands if "rebin4k" not in x]   # لۆگۆیێ خەلەت
     for url in cands:
         try: return save(c, url)
         except Exception: continue
