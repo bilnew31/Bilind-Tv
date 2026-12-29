@@ -1,74 +1,104 @@
 [
  {
-  "name": "disc page",
-  "url": "https://live-discovery.asharq.com/asharq.m3u8",
+  "name": "Al Araby TV",
+  "url": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "disc page",
-  "url": "https://live-documentary.asharq.com/asharq.m3u8",
+  "name": "Al Araby TV 2",
+  "url": "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "disc page",
-  "url": "https://live-news-v2.asharq.com/asharq.m3u8",
+  "name": "QBC",
+  "url": "https://live.kwikmotion.com/qbusinesslive/qbusiness.smil/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "disc page",
-  "url": "https://live-radio.asharq.com/asharq.m3u8",
+  "name": "KTV Sport Plus",
+  "url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
+  "frame": false,
+  "err": "input file https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Bahrain Intl",
+  "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraininternational_all/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "disc page",
+  "name": "Bahrain Quran",
+  "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Bahrain Sports 1",
+  "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Bahrain Sports 2",
+  "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Oman Sports",
+  "url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Jordan TV",
+  "url": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8",
+  "frame": true,
+  "err": "[NULL @ 0x55ed041e3ec0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55ed044df440] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "Jordan Sport",
+  "url": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8",
+  "frame": true,
+  "err": "[NULL @ 0x556ba583a240] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x556ba5805b00] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "Jordan Tourism",
+  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Jordan Drama",
+  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Jordan Comedy",
+  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Jordan Kitchen",
+  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Al Thaqafeya",
   "url": "https://live-thaqafeyah.asharq.com/asharq.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "live-discovery",
-  "url": "https://live-discovery.asharq.com/asharq.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "live-discovery2",
-  "url": "https://live-discovery.asharq.com/discovery.m3u8",
-  "frame": false,
-  "err": " returned 400 Bad Request\nError opening input file https://live-discovery.asharq.com/discovery.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
- },
- {
-  "name": "live-documentary",
-  "url": "https://live-documentary.asharq.com/asharq.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "live-documentary2",
-  "url": "https://live-documentary.asharq.com/documentary.m3u8",
-  "frame": false,
-  "err": "urned 400 Bad Request\nError opening input file https://live-documentary.asharq.com/documentary.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
- },
- {
-  "name": "news-disc",
-  "url": "https://live-news.asharq.com/discovery.m3u8",
-  "frame": false,
-  "err": "erver returned 400 Bad Request\nError opening input file https://live-news.asharq.com/discovery.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
- },
- {
-  "name": "news-doc",
-  "url": "https://live-news.asharq.com/documentary.m3u8",
-  "frame": false,
-  "err": "ver returned 400 Bad Request\nError opening input file https://live-news.asharq.com/documentary.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
- },
- {
   "name": "note",
   "url": "",
   "frame": false,
-  "err": "[[\"https://now.asharq.com/live/discovery/\", 136696], [\"https://now.asharq.com/live/documentary/\", 136072], [\"found\", [[\"disc page\", \"https://live-discovery.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-documentary.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-news-v2.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-radio.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-thaqafeyah.asharq.com/asharq.m3u8\"]]]]"
+  "err": "[]"
  }
 ]
