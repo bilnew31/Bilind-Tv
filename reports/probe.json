@@ -1,50 +1,98 @@
 [
  {
-  "name": "INEWS",
-  "url": "https://live.i-news.tv/hls/stream.m3u8",
+  "name": "CGTN Documentary",
+  "url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Al Rasheed",
-  "url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8",
+  "name": "CGTN Doc 2",
+  "url": "https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Mahdawioun",
-  "url": "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
+  "name": "China Travel",
+  "url": "https://fastlive.cctvplus.com/out/v1/ca6f9297b7314a63959435028af287fc/index.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Manu Chat",
-  "url": "https://vmi747311.contaboserver.net/hls/livetv.m3u8",
-  "frame": true,
-  "err": "[NULL @ 0x5608b1e81c80] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x5608b15d5900] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "Marjaeyat FA",
-  "url": "https://livefa.marjaeyattv.com/mtv_fa/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Kurd7 http",
-  "url": "http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Kurd7 https",
-  "url": "https://avr.host247.net/live/Kurd7HD/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Rehber",
-  "url": "https://cdn4.yayin.com.tr/rehbertv/index.m3u8",
+  "name": "TRT Belgesel",
+  "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
   "frame": false,
-  "err": "access denied)\nError opening input file https://cdn4.yayin.com.tr/rehbertv/index.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+  "err": " denied)\nError opening input file https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "AJ Documentary app",
+  "url": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8",
+  "frame": false,
+  "err": "enied)\nError opening input file https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "AJ Documentary web",
+  "url": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+  "frame": false,
+  "err": "ss denied)\nError opening input file https://live-hls-web-ajd.getaj.net/AJD/index.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "RT Documentary",
+  "url": "https://rt-rtd.rttv.com/live/rtdoc/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Discover Pakistan",
+  "url": "https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Persiana Docs",
+  "url": "https://scihls.persiana.live/hls/stream.m3u8",
+  "frame": true,
+  "err": "[NULL @ 0x55e25d3a42c0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55e25d3a3180] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "Dokusat",
+  "url": "https://muc3.iptv-playoutcenter.de/dokusat/dokusat1/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Nano",
+  "url": "https://s1.tv-nano.com/Nano_rec/index.m3u8",
+  "frame": false,
+  "err": " Error opening input: Connection timed out\nError opening input file https://s1.tv-nano.com/Nano_rec/index.m3u8.\nError opening input files: Connection timed out\n"
+ },
+ {
+  "name": "Ecovision",
+  "url": "https://streaming.grupomediosdelnorte.com:19360/ecovision/ecovision.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Asharq Doc (in app)",
+  "url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+  "frame": false,
+  "err": " input file https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8.\nError opening input files: Server returned 404 Not Found\n"
+ },
+ {
+  "name": "Asharq Discovery (in app)",
+  "url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+  "frame": false,
+  "err": "rror opening input file https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8.\nError opening input files: Server returned 404 Not Found\n"
+ },
+ {
+  "name": "Maah (in app)",
+  "url": "https://hls.maahtv.live/hls/stream.m3u8",
+  "frame": true,
+  "err": "[NULL @ 0x563096871ac0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x563096e1ad80] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "NASA",
+  "url": "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8",
+  "frame": false,
+  "err": " Found\nError opening input file https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8.\nError opening input files: Server returned 404 Not Found\n"
  }
 ]
