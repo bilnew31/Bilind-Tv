@@ -1,74 +1,74 @@
 [
  {
-  "name": "Mostanad",
-  "url": "https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8",
+  "name": "disc page",
+  "url": "https://live-discovery.asharq.com/asharq.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Asharq Doc plain",
-  "url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist.m3u8",
-  "frame": false,
-  "err": "ning input file https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "Asharq Disc plain",
-  "url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist.m3u8",
-  "frame": false,
-  "err": "nd\nError opening input file https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "Asharq Doc again",
-  "url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
-  "frame": false,
-  "err": " input file https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "Asharq Disc again",
-  "url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
-  "frame": false,
-  "err": "rror opening input file https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "Asharq News in app",
-  "url": "https://live-news.asharq.com/asharq.m3u8",
+  "name": "disc page",
+  "url": "https://live-documentary.asharq.com/asharq.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "AJ Doc thehlive",
-  "url": "https://live-hls-web-ajd-fa.thehlive.com/AJD/index.m3u8",
-  "frame": false,
-  "err": "ied)\nError opening input file https://live-hls-web-ajd-fa.thehlive.com/AJD/index.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "AJ Doc v3",
-  "url": "https://live-hls-apps-ajd-v3-fa.getaj.net/AJD/index.m3u8",
-  "frame": false,
-  "err": "ed)\nError opening input file https://live-hls-apps-ajd-v3-fa.getaj.net/AJD/index.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "TRT Haber control",
-  "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+  "name": "disc page",
+  "url": "https://live-news-v2.asharq.com/asharq.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "TRT Belgesel again",
-  "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
-  "frame": false,
-  "err": " denied)\nError opening input file https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "Karbala Doc in app",
-  "url": "https://ktvlive.online/stream/hls/ch3.m3u8",
+  "name": "disc page",
+  "url": "https://live-radio.asharq.com/asharq.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Ch4Teen Doc in app",
-  "url": "https://ch14.tv/live/ch4teendoc/playlist.m3u8",
+  "name": "disc page",
+  "url": "https://live-thaqafeyah.asharq.com/asharq.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "live-discovery",
+  "url": "https://live-discovery.asharq.com/asharq.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "live-discovery2",
+  "url": "https://live-discovery.asharq.com/discovery.m3u8",
   "frame": false,
-  "err": " Server returned 404 Not Found\nError opening input file https://ch14.tv/live/ch4teendoc/playlist.m3u8.\nError opening input files: Server returned 404 Not Found\n"
+  "err": " returned 400 Bad Request\nError opening input file https://live-discovery.asharq.com/discovery.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
+ },
+ {
+  "name": "live-documentary",
+  "url": "https://live-documentary.asharq.com/asharq.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "live-documentary2",
+  "url": "https://live-documentary.asharq.com/documentary.m3u8",
+  "frame": false,
+  "err": "urned 400 Bad Request\nError opening input file https://live-documentary.asharq.com/documentary.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
+ },
+ {
+  "name": "news-disc",
+  "url": "https://live-news.asharq.com/discovery.m3u8",
+  "frame": false,
+  "err": "erver returned 400 Bad Request\nError opening input file https://live-news.asharq.com/discovery.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
+ },
+ {
+  "name": "news-doc",
+  "url": "https://live-news.asharq.com/documentary.m3u8",
+  "frame": false,
+  "err": "ver returned 400 Bad Request\nError opening input file https://live-news.asharq.com/documentary.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
+ },
+ {
+  "name": "note",
+  "url": "",
+  "frame": false,
+  "err": "[[\"https://now.asharq.com/live/discovery/\", 136696], [\"https://now.asharq.com/live/documentary/\", 136072], [\"found\", [[\"disc page\", \"https://live-discovery.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-documentary.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-news-v2.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-radio.asharq.com/asharq.m3u8\"], [\"disc page\", \"https://live-thaqafeyah.asharq.com/asharq.m3u8\"]]]]"
  }
 ]
