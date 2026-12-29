@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 10,
+  "version": 11,
   "categories": [
     {
       "id": "news",
@@ -25,6 +25,10 @@
     {
       "id": "sport",
       "name": "وەرزش"
+    },
+    {
+      "id": "documentary",
+      "name": "دۆکیومێنتاری"
     },
     {
       "id": "kids",
@@ -521,6 +525,13 @@
       "category": "religion",
       "logo": "logos/t-barinquran.png",
       "url": "http://baskhd.ddns.net:40/live/QURANHDTV/mono.m3u8"
+    },
+    {
+      "id": "kurd7",
+      "name": "Kurd7 HD – کورد٧",
+      "category": "general",
+      "logo": "logos/t-kurd7.png",
+      "url": "https://avr.host247.net/live/Kurd7HD/playlist.m3u8"
     },
     {
       "id": "w-alghadtv-eg",
@@ -2782,6 +2793,62 @@
       "category": "world",
       "logo": "logos/w/t-dwenglish-de.png",
       "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
+    },
+    {
+      "id": "w-alrasheed-iq",
+      "name": "Al Rasheed",
+      "category": "ar_iq",
+      "logo": "logos/w/alrasheed-iq.png",
+      "url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8"
+    },
+    {
+      "id": "w-inews-iq",
+      "name": "I News",
+      "category": "ar_iq",
+      "logo": "logos/w/inews-iq.png",
+      "url": "https://live.i-news.tv/hls/stream.m3u8"
+    },
+    {
+      "id": "w-cgtndocumentary-cn",
+      "name": "CGTN Documentary",
+      "category": "documentary",
+      "logo": "logos/w/cgtndocumentary-cn.png",
+      "url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8"
+    },
+    {
+      "id": "w-chinatravel-cn",
+      "name": "China Travel",
+      "category": "documentary",
+      "logo": "logos/w/chinatravel-cn.png",
+      "url": "https://fastlive.cctvplus.com/out/v1/ca6f9297b7314a63959435028af287fc/index.m3u8"
+    },
+    {
+      "id": "w-discoverpakistan-pk",
+      "name": "Discover Pakistan",
+      "category": "documentary",
+      "logo": "logos/w/discoverpakistan-pk.png",
+      "url": "https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8"
+    },
+    {
+      "id": "w-persianadocs-fr",
+      "name": "Persiana Docs",
+      "category": "documentary",
+      "logo": "logos/w/t-persianadocs-fr.png",
+      "url": "https://scihls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "id": "w-trtbelgesel-tr",
+      "name": "TRT Belgesel",
+      "category": "documentary",
+      "logo": "logos/w/trtbelgesel-tr.png",
+      "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "id": "w-aljazeeradocumentary-qa",
+      "name": "Al Jazeera Documentary",
+      "category": "documentary",
+      "logo": "logos/w/aljazeeradocumentary-qa.png",
+      "url": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8"
     }
   ],
   "promos": [

@@ -17,6 +17,9 @@ object Groups {
     private val kidsRx = Regex("baraem|majid|minika|cocuk|çocuk|zarok|afarin|atfal|junior|kids|spacetoon|mawaheb|koogi|kidco|زارۆک|ئافەرین", RegexOption.IGNORE_CASE)
     private val musicRx = Regex("music|muzik|müzik|clip|rotana|mazzika|number1|power|kral|aghani|tarab|fairuz|mix|4kurd|navahang|4 music|avang|pmc|tempo", RegexOption.IGNORE_CASE)
 
+    /** کەنالێت دۆکیومێنتاری یێن د پۆلێن دی ژی دا */
+    private val docIds = setOf("w-asharqdocumentary-sa", "w-asharqdiscovery-sa", "w-ch4teendocumentary-kw")
+
     fun isKurdish(c: Channel) = !c.id.startsWith("w-")
     fun isQuran(c: Channel) = c.category == "religion" || quranRx.containsMatchIn(c.name)
     fun isKids(c: Channel) = c.category == "kids" || kidsRx.containsMatchIn(c.name)
@@ -28,6 +31,7 @@ object Groups {
         Group("ar", "🌙", "عەرەبی", 0xFF0EA5B7.toInt(),
             listOf("ar_iq" to "عیراقی", "ar_gulf" to "خەلیجی", "ar_eg" to "میسری", "ar_lb" to "لوبنانی")) { it.category.startsWith("ar_") },
         Group("sport", "⚽", "وەرزش", 0xFFFF8A00.toInt()) { it.category == "sport" },
+        Group("doc", "🎬", "دۆکیومێنتاری", 0xFF0D9488.toInt()) { it.category == "documentary" || it.id in docIds },
         Group("rel", "📖", "ئایینی و قورئان", 0xFF8B5CF6.toInt()) { isQuran(it) },
         Group("kids", "🧒", "زارۆک", 0xFFE11D74.toInt()) { isKids(it) },
         Group("music", "🎵", "مۆسیقا و هونەر", 0xFFF59E0B.toInt()) { it.category == "art" || musicRx.containsMatchIn(it.name) },
