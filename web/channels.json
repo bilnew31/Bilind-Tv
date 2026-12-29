@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 12,
+  "version": 13,
   "categories": [
     {
       "id": "news",
@@ -49,6 +49,10 @@
     {
       "id": "ar_lb",
       "name": "لوبنانی"
+    },
+    {
+      "id": "ar_jo",
+      "name": "ئوردنی"
     },
     {
       "id": "tr",
@@ -846,14 +850,14 @@
       "name": "Asharq Discovery",
       "category": "ar_gulf",
       "logo": "logos/w/asharqdiscovery-sa.png",
-      "url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8"
+      "url": "https://live-discovery.asharq.com/asharq.m3u8"
     },
     {
       "id": "w-asharqdocumentary-sa",
       "name": "Asharq Documentary",
       "category": "ar_gulf",
       "logo": "logos/w/asharqdocumentary-sa.png",
-      "url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8"
+      "url": "https://live-documentary.asharq.com/asharq.m3u8"
     },
     {
       "id": "w-asharqnews-sa",
@@ -2877,6 +2881,104 @@
       "category": "documentary",
       "logo": "logos/w/ecovision-do.png",
       "url": "https://streaming.grupomediosdelnorte.com:19360/ecovision/ecovision.m3u8"
+    },
+    {
+      "id": "w-bahrainsports1-bh",
+      "name": "Bahrain Sports 1",
+      "category": "sport",
+      "logo": "logos/w/bahrainsports1-bh.png",
+      "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
+    },
+    {
+      "id": "w-bahrainsports2-bh",
+      "name": "Bahrain Sports 2",
+      "category": "sport",
+      "logo": "logos/w/bahrainsports2-bh.png",
+      "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"
+    },
+    {
+      "id": "w-omansportstv-om",
+      "name": "Oman Sports TV",
+      "category": "sport",
+      "logo": "logos/w/omansportstv-om.png",
+      "url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"
+    },
+    {
+      "id": "w-jordansport-jo",
+      "name": "Jordan Sport",
+      "category": "sport",
+      "logo": "logos/w/jordansport-jo.png",
+      "url": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+    },
+    {
+      "id": "w-alarabytv-qa",
+      "name": "Al Araby TV",
+      "category": "world",
+      "logo": "logos/w/alarabytv-qa.png",
+      "url": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8"
+    },
+    {
+      "id": "w-qbc-qa",
+      "name": "QBC",
+      "category": "world",
+      "logo": "logos/w/qbc-qa.png",
+      "url": "https://live.kwikmotion.com/qbusinesslive/qbusiness.smil/playlist.m3u8"
+    },
+    {
+      "id": "w-alarabytv2-qa",
+      "name": "Al Araby TV 2",
+      "category": "ar_gulf",
+      "logo": "logos/w/alarabytv2-qa.png",
+      "url": "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8"
+    },
+    {
+      "id": "w-bahraininternational-bh",
+      "name": "Bahrain International",
+      "category": "ar_gulf",
+      "logo": "logos/w/bahraininternational-bh.png",
+      "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraininternational_all/playlist.m3u8"
+    },
+    {
+      "id": "w-bahrainquran-bh",
+      "name": "Bahrain Quran",
+      "category": "ar_gulf",
+      "logo": "logos/w/bahrainquran-bh.png",
+      "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8"
+    },
+    {
+      "id": "w-jordantv-jo",
+      "name": "Jordan TV",
+      "category": "ar_jo",
+      "logo": "logos/w/jordantv-jo.png",
+      "url": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8"
+    },
+    {
+      "id": "w-jordandrama-jo",
+      "name": "Jordan Drama",
+      "category": "ar_jo",
+      "logo": "logos/w/jordandrama-jo.png",
+      "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8"
+    },
+    {
+      "id": "w-jordancomedy-jo",
+      "name": "Jordan Comedy",
+      "category": "ar_jo",
+      "logo": "logos/w/jordancomedy-jo.png",
+      "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8"
+    },
+    {
+      "id": "w-jordantourism-jo",
+      "name": "Jordan Tourism",
+      "category": "ar_jo",
+      "logo": "logos/w/jordantourism-jo.png",
+      "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8"
+    },
+    {
+      "id": "w-jordankitchen-jo",
+      "name": "Jordan Kitchen",
+      "category": "ar_jo",
+      "logo": "logos/w/jordankitchen-jo.png",
+      "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8"
     }
   ],
   "promos": [
