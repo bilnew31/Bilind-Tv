@@ -13,7 +13,7 @@ TOKEN = os.environ.get("GH_TOKEN", "")
 BASE = "https://iptv-org.github.io/iptv/"
 LISTS = ["countries/iq", "countries/sa", "countries/ae", "countries/kw", "countries/qa", "countries/bh", "countries/om",
          "countries/eg", "countries/lb", "countries/tr", "countries/ir", "countries/sy", "languages/kur", "languages/ckb",
-         "languages/kmr", "languages/fas", "categories/news", "categories/sports", "categories/kids", "categories/religious", "categories/documentary", "countries/cn", "countries/pk"]
+         "languages/kmr", "languages/fas", "categories/news", "categories/sports", "categories/kids", "categories/religious", "categories/documentary", "countries/cn", "countries/pk", "countries/do", "countries/de"]
 KREPOS = ["HalowTV/Kurdish-Logo", "jamaladin24/page", "mzerem18-cpu/AshteTV", "kurdikebord/kurdikebord.github.io"]
 MANUAL = {"zagros24": "logos/zagros.png", "imkquran": "logos/imk.png"}
 

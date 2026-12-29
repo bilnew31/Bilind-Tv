@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 11,
+  "version": 12,
   "categories": [
     {
       "id": "news",
@@ -2849,6 +2849,34 @@
       "category": "documentary",
       "logo": "logos/w/aljazeeradocumentary-qa.png",
       "url": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8"
+    },
+    {
+      "id": "w-mostanad-ir",
+      "name": "Mostanad",
+      "category": "documentary",
+      "logo": "logos/w/mostanad-ir.png",
+      "url": "https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8"
+    },
+    {
+      "id": "w-rtdocumentary-ru",
+      "name": "RT Documentary",
+      "category": "documentary",
+      "logo": "logos/w/rtdocumentary-ru.png",
+      "url": "https://rt-rtd.rttv.com/live/rtdoc/playlist.m3u8"
+    },
+    {
+      "id": "w-dokusat-de",
+      "name": "Dokusat",
+      "category": "documentary",
+      "logo": "logos/w/dokusat-de.png",
+      "url": "https://muc3.iptv-playoutcenter.de/dokusat/dokusat1/playlist.m3u8"
+    },
+    {
+      "id": "w-ecovision-do",
+      "name": "Ecovision",
+      "category": "documentary",
+      "logo": "logos/w/ecovision-do.png",
+      "url": "https://streaming.grupomediosdelnorte.com:19360/ecovision/ecovision.m3u8"
     }
   ],
   "promos": [
