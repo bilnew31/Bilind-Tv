@@ -1,18 +1,33 @@
-import subprocess, os, json
+import subprocess, os, json, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
-L=[('CC_1917_06_17_TheImmigrant', 'https://archive.org/download/CC_1917_06_17_TheImmigrant/CC_1917_06_17_TheImmigrant_512kb.mp4', 1200.066733), ('CC_1917_10_22_TheAdventurer', 'https://archive.org/download/CC_1917_10_22_TheAdventurer/CC_1917_10_22_TheAdventurer_512kb.mp4', 1139.005672), ('CC_1917_04_16_TheCure', 'https://archive.org/download/CC_1917_04_16_TheCure/CC_1917_04_16_TheCure_512kb.mp4', 1147.814481), ('CC_1916_08_07_One_A_M', 'https://archive.org/download/CC_1916_08_07_One_A_M/CC_1916_08_07_One_A_M_512kb.mp4', 1008.84), ('CC_1916_11_13_BehindtheScreen', 'https://archive.org/download/CC_1916_11_13_BehindtheScreen/CC_1916_11_13_BehindtheScreen_512kb.mp4', 1193.960627), ('CC_1916_05_27_Police', 'https://archive.org/download/CC_1916_05_27_Police/CC_1916_05_27_Police_512kb.mp4', 879.68), ('TheKidAutoRaceinVenice', 'https://archive.org/download/TheKidAutoRaceinVenice/The_Kid_Auto_Race_In_Venice_512kb.mp4', 381.88), ('CC_1916_10_02_ThePawnshop', 'https://archive.org/download/CC_1916_10_02_ThePawnshop/CC_1916_10_02_ThePawnshop_512kb.mp4', 1221.52), ('CharlieChaplinsTheRink', 'https://archive.org/download/CharlieChaplinsTheRink/TheRink1916H264.mp4', 1480.852608), ('TheElectricHouse', 'https://archive.org/download/TheElectricHouse/The_Electric_House_512kb.mp4', 1232.72), ('Cops', 'https://archive.org/download/Cops/cops_512kb.mp4', 1084.8), ('TheGoat', 'https://archive.org/download/TheGoat/The_Goat_512kb.mp4', 1374.68), ('TheBoat', 'https://archive.org/download/TheBoat/The_Boat_512kb.mp4', 1607.941275), ('college', 'https://archive.org/download/college/College_512kb.mp4', 3881.548215), ('TheBalloonatic_697', 'https://archive.org/download/TheBalloonatic_697/balloonatic.mp4', 1317.778866), ('TheHauntedHouse1921', 'https://archive.org/download/TheHauntedHouse1921/TheHauntedHouse1921_512kb.mp4', 1237.906589), ('AfricaScreams', 'https://archive.org/download/AfricaScreams/Africa_Screams.mp4', 4735.197133), ('LifeWithFather', 'https://archive.org/download/LifeWithFather/LifeWithFather.mp4', 7056.96), ('2000_leagues_under_the_sea_ipod', 'https://archive.org/download/2000_leagues_under_the_sea_ipod/20000_Leagues_Under_the_Sea.mp4', 5922.28), ('iron_mask', 'https://archive.org/download/iron_mask/iron_mask.mp4', 4337.351995), ('The_Three_Musketeers', 'https://archive.org/download/The_Three_Musketeers/TheThreeMusketeers.mp4', 7672.928571), ('GulliversTravels720p_652', 'https://archive.org/download/GulliversTravels720p_652/GulliversTravels.mp4', 4582.956009), ('FelixTheCat-FelixSavesTheDay1922', 'https://archive.org/download/FelixTheCat-FelixSavesTheDay1922/FelixTheCat-1922-FelixSavesTheDay_512kb.mp4', 401.935269), ('superman_mechanical_monsters', 'https://archive.org/download/superman_mechanical_monsters/superman_mechanical_monsters.mp4', 609.90991), ('superman-terror-on-the-midway', 'https://archive.org/download/superman-terror-on-the-midway/terror_on_the_midway.mp4', 483.483483), ('superman_the_man_of_steele', 'https://archive.org/download/superman_the_man_of_steele/superman1.mp4', 613.580247), ('ElephantsDream_628', 'https://archive.org/download/ElephantsDream_628/ElephantsDream_720p_DivXPlus_512kb.mp4', 658.152), ('The_General_Buster_Keaton', 'https://archive.org/download/The_General_Buster_Keaton/The_General.mp4', 4723.853211), ('my_favorite_brunette', 'https://archive.org/download/my_favorite_brunette/my_favorite_brunette.mp4', 5212.473933), ('ThePlayhouse', 'https://archive.org/download/ThePlayhouse/The_Playhouse_512kb.mp4', 1208.174842), ('CaptainKidd_', 'https://archive.org/download/CaptainKidd_/CaptainKidd.mp4', 5320.920921), ('superman_bulleteers', 'https://archive.org/download/superman_bulleteers/bulleteers.mp4', 475.260417)]
-T=(0.12,0.2,0.37,0.52,0.63,0.74,0.85)
-O="reports/k3/alt"; os.makedirs(O,exist_ok=True)
-def t(a):
-    (i,u,d),n,k=a; f=f"{O}/{i}__{n}.jpg"
-    try: subprocess.run(["ffmpeg","-loglevel","error","-y","-ss",str(d*k),"-i",u,"-frames:v","1","-vf","thumbnail=30,scale=480:270:force_original_aspect_ratio=increase,crop=480:270:(iw-480)/2:(ih-270)/3","-q:v","5",f],timeout=100,capture_output=True)
-    except Exception: pass
-with ThreadPoolExecutor(10) as ex: list(ex.map(t,[(x,n,k) for x in L for n,k in enumerate(T)]))
-im=Image.new("RGB",(7*190,120*len(L))); d=ImageDraw.Draw(im)
-for r,(i,u,_) in enumerate(L):
-    for n in range(7):
-        f=f"{O}/{i}__{n}.jpg"
-        if os.path.exists(f): im.paste(Image.open(f).resize((188,106)),(n*190,r*120))
-    d.text((3,r*120+107),f"{r}: {i}",fill="yellow")
-im.save("reports/k3/probe.jpg",quality=80); json.dump([],open("reports/probe.json","w"))
+UA="Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+I=json.load(open("scripts/probe_input.json")); O="reports/k3/f2"; os.makedirs(O,exist_ok=True)
+def ch(a):
+    i,(n,u)=a; f=f"/tmp/c{i}.jpg"; err=""
+    for k in range(2):
+        try: err=subprocess.run(["ffmpeg","-loglevel","error","-y","-user_agent",UA,"-i",u,"-frames:v","1","-vf","scale=240:135",f],timeout=50,capture_output=True,text=True).stderr[-120:]
+        except subprocess.TimeoutExpired: err="timeout"
+        if os.path.exists(f): break
+        time.sleep(3)
+    return {"name":n,"url":u,"frame":os.path.exists(f),"err":err}
+T=(0.15,0.35,0.5,0.7)
+def fl(a):
+    n,(i,u)=a; r={"id":i,"url":u,"n":n,"ok":False}
+    try:
+        p=json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_name,width,height","-of","json",u],capture_output=True,text=True,timeout=90).stdout)
+        r["dur"]=float(p["format"]["duration"]); r["size"]=int(p["format"].get("size",0)); r["streams"]=[(s.get("codec_name"),s.get("height")) for s in p["streams"]]
+        for k,t in enumerate(T):
+            f=f"{O}/{n}_{k}.jpg"
+            try: subprocess.run(["ffmpeg","-loglevel","error","-y","-ss",str(r["dur"]*t),"-i",u,"-frames:v","1","-vf","thumbnail=30,scale=480:270:force_original_aspect_ratio=increase,crop=480:270:(iw-480)/2:(ih-270)/3","-q:v","5",f],timeout=90,capture_output=True)
+            except subprocess.TimeoutExpired: pass
+            r["ok"]=r["ok"] or os.path.exists(f)
+    except Exception as e: r["err"]=str(e)[:120]
+    return r
+with ThreadPoolExecutor(6) as ex: C=list(ex.map(ch,enumerate(I["L"])))
+with ThreadPoolExecutor(12) as ex: R=list(ex.map(fl,enumerate(I["F"])))
+json.dump({"C":C,"F":R},open("reports/probe.json","w"),indent=1)
+G=[(i,o) for i,o in enumerate(C) if o["frame"]]
+im=Image.new("RGB",(7*240,155*max(1,(len(G)+6)//7))); d=ImageDraw.Draw(im)
+for p,(i,o) in enumerate(G): im.paste(Image.open(f"/tmp/c{i}.jpg"),(p%7*240,p//7*155)); d.text((p%7*240+4,p//7*155+138),o["name"],fill="yellow")
+im.save("reports/k3/probe.jpg",quality=85)
