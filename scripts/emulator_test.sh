@@ -15,6 +15,9 @@ if [ "$1" = phone ]; then
   # موبایل: دوگمەیا «فیلم» د شریتێ خوارێ دا (سێیەم ژ لایێ ڕاستێ)
   W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); X=${W%x*}; Y=${W#*x}
   t(){ python3 scripts/tap_text.py "$1" >> $O/taps.txt; }
+  adb shell input swipe $((X/2)) $((Y*7/10)) $((X/2)) $((Y*3/10)) 400; sleep 2; shot 01b_down
+  adb shell input swipe $((X/2)) $((Y*7/10)) $((X/2)) $((Y*2/10)) 400; sleep 2; shot 01c_down
+  t "پۆلێن"; sleep 2; t "سەرەکی"; sleep 5; shot 01d_home_again
   t "فیلم"; sleep 4; shot 02_films
   t "کەرگویشکێ مەزن"; sleep 25; shot 04_play
   adb shell input tap $((Y/2)) $((X/2)); sleep 1; shot 05_controls

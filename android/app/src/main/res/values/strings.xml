@@ -24,6 +24,7 @@
     <string name="tab_films">فیلم</string>
     <string name="films_empty">فیلم نەهاتنە بارکرن. ئینتەرنێتێ بپشکنە و ئەپی دیسا ڤەکە.</string>
     <string name="film_error">ئەڤ فیلمە نوکە کار ناکەت.\nOK بکە دا دیسا تاقی بکەی، یان فیلمەکێ دی هەلبژێرە.</string>
+    <string name="tab_quran_short">قورئان</string>
     <string name="tab_kids">زارۆک</string>
     <string name="tab_search">گەڕیان</string>
     <string name="tab_fav">دلخواز</string>
