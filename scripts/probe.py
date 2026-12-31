@@ -1,33 +1,18 @@
-import subprocess, os, json, time, urllib.request
-from concurrent.futures import ThreadPoolExecutor
-from PIL import Image, ImageDraw
-UA="Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-I=json.load(open("scripts/probe_input.json")); O="reports/k3/f2"; os.makedirs(O,exist_ok=True)
-def ch(a):
-    i,(n,u)=a; f=f"/tmp/c{i}.jpg"; err=""
-    for k in range(2):
-        try: err=subprocess.run(["ffmpeg","-loglevel","error","-y","-user_agent",UA,"-i",u,"-frames:v","1","-vf","scale=240:135",f],timeout=50,capture_output=True,text=True).stderr[-120:]
-        except subprocess.TimeoutExpired: err="timeout"
-        if os.path.exists(f): break
-        time.sleep(3)
-    return {"name":n,"url":u,"frame":os.path.exists(f),"err":err}
-T=(0.15,0.35,0.5,0.7)
-def fl(a):
-    n,(i,u)=a; r={"id":i,"url":u,"n":n,"ok":False}
-    try:
-        p=json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_name,width,height","-of","json",u],capture_output=True,text=True,timeout=90).stdout)
-        r["dur"]=float(p["format"]["duration"]); r["size"]=int(p["format"].get("size",0)); r["streams"]=[(s.get("codec_name"),s.get("height")) for s in p["streams"]]
-        for k,t in enumerate(T):
-            f=f"{O}/{n}_{k}.jpg"
-            try: subprocess.run(["ffmpeg","-loglevel","error","-y","-ss",str(r["dur"]*t),"-i",u,"-frames:v","1","-vf","thumbnail=30,scale=480:270:force_original_aspect_ratio=increase,crop=480:270:(iw-480)/2:(ih-270)/3","-q:v","5",f],timeout=90,capture_output=True)
-            except subprocess.TimeoutExpired: pass
-            r["ok"]=r["ok"] or os.path.exists(f)
-    except Exception as e: r["err"]=str(e)[:120]
-    return r
-with ThreadPoolExecutor(6) as ex: C=list(ex.map(ch,enumerate(I["L"])))
-with ThreadPoolExecutor(12) as ex: R=list(ex.map(fl,enumerate(I["F"])))
-json.dump({"C":C,"F":R},open("reports/probe.json","w"),indent=1)
-G=[(i,o) for i,o in enumerate(C) if o["frame"]]
-im=Image.new("RGB",(7*240,155*max(1,(len(G)+6)//7))); d=ImageDraw.Draw(im)
-for p,(i,o) in enumerate(G): im.paste(Image.open(f"/tmp/c{i}.jpg"),(p%7*240,p//7*155)); d.text((p%7*240+4,p//7*155+138),o["name"],fill="yellow")
-im.save("reports/k3/probe.jpg",quality=85)
+import json, urllib.request, urllib.parse, os
+def g(u):
+    try: return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"BilindTV/1.0 (bilindtv@gmail.com)"}),timeout=60).read())
+    except Exception as e: return {"error":str(e)}
+out={}
+Q={"blender":'mediatype:movies AND (title:(blender open movie) OR creator:(blender foundation) OR creator:(blender studio) OR creator:(blender institute) OR title:(caminandes) OR title:("agent 327") OR title:("coffee run") OR title:("glass half") OR title:(charge blender) OR title:("cosmos laundromat") OR title:("big buck bunny") OR title:("dweebs") OR title:("project gold"))',
+"anim":'mediatype:movies AND licenseurl:(*licenses\\/by\\/* OR *licenses\\/by-sa\\/* OR *publicdomain\\/zero*) AND (subject:(animation OR "animated short" OR "short film" OR cgi OR 3d OR cartoon)) AND date:[2005-01-01 TO 2026-12-31]',
+"feature":'mediatype:movies AND licenseurl:(*licenses\\/by\\/* OR *licenses\\/by-sa\\/*) AND (subject:("feature film" OR "full movie" OR movie OR film)) AND date:[2005-01-01 TO 2026-12-31]',
+"nature":'mediatype:movies AND licenseurl:(*licenses\\/by\\/* OR *licenses\\/by-sa\\/*) AND (subject:(nature OR wildlife OR documentary)) AND date:[2008-01-01 TO 2026-12-31]',
+"nasa":'mediatype:movies AND (creator:(nasa) OR collection:(nasa)) AND (title:(documentary OR film OR "4k" OR earth OR apollo OR hubble OR mars OR webb)) AND date:[2008-01-01 TO 2026-12-31]'}
+for k,q in Q.items():
+    p=urllib.parse.urlencode({"q":q,"rows":130,"output":"json","sort[]":"downloads desc"})+"".join("&fl[]="+f for f in("identifier","title","year","licenseurl","downloads","runtime","creator","language"))
+    out[k]=g("https://archive.org/advancedsearch.php?"+p).get("response",{}).get("docs",[])
+for c in ("Blender Foundation films","Blender open movies","Videos of animated short films","CC-BY animated films","Animated films of the 2010s","Animated films of the 2020s","Creative Commons films","Short films of the 2010s","Short films of the 2020s","Films licensed under Creative Commons","Caminandes","Animated short films from Wikimedia Commons"):
+    r=g("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","list":"categorymembers","cmtitle":"Category:"+c,"cmtype":"file|subcat","cmlimit":200}))
+    out["wm:"+c]=[m["title"] for m in r.get("query",{}).get("categorymembers",[])]
+os.makedirs("reports/k3",exist_ok=True); json.dump(out,open("reports/probe.json","w"),ensure_ascii=False,indent=0)
+from PIL import Image; Image.new("RGB",(10,10)).save("reports/k3/probe.jpg")
