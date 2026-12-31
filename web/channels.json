@@ -549,21 +549,21 @@
       "id": "kordestanirib",
       "name": "Kordestan TV – کوردستان (سنە)",
       "category": "general",
-      "logo": "",
+      "logo": "logos/kordestanirib.png",
       "url": "https://ncdn.telewebion.ir/kordestan/live/playlist.m3u8"
     },
     {
       "id": "mahabadirib",
       "name": "Mahabad TV – مەهاباد",
       "category": "general",
-      "logo": "",
+      "logo": "logos/mahabadirib.png",
       "url": "https://ncdn.telewebion.ir/mahabad/live/playlist.m3u8"
     },
     {
       "id": "westazerbaijantvirib",
       "name": "West Azerbaijan TV – ورمێ",
       "category": "general",
-      "logo": "",
+      "logo": "logos/westazerbaijantvirib.png",
       "url": "https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8"
     },
     {
@@ -3013,315 +3013,315 @@
       "id": "w-realmadridtvenglish-es",
       "name": "Real Madrid TV English",
       "category": "sport",
-      "logo": "",
+      "logo": "logos/w/realmadridtvenglish-es.png",
       "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8"
     },
     {
       "id": "w-fbtv-tr",
       "name": "FB TV",
       "category": "sport",
-      "logo": "",
+      "logo": "logos/w/fbtv-tr.png",
       "url": "https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8"
     },
     {
       "id": "w-varzeshtv-ir",
       "name": "Varzesh TV",
       "category": "sport",
-      "logo": "",
+      "logo": "logos/w/t-varzeshtv-ir.png",
       "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8"
     },
     {
       "id": "w-redbulltv-at",
       "name": "Red Bull TV",
       "category": "sport",
-      "logo": "",
+      "logo": "logos/w/redbulltv-at.png",
       "url": "https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8"
     },
     {
       "id": "w-laziostylechannel-it",
       "name": "Lazio Style Channel",
       "category": "sport",
-      "logo": "",
+      "logo": "logos/w/laziostylechannel-it.png",
       "url": "https://distribution.sportitalialive.it/origin/laziostyle_abr/playlist.m3u8"
     },
     {
       "id": "w-iribuhd-ir",
       "name": "IRIB UHD",
       "category": "documentary",
-      "logo": "",
+      "logo": "logos/w/iribuhd-ir.png",
       "url": "https://ncdn.telewebion.ir/faratar/live/playlist.m3u8"
     },
     {
       "id": "w-peertvsouthtyrol-it",
       "name": "Peer TV South Tyrol",
       "category": "documentary",
-      "logo": "",
+      "logo": "logos/w/peertvsouthtyrol-it.png",
       "url": "https://iptv.peer.biz/live/peertv-en.m3u8"
     },
     {
       "id": "w-livingasiachannel-ph",
       "name": "Living Asia Channel",
       "category": "documentary",
-      "logo": "",
+      "logo": "logos/w/livingasiachannel-ph.png",
       "url": "https://cdn.vegasplus.us/vegas/lac/playlist.m3u8"
     },
     {
       "id": "w-akctvpuppies-us",
       "name": "AKC TV Puppies",
       "category": "documentary",
-      "logo": "",
+      "logo": "logos/w/akctvpuppies-us.png",
       "url": "https://install.akctvcontrol.com/speed/broadcast/140/desktop-playlist.m3u8"
     },
     {
       "id": "w-shifttv-xx",
       "name": "Shift TV",
       "category": "documentary",
-      "logo": "",
+      "logo": "logos/w/shifttv-xx.png",
       "url": "https://hls.shift.tv/live/shifttv/playlist.m3u8"
     },
     {
       "id": "w-france24arabic-fr",
       "name": "France 24 Arabic",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/t-france24arabic-fr.png",
       "url": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8"
     },
     {
       "id": "w-france24english-fr",
       "name": "France 24 English",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/t-france24english-fr.png",
       "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8"
     },
     {
       "id": "w-france24french-fr",
       "name": "France 24 French",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/t-france24french-fr.png",
       "url": "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8"
     },
     {
       "id": "w-aljazeera2-qa",
       "name": "Al Jazeera 2",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/aljazeera2-qa.png",
       "url": "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8"
     },
     {
       "id": "w-aljazeeramubasher24-qa",
       "name": "Al Jazeera Mubasher 24",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/aljazeeramubasher24-qa.png",
       "url": "https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8"
     },
     {
       "id": "w-alarabiyabusiness-ae",
       "name": "Al Arabiya Business",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/alarabiyabusiness-ae.png",
       "url": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8"
     },
     {
       "id": "w-al24news-dz",
       "name": "AL24 News",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/al24news-dz.png",
       "url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8"
     },
     {
       "id": "w-medi1tvarabic-ma",
       "name": "Medi1TV Arabic",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/medi1tvarabic-ma.png",
       "url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist_dvr.m3u8"
     },
     {
       "id": "w-africanewsenglish-fr",
       "name": "Africanews English",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/africanewsenglish-fr.png",
       "url": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8"
     },
     {
       "id": "w-arirangworld-kr",
       "name": "Arirang World",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/arirangworld-kr.png",
       "url": "http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"
     },
     {
       "id": "w-unwebtv-us",
       "name": "UN Web TV",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/unwebtv-us.png",
       "url": "https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8"
     },
     {
       "id": "w-bakutv-az",
       "name": "Baku TV",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/bakutv-az.png",
       "url": "https://rtmp.baku.tv/hls/bakutv.m3u8"
     },
     {
       "id": "w-apatv-az",
       "name": "APA TV",
       "category": "world",
-      "logo": "",
+      "logo": "logos/w/apatv-az.png",
       "url": "http://stream.apa.tv/apastream/index.m3u8"
     },
     {
       "id": "w-syriatv-sy",
       "name": "Syria TV",
       "category": "ar_sy",
-      "logo": "",
+      "logo": "logos/w/syriatv-sy.png",
       "url": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
     },
     {
       "id": "w-alsouriyatv-sy",
       "name": "Al Souriya TV",
       "category": "ar_sy",
-      "logo": "",
+      "logo": "logos/w/alsouriyatv-sy.png",
       "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8"
     },
     {
       "id": "w-halabtoday-sy",
       "name": "Halab Today",
       "category": "ar_sy",
-      "logo": "",
+      "logo": "logos/w/t-halabtoday-sy.png",
       "url": "https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8"
     },
     {
       "id": "w-ammantv-jo",
       "name": "Amman TV",
       "category": "ar_jo",
-      "logo": "",
+      "logo": "logos/w/ammantv-jo.png",
       "url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8"
     },
     {
       "id": "w-jordansongs-jo",
       "name": "Jordan Songs",
       "category": "ar_jo",
-      "logo": "",
+      "logo": "logos/w/jordansongs-jo.png",
       "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8"
     },
     {
       "id": "w-palestinetv-ps",
       "name": "Palestine TV",
       "category": "ar_other",
-      "logo": "",
+      "logo": "logos/w/palestinetv-ps.png",
       "url": "https://cdn-globecast.akamaized.net/live/eds/palestinian_satellite_channel/hls_roku/palestinian_satellite_channel.m3u8"
     },
     {
       "id": "w-sudantv-sd",
       "name": "Sudan TV",
       "category": "ar_other",
-      "logo": "",
+      "logo": "logos/w/sudantv-sd.png",
       "url": "https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8"
     },
     {
       "id": "w-libyaalwataniya-ly",
       "name": "Libya Al Wataniya",
       "category": "ar_other",
-      "logo": "",
+      "logo": "logos/w/libyaalwataniya-ly.png",
       "url": "https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8"
     },
     {
       "id": "w-alhiwartv-uk",
       "name": "Al Hiwar TV",
       "category": "ar_other",
-      "logo": "",
+      "logo": "logos/w/alhiwartv-uk.png",
       "url": "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8"
     },
     {
       "id": "w-ifilmarabic-ir",
       "name": "iFilm Arabic",
       "category": "ar_other",
-      "logo": "",
+      "logo": "logos/w/t-ifilmarabic-ir.png",
       "url": "https://live.presstv.co.uk/hls/ifilmar.m3u8"
     },
     {
       "id": "w-iqraaarabic-sa",
       "name": "Iqraa Arabic",
       "category": "ar_gulf",
-      "logo": "",
+      "logo": "logos/w/iqraaarabic-sa.png",
       "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8"
     },
     {
       "id": "w-hudatv-eg",
       "name": "Huda TV",
       "category": "religion",
-      "logo": "",
+      "logo": "logos/w/hudatv-eg.png",
       "url": "https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8"
     },
     {
       "id": "w-ifilmenglish-ir",
       "name": "iFilm English",
       "category": "fa",
-      "logo": "",
+      "logo": "logos/w/t-ifilmenglish-ir.png",
       "url": "https://live.presstv.co.uk/hls/ifilmen.m3u8"
     },
     {
       "id": "w-irib1-ir",
       "name": "IRIB 1",
       "category": "fa",
-      "logo": "",
+      "logo": "logos/w/t-irib1-ir.png",
       "url": "https://ncdn.telewebion.ir/tv1/live/playlist.m3u8"
     },
     {
       "id": "w-nasim-ir",
       "name": "Nasim",
       "category": "fa",
-      "logo": "",
+      "logo": "logos/w/t-nasim-ir.png",
       "url": "https://ncdn.telewebion.ir/nasim/live/playlist.m3u8"
     },
     {
       "id": "w-ekoltv-tr",
       "name": "Ekol TV",
       "category": "tr",
-      "logo": "",
+      "logo": "logos/w/t-ekoltv-tr.png",
       "url": "https://ekoltv-live.ercdn.net/ekoltv/ekoltv.m3u8"
     },
     {
       "id": "w-iribomid-ir",
       "name": "IRIB Omid",
       "category": "kids",
-      "logo": "",
+      "logo": "logos/w/t-iribomid-ir.png",
       "url": "https://ncdn.telewebion.ir/omid/live/playlist.m3u8"
     },
     {
       "id": "w-palestineedu-ps",
       "name": "Palestine Edu",
       "category": "kids",
-      "logo": "",
+      "logo": "logos/w/palestineedu-ps.png",
       "url": "https://pbc.furrera.ps/PalestineEDU/index.m3u8"
     },
     {
       "id": "w-showtv-tr",
       "name": "Show TV",
       "category": "tr",
-      "logo": "",
+      "logo": "logos/w/showtv-tr.png",
       "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
     },
     {
       "id": "w-semerkandtv-tr",
       "name": "Semerkand TV",
       "category": "tr",
-      "logo": "",
+      "logo": "logos/w/semerkandtv-tr.png",
       "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8"
     },
     {
       "id": "w-kentturk-tr",
       "name": "Kent Turk",
       "category": "tr",
-      "logo": "",
+      "logo": "logos/w/kentturk-tr.png",
       "url": "https://live.artidijitalmedya.com/artidijital_kentturktv/kentturktv/playlist.m3u8"
     },
     {
       "id": "w-classicartsshowcase-us",
       "name": "Classic Arts Showcase",
       "category": "art",
-      "logo": "",
+      "logo": "logos/w/classicartsshowcase-us.png",
       "url": "https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8"
     }
   ],
