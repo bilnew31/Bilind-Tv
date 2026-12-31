@@ -1,17 +1,5 @@
 [
  {
-  "name": "Zarok TV Sorani",
-  "url": "https://zindisorani.zaroktv.com.tr/hls/stream.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Afarin Baxcha",
-  "url": "https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
   "name": "Kordestan (IRIB)",
   "url": "https://ncdn.telewebion.ir/kordestan/live/playlist.m3u8",
   "frame": true,
@@ -24,20 +12,44 @@
   "err": ""
  },
  {
+  "name": "Real Madrid TV English",
+  "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "FB TV",
+  "url": "https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Varzesh TV",
+  "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "IRIB UHD",
+  "url": "https://ncdn.telewebion.ir/faratar/live/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
   "name": "France 24 Arabic",
-  "url": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_500.m3u8",
+  "url": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8",
   "frame": true,
   "err": ""
  },
  {
   "name": "France 24 English",
-  "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+  "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8",
   "frame": true,
   "err": ""
  },
  {
   "name": "France 24 French",
-  "url": "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_500.m3u8",
+  "url": "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8",
   "frame": true,
   "err": ""
  },
@@ -54,20 +66,38 @@
   "err": ""
  },
  {
-  "name": "Al Jazeera Arabic",
-  "url": "https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
   "name": "Al Arabiya Business",
   "url": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Al Hadath",
-  "url": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+  "name": "AL24 News",
+  "url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Medi1TV Arabic",
+  "url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist_dvr.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Africanews English",
+  "url": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "Arirang World",
+  "url": "http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8",
+  "frame": true,
+  "err": ""
+ },
+ {
+  "name": "UN Web TV",
+  "url": "https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8",
   "frame": true,
   "err": ""
  },
@@ -90,32 +120,14 @@
   "err": ""
  },
  {
-  "name": "Medi1TV Arabic",
-  "url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist_dvr.m3u8",
+  "name": "Amman TV",
+  "url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8",
   "frame": true,
-  "err": ""
+  "err": "[NULL @ 0x55f874075180] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55f873db9700] non-existing SPS 0 referenced in buffering period\n"
  },
  {
-  "name": "AL24 News",
-  "url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "2M Monde",
-  "url": "https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8",
-  "frame": false,
-  "err": "obecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "Libya Al Wataniya",
-  "url": "https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Sudan TV",
-  "url": "https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8",
+  "name": "Jordan Songs",
+  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
   "frame": true,
   "err": ""
  },
@@ -126,182 +138,14 @@
   "err": ""
  },
  {
-  "name": "Libya Al Wasat",
-  "url": "https://alwasattv.hibridcdn.net/alwasattv/alwasat_abr/playlist.m3u8",
-  "frame": false,
-  "err": "timeout"
- },
- {
-  "name": "Libya Al Ahrar",
-  "url": "https://stream-hls.castr.net/64490fcefe045f1b63012886/live_22d9a1f0c69c11ee9441219c2cc6d61f/index.fmp4.m3u8",
-  "frame": false,
-  "err": "//stream-hls.castr.net/64490fcefe045f1b63012886/live_22d9a1f0c69c11ee9441219c2cc6d61f/index.fmp4.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "Tele Liban",
-  "url": "https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8",
-  "frame": false,
-  "err": "ps://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8.\nError opening input files: Server returned 401 Unauthorized (authorization failed)\n"
- },
- {
-  "name": "Amman TV",
-  "url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8",
-  "frame": true,
-  "err": "[NULL @ 0x55724eadb240] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55724e81f7c0] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "Africanews English",
-  "url": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8",
+  "name": "Sudan TV",
+  "url": "https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Arirang World",
-  "url": "http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Arirang Korea",
-  "url": "https://amdlive-ch04-ctnd-com.akamaized.net/arirang_4ch/smil:arirang_4ch.smil/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "NHK World",
-  "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "TaiwanPlus",
-  "url": "https://fastly.live.brightcove.com/6385235869112/ap-northeast-1/6282251407001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiaWU4OWZvLmVncmVzcy5pdjNqZDgiLCJhY2NvdW50X2lkIjoiNjI4MjI1MTQwNzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MjgyMjUxNDA3MDAxIl0sImp0aSI6IjYzODUyMzU4NjkxMTIifQ.4c-V1Ks3nBx9nRljtn5-jCNP_nLuWBbk-pw9BFWZfMQ/playlist-hls.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Baku TV",
-  "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "AnewZ",
-  "url": "https://edge-rs-01.maksnet.tv/cubesanewz-secure/smil:cubesanewz-secure.smil/playlist.m3u8",
-  "frame": false,
-  "err": "s://edge-rs-01.maksnet.tv/cubesanewz-secure/smil:cubesanewz-secure.smil/playlist.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "APA TV",
-  "url": "http://stream.apa.tv/apastream/index.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Spacetoon Arabic",
-  "url": "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Spacetoon Turkey",
-  "url": "https://live-tr-next.spacetoongo.com/ST_TR_NEXT/hls/h7qefeiwfbjn1.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Pooya & Nahal",
-  "url": "https://ncdn.telewebion.ir/pooya/live/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Red Bull TV",
-  "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
-  "frame": false,
-  "err": "[out#0/image2 @ 0x55ed6bc17500] Output file does not contain any stream\nError opening output file /tmp/p36.jpg.\nError opening output files: Invalid argument\n"
- },
- {
-  "name": "TRT Spor",
-  "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
-  "frame": false,
-  "err": "ess denied)\nError opening input file https://tv-trtspor1.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "TRT Spor Yildiz",
-  "url": "https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor",
-  "frame": false,
-  "err": "timeout"
- },
- {
-  "name": "Varzesh TV",
-  "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Real Madrid TV English",
-  "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "TJK TV",
-  "url": "https://tjktv-live.tjk.org/tjktv.m3u8",
-  "frame": false,
-  "err": "g input: Server returned 404 Not Found\nError opening input file https://tjktv-live.tjk.org/tjktv.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "FB TV",
-  "url": "https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "TRT 2",
-  "url": "https://tv-trt2.medya.trt.com.tr/master.m3u8",
-  "frame": false,
-  "err": "(access denied)\nError opening input file https://tv-trt2.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
- },
- {
-  "name": "Tele 1",
-  "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
-  "frame": false,
-  "err": " Server returned 404 Not Found\nError opening input file https://tele1-live.ercdn.net/tele1/tele1.m3u8.\nError opening input files: Server returned 404 Not Found\n"
- },
- {
-  "name": "Ekol TV",
-  "url": "https://ekoltv-live.ercdn.net/ekoltv/ekoltv.m3u8",
-  "frame": true,
-  "err": "ring period\n[h264 @ 0x564c326b5e80] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x564c32c86cc0] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "iFilm Arabic",
-  "url": "https://live.presstv.co.uk/hls/ifilmar.m3u8",
-  "frame": true,
-  "err": "ring period\n[h264 @ 0x55be2635ba40] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55be26ef82c0] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "iFilm English",
-  "url": "https://live.presstv.co.uk/hls/ifilmen.m3u8",
-  "frame": true,
-  "err": "ring period\n[NULL @ 0x555a140ec400] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x555a143c7180] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "IRIB 1",
-  "url": "https://ncdn.telewebion.ir/tv1/live/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Nasim",
-  "url": "https://ncdn.telewebion.ir/nasim/live/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "IRIB UHD",
-  "url": "https://ncdn.telewebion.ir/faratar/live/playlist.m3u8",
+  "name": "Libya Al Wataniya",
+  "url": "https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8",
   "frame": true,
   "err": ""
  },
@@ -318,32 +162,44 @@
   "err": ""
  },
  {
-  "name": "Jordan Songs",
-  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
+  "name": "iFilm Arabic",
+  "url": "https://live.presstv.co.uk/hls/ifilmar.m3u8",
+  "frame": true,
+  "err": "ring period\n[h264 @ 0x5581f2260bc0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x5581f2dfd2c0] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "iFilm English",
+  "url": "https://live.presstv.co.uk/hls/ifilmen.m3u8",
+  "frame": true,
+  "err": "ring period\n[NULL @ 0x565562c58400] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x565562f33180] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "Ekol TV",
+  "url": "https://ekoltv-live.ercdn.net/ekoltv/ekoltv.m3u8",
+  "frame": true,
+  "err": "ring period\n[h264 @ 0x559e611b2e80] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x559e61783cc0] non-existing SPS 0 referenced in buffering period\n"
+ },
+ {
+  "name": "IRIB 1",
+  "url": "https://ncdn.telewebion.ir/tv1/live/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "ARD alpha",
-  "url": "https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8",
+  "name": "Nasim",
+  "url": "https://ncdn.telewebion.ir/nasim/live/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Tagesschau 24",
-  "url": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
+  "name": "Baku TV",
+  "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "UN Web TV",
-  "url": "https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Euronews German",
-  "url": "https://575b7833.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0RldXRzY2hfSExT/playlist.m3u8",
+  "name": "APA TV",
+  "url": "http://stream.apa.tv/apastream/index.m3u8",
   "frame": true,
   "err": ""
  }
