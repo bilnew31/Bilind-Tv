@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 14,
+  "version": 15,
   "categories": [
     {
       "id": "news",
@@ -3323,6 +3323,139 @@
       "category": "art",
       "logo": "logos/w/classicartsshowcase-us.png",
       "url": "https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8"
+    },
+    {
+      "id": "w-bbcnewsarabic-uk",
+      "name": "BBC News Arabic",
+      "category": "world",
+      "logo": "logos/w/t-bbcnewsarabic-uk.png",
+      "url": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8"
+    },
+    {
+      "id": "w-rtarabic-ru",
+      "name": "RT Arabic",
+      "category": "world",
+      "logo": "logos/w/rtarabic-ru.png",
+      "url": "https://rt-arb.rttv.com/live/rtarab/playlist.m3u8"
+    },
+    {
+      "id": "w-aljazeeramubasher2-qa",
+      "name": "Al Jazeera Mubasher 2",
+      "category": "world",
+      "logo": "logos/w/aljazeeramubasher2-qa.png",
+      "url": "https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8"
+    },
+    {
+      "id": "w-palestinemubasher-ps",
+      "name": "Palestine Mubasher",
+      "category": "world",
+      "logo": "logos/w/palestinemubasher-ps.png",
+      "url": "https://pbc.furrera.ps/palestinelivehd/index.m3u8"
+    },
+    {
+      "id": "w-afghanistaninternational-af",
+      "name": "Afghanistan International",
+      "category": "world",
+      "logo": "logos/w/afghanistaninternational-af.png",
+      "url": "https://hls.afintl.com/hls/stream.m3u8"
+    },
+    {
+      "id": "w-yementoday-ye",
+      "name": "Yemen Today",
+      "category": "ar_other",
+      "logo": "logos/w/yementoday-ye.png",
+      "url": "https://video.yementdy.tv/hls/yementoday.m3u8"
+    },
+    {
+      "id": "w-elwatania1-tn",
+      "name": "El Watania 1",
+      "category": "ar_other",
+      "logo": "logos/w/elwatania1-tn.png",
+      "url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/playlist.m3u8?DVR"
+    },
+    {
+      "id": "w-elwatania2-tn",
+      "name": "El Watania 2",
+      "category": "ar_other",
+      "logo": "logos/w/elwatania2-tn.png",
+      "url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/playlist.m3u8?DVR"
+    },
+    {
+      "id": "w-chadatv-ma",
+      "name": "Chada TV",
+      "category": "ar_other",
+      "logo": "logos/w/chadatv-ma.png",
+      "url": "https://edge19.vedge.infomaniak.com/livecast/ik:chadatv/playlist.m3u8"
+    },
+    {
+      "id": "w-halatv-ps",
+      "name": "Hala TV",
+      "category": "ar_other",
+      "logo": "logos/w/halatv-ps.png",
+      "url": "https://stream.panet.com/edge/halaTV/playlist.m3u8"
+    },
+    {
+      "id": "w-falastinitv-ps",
+      "name": "Falastini TV",
+      "category": "ar_other",
+      "logo": "logos/w/falastinitv-ps.png",
+      "url": "https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8"
+    },
+    {
+      "id": "w-althaniasyria-sy",
+      "name": "Althania Syria",
+      "category": "ar_sy",
+      "logo": "logos/w/althaniasyria-sy.png",
+      "url": "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8"
+    },
+    {
+      "id": "w-jordanarchive-jo",
+      "name": "Jordan Archive",
+      "category": "ar_jo",
+      "logo": "logos/w/jordanarchive-jo.png",
+      "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Archive/playlist.m3u8"
+    },
+    {
+      "id": "w-holyquranradio-sa",
+      "name": "Holy Quran Radio",
+      "category": "ar_gulf",
+      "logo": "logos/w/holyquranradio-sa.png",
+      "url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8"
+    },
+    {
+      "id": "w-sharjahquranradio-ae",
+      "name": "Sharjah Quran Radio",
+      "category": "ar_gulf",
+      "logo": "logos/w/sharjahquranradio-ae.png",
+      "url": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8"
+    },
+    {
+      "id": "w-brt1-cy",
+      "name": "BRT 1",
+      "category": "tr",
+      "logo": "logos/w/brt1-cy.png",
+      "url": "https://edge.kuzeykibrissmart.tv/brt1hd/bant1/chunks.m3u8"
+    },
+    {
+      "id": "w-kanalfirat-tr",
+      "name": "Kanal Firat",
+      "category": "tr",
+      "logo": "logos/w/kanalfirat-tr.png",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanalfirat/kanalfirat/playlist.m3u8"
+    },
+    {
+      "id": "w-meltemtv-tr",
+      "name": "Meltem TV",
+      "category": "tr",
+      "logo": "logos/w/meltemtv-tr.png",
+      "url": "https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8"
+    },
+    {
+      "id": "w-closeupchina-cn",
+      "name": "Close-Up China",
+      "category": "documentary",
+      "logo": "logos/w/closeupchina-cn.png",
+      "url": "https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8"
     }
   ],
   "promos": [

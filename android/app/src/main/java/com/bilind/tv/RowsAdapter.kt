@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 
-enum class CardKind { WIDE, ROUND, RECENT }
+enum class CardKind { WIDE, ROUND, RECENT, FILM }
 
 /** ڕیزەک ل شاشەیا سەرەکی */
 data class Row(val title: String, val channels: List<Channel>, val kind: CardKind = CardKind.WIDE)
@@ -130,10 +130,15 @@ class CardAdapter(
         val num: TextView? = v.findViewById(R.id.num)
         val star: View? = v.findViewById(R.id.star)
         val bar: View? = v.findViewById(R.id.bar)
+        val info: TextView? = v.findViewById(R.id.info)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val v = LayoutInflater.from(parent.context).inflate(if (kind == CardKind.ROUND) R.layout.item_round else R.layout.item_card, parent, false)
+        val v = LayoutInflater.from(parent.context).inflate(when (kind) {
+            CardKind.ROUND -> R.layout.item_round
+            CardKind.FILM -> R.layout.item_film
+            else -> R.layout.item_card
+        }, parent, false)
         v.layoutDirection = View.LAYOUT_DIRECTION_RTL   // ناڤەڕۆکا کارتێ وەک خۆ ب کوردی
         val d = parent.resources.displayMetrics.density
         if (kind == CardKind.ROUND && Ads.isTv(parent.context)) {
@@ -168,6 +173,7 @@ class CardAdapter(
         val ch = items[position]
         bindLogo(h.logo, h.letter, ch)
         h.name.text = if (kind == CardKind.ROUND) ch.name.substringBefore(" – ") else ch.name
+        h.info?.text = ch.info
         h.num?.text = cb.numberOf(ch).toString()
         h.num?.visibility = if (cb.showNumbers()) View.VISIBLE else View.GONE
         h.star?.visibility = if (cb.isFav(ch)) View.VISIBLE else View.GONE

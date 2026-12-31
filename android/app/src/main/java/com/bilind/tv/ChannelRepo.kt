@@ -17,7 +17,9 @@ data class Channel(
     val url: String,
     val test: Boolean,
     val referer: String = "",
-    val userAgent: String = ""
+    val userAgent: String = "",
+    val info: String = "",      // تنێ بۆ فیلمان: ساڵ و درێژی
+    val extra: String = ""      // تنێ بۆ فیلمان: ناڤێ ئەسڵی و مۆلەت
 )
 
 data class Promo(val id: String, val image: String, val title: String)

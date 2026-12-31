@@ -26,6 +26,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -40,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         super.attachBaseContext(TvScale.wrap(newBase))
     }
 
-    private enum class Tab { HOME, CATS, GROUP, QURAN, KIDS, SEARCH, FAV, SETTINGS }
+    private enum class Tab { HOME, CATS, GROUP, FILMS, QURAN, KIDS, SEARCH, FAV, SETTINGS }
     private var tab = Tab.HOME
 
     private lateinit var rows: RecyclerView
@@ -48,6 +49,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tiles: RecyclerView
     private lateinit var grid: RecyclerView
     private lateinit var gridAdapter: CardAdapter
+    private lateinit var filmAdapter: CardAdapter
+    private var films = FilmData()
+    private var filmSub = "all"
     private lateinit var search: EditText
     private lateinit var progress: ProgressBar
     private lateinit var numEntry: TextView
@@ -92,7 +96,7 @@ class MainActivity : AppCompatActivity() {
             isFav = { favs.contains(it.id) },
             onFocus = { onChannelFocus(it) },
             onPlay = { c, list -> onCardClick(c, list) },
-            onLong = { toggleFav(it) },
+            onLong = { if (!FilmRepo.isFilm(it)) toggleFav(it) },
             isPicked = { it.id == picked },
             showNumbers = { editMode && tab == Tab.GROUP }
         )
@@ -108,6 +112,7 @@ class MainActivity : AppCompatActivity() {
         val usable = if (tv) widthDp - 120 else widthDp - 30
         gridAdapter = CardAdapter(emptyList(), CardKind.WIDE, cb, fill = true)
         grid.layoutManager = GridLayoutManager(this, if (tv) 5 else (usable / 215).toInt().coerceIn(2, 4))
+        filmAdapter = CardAdapter(emptyList(), CardKind.FILM, cb, fill = true)
         grid.adapter = gridAdapter
         grid.itemAnimator = null
 
@@ -137,7 +142,9 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             progress.visibility = View.VISIBLE
+            val filmsJob = async { FilmRepo.load(this@MainActivity) }
             val data = ChannelRepo.load(this@MainActivity)
+            films = filmsJob.await()
             progress.visibility = View.GONE
             original = data.channels
             promos = data.promos
@@ -185,6 +192,7 @@ class MainActivity : AppCompatActivity() {
     private data class MenuItem(val tab: Tab, val icon: String, val label: Int)
     private val menuItems = listOf(
         MenuItem(Tab.HOME, "🏠", R.string.tab_home), MenuItem(Tab.CATS, "🗂", R.string.tab_cats),
+        MenuItem(Tab.FILMS, "🍿", R.string.tab_films),
         MenuItem(Tab.QURAN, "📖", R.string.tab_quran), MenuItem(Tab.KIDS, "🧒", R.string.tab_kids),
         MenuItem(Tab.SEARCH, "🔍", R.string.tab_search), MenuItem(Tab.FAV, "★", R.string.tab_fav),
         MenuItem(Tab.SETTINGS, "⚙", R.string.tab_settings)
@@ -225,6 +233,7 @@ class MainActivity : AppCompatActivity() {
             }, 1)
             menu.orientation = LinearLayout.HORIZONTAL
             menu.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            side.post { fitMenu(side, menu) }
             for (i in 0 until menu.childCount) {
                 val v = menu.getChildAt(i) as LinearLayout
                 v.background = getDrawable(R.drawable.menu_top)
@@ -273,6 +282,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** ئەگەر دوگمەیێت مێنیوێ د پانیا TVیێ دا جهـ نەبن، بچووکتر دبن هەتا جهـ دبن */
+    private fun fitMenu(side: LinearLayout, menu: LinearLayout) {
+        val d = resources.displayMetrics.density
+        val any = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        fun need(): Int = (0 until side.childCount).map { side.getChildAt(it) }.sumOf { v ->
+            val lp = v.layoutParams as LinearLayout.LayoutParams
+            val w = if (lp.weight > 0f) 0 else if (lp.width > 0) lp.width else { v.measure(any, any); v.measuredWidth }
+            w + lp.leftMargin + lp.rightMargin
+        }
+        val room = side.width - side.paddingLeft - side.paddingRight - (8 * d).toInt()
+        var pad = 15f; var size = 18f
+        while (side.width > 0 && need() > room && size > 13f) {
+            size -= 0.5f; pad = (pad - 1.5f).coerceAtLeast(7f)
+            for (i in 0 until menu.childCount) {
+                val v = menu.getChildAt(i)
+                v.setPadding((pad * d).toInt(), 0, (pad * d).toInt(), 0)
+                v.findViewById<TextView>(R.id.mlabel).textSize = size
+            }
+        }
+        side.requestLayout()
+    }
+
     private fun isChild(parent: View, v: View): Boolean {
         var p: View? = v
         while (p != null) { if (p === parent) return true; p = p.parent as? View }
@@ -289,9 +320,11 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.homeView).visibility = if (t == Tab.HOME) View.VISIBLE else View.GONE
         tiles.visibility = if (t == Tab.CATS) View.VISIBLE else View.GONE
         findViewById<View>(R.id.settingsView).visibility = if (t == Tab.SETTINGS) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.listView).visibility = if (t in listOf(Tab.GROUP, Tab.QURAN, Tab.KIDS, Tab.SEARCH, Tab.FAV)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.listView).visibility = if (t in listOf(Tab.GROUP, Tab.FILMS, Tab.QURAN, Tab.KIDS, Tab.SEARCH, Tab.FAV)) View.VISIBLE else View.GONE
         findViewById<View>(R.id.ghead).visibility = if (t == Tab.GROUP) View.VISIBLE else View.GONE
         search.visibility = if (t == Tab.SEARCH) View.VISIBLE else View.GONE
+        val wanted = if (t == Tab.FILMS) filmAdapter else gridAdapter
+        if (grid.adapter !== wanted) grid.adapter = wanted
         when (t) {
             Tab.HOME -> { buildRows(); rows.post { focusFirstInRows() } }
             Tab.CATS -> { tiles.adapter?.notifyDataSetChanged(); tiles.post { tiles.getChildAt(0)?.requestFocus() } }
@@ -321,7 +354,10 @@ class MainActivity : AppCompatActivity() {
         val recent = UserPrefs.recent(this).mapNotNull { id -> channels.firstOrNull { it.id == id } }
         if (recent.isNotEmpty()) list += Row(getString(R.string.row_recent), recent, CardKind.RECENT)
         list += Row("☀ " + getString(R.string.row_kurdish), kurdishFirst(channels.filter { Groups.isKurdish(it) }), CardKind.ROUND)
-        for (g in Groups.all.drop(1)) list += Row("${g.icon} ${g.name}", kurdishFirst(channels.filter(g.match)))
+        for (g in Groups.all.drop(1)) {
+            list += Row("${g.icon} ${g.name}", kurdishFirst(channels.filter(g.match)))
+            if (g.id == "doc") list += Row("🍿 " + getString(R.string.tab_films), films.films, CardKind.FILM)
+        }
         rowsAdapter.rows = list.filter { it.channels.isNotEmpty() }
         if (!focusedOnce) onChannelFocus(recent.firstOrNull() ?: channels.first())
     }
@@ -434,7 +470,43 @@ class MainActivity : AppCompatActivity() {
         showTab(Tab.GROUP)
     }
 
+    /** پشکا فیلمان: چیپێت جۆران + کارتێت فیلمان */
+    private fun applyFilms(focusChip: Boolean = false) {
+        filmAdapter.items = films.films.filter { filmSub == "all" || it.category == filmSub }
+        filmAdapter.notifyDataSetChanged()
+        grid.scrollToPosition(0)
+        findViewById<TextView>(R.id.empty).apply {
+            setText(R.string.films_empty)
+            visibility = if (filmAdapter.items.isEmpty()) View.VISIBLE else View.GONE
+        }
+        findViewById<View>(R.id.ehint).visibility = View.GONE
+        findViewById<View>(R.id.subsScroll).visibility = View.VISIBLE
+        val box = findViewById<LinearLayout>(R.id.subs)
+        box.removeAllViews()
+        for (c in listOf(Category("all", getString(R.string.all))) + films.categories) {
+            val n = if (c.id == "all") films.films.size else films.films.count { it.category == c.id }
+            if (n == 0) continue
+            val b = layoutInflater.inflate(R.layout.item_category, box, false) as TextView
+            b.text = "${c.name}  $n"
+            b.isSelected = c.id == filmSub
+            b.setOnClickListener { filmSub = c.id; applyFilms(true) }
+            box.addView(b)
+            if (focusChip && b.isSelected) b.post { b.requestFocus() }
+        }
+    }
+
+    private fun openFilm(c: Channel) {
+        startActivity(Intent(this, FilmActivity::class.java).apply {
+            putExtra(FilmActivity.EXTRA_ID, c.id)
+            putExtra(FilmActivity.EXTRA_NAME, c.name)
+            putExtra(FilmActivity.EXTRA_URL, c.url)
+            putExtra(FilmActivity.EXTRA_INFO, c.info)
+            putExtra(FilmActivity.EXTRA_EXTRA, c.extra)
+        })
+    }
+
     private fun applyList() {
+        if (tab == Tab.FILMS) { applyFilms(); return }
         val q = search.text.toString().trim().lowercase()
         shown = when (tab) {
             // ل دەمێ ڕێزکرنێ: ب ڕێزا ژمارێ، دا گوهاستن ڕوون بیت
@@ -476,6 +548,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onCardClick(c: Channel, list: List<Channel> = emptyList()) {
+        if (FilmRepo.isFilm(c)) { openFilm(c); return }
         if (editMode && tab == Tab.GROUP) { togglePick(c); return }
         openPlayer(c, list)
     }
