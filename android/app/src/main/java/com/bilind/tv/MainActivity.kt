@@ -272,7 +272,9 @@ class MainActivity : AppCompatActivity() {
                 v.setPadding(0, 0, 0, 0)
                 v.findViewById<TextView>(R.id.micon).text = m.icon
                 v.findViewById<TextView>(R.id.mlabel).apply {
-                    setText(m.label); visibility = View.VISIBLE; textSize = 9f
+                    // موبایل: ناڤێ کورت، دا نەهێتە بڕین
+                    setText(if (m.tab == Tab.QURAN) R.string.tab_quran_short else m.label)
+                    visibility = View.VISIBLE; textSize = 9f
                     (layoutParams as LinearLayout.LayoutParams).marginStart = 0
                 }
                 v.tag = m.tab
