@@ -1,146 +1,200 @@
 [
  {
-  "name": "BBC News Arabic",
-  "url": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+  "name": "Al Aan TV",
+  "url": "https://shls-live-ak.akamaized.net/out/v1/dfbdea4c1bf149629764e58c6ff314c8/index.m3u8",
+  "frame": false,
+  "err": "https://shls-live-ak.akamaized.net/out/v1/dfbdea4c1bf149629764e58c6ff314c8/index.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Abu Dhabi TV",
+  "url": "http://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/chunklist.m3u8",
+  "frame": false,
+  "err": "/output error\nError opening input file http://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/chunklist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "National Geographic Abu Dhabi",
+  "url": "https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8",
+  "frame": false,
+  "err": "utput error\nError opening input file https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai TV",
+  "url": "https://dmisxthvll.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8",
+  "frame": false,
+  "err": "ror\nError opening input file https://dmisxthvll.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai One",
+  "url": "https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8",
+  "frame": false,
+  "err": "ror\nError opening input file https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Sports 1",
+  "url": "https://dmitnthfr.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8",
+  "frame": false,
+  "err": "ror opening input file https://dmitnthfr.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Sports 2",
+  "url": "https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8",
+  "frame": false,
+  "err": "r\nError opening input file https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Sports 3",
+  "url": "https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8",
+  "frame": false,
+  "err": "Error opening input file https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Racing 1",
+  "url": "https://dmisvthvll.cdn.mgmlcdn.com/events/smil:events.stream.smil/playlist.m3u8",
+  "frame": false,
+  "err": "t error\nError opening input file https://dmisvthvll.cdn.mgmlcdn.com/events/smil:events.stream.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Racing 2",
+  "url": "https://dmithrvll.cdn.mangomolo.com/dubairacing/smil:dubairacing.smil/playlist.m3u8",
+  "frame": false,
+  "err": "ror\nError opening input file https://dmithrvll.cdn.mangomolo.com/dubairacing/smil:dubairacing.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Racing 3",
+  "url": "https://dmithrvll.cdn.mangomolo.com/dubaimubasher/smil:dubaimubasher.smil/playlist.m3u8",
+  "frame": false,
+  "err": "Error opening input file https://dmithrvll.cdn.mangomolo.com/dubaimubasher/smil:dubaimubasher.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Dubai Zaman",
+  "url": "https://dmiffthvll.cdn.mangomolo.com/dubaizaman/smil:dubaizaman.stream.smil/playlist.m3u8",
+  "frame": false,
+  "err": "ror opening input file https://dmiffthvll.cdn.mangomolo.com/dubaizaman/smil:dubaizaman.stream.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Sama Dubai",
+  "url": "https://dmieigthvll.cdn.mgmlcdn.com/samadubaiht/smil:samadubai.stream.smil/playlist.m3u8",
+  "frame": false,
+  "err": "rror opening input file https://dmieigthvll.cdn.mgmlcdn.com/samadubaiht/smil:samadubai.stream.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Noor Dubai",
+  "url": "https://dmiffthvll.cdn.mangomolo.com/noordubaitv/smil:noordubaitv.smil/playlist.m3u8",
+  "frame": false,
+  "err": "or\nError opening input file https://dmiffthvll.cdn.mangomolo.com/noordubaitv/smil:noordubaitv.smil/playlist.m3u8.\nError opening input files: Input/output error\n"
+ },
+ {
+  "name": "Sharjah Sports",
+  "url": "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8",
+  "frame": false,
+  "err": " opening input file https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Qatar Television 2",
+  "url": "https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Close-Up China",
-  "url": "https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8",
+  "name": "Qatar Television The Holy Quran",
+  "url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master1080p.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "RT Arabic",
-  "url": "https://rt-arb.rttv.com/live/rtarab/playlist.m3u8",
+  "name": "Alkass One",
+  "url": "https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8",
+  "frame": false,
+  "err": "ed)\nError opening input file https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Alkass Two",
+  "url": "https://liveeu-gcp.alkassdigital.net/alkass2-p/main.m3u8",
+  "frame": false,
+  "err": "ed)\nError opening input file https://liveeu-gcp.alkassdigital.net/alkass2-p/main.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Alkass Three",
+  "url": "https://liveeu-gcp.alkassdigital.net/alkass3-p/main.m3u8",
+  "frame": false,
+  "err": "ed)\nError opening input file https://liveeu-gcp.alkassdigital.net/alkass3-p/main.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Alkass Four",
+  "url": "https://liveeu-gcp.alkassdigital.net/alkass4-p/main.m3u8",
+  "frame": false,
+  "err": "ed)\nError opening input file https://liveeu-gcp.alkassdigital.net/alkass4-p/main.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "Al Qahera News",
+  "url": "https://bcovlive-a.akamaihd.net/d30cbb3350af4cb7a6e05b9eb1bfd850/eu-west-1/6057955906001/playlist.m3u8",
+  "frame": false,
+  "err": "ps://bcovlive-a.akamaihd.net/d30cbb3350af4cb7a6e05b9eb1bfd850/eu-west-1/6057955906001/playlist.m3u8.\nError opening input files: Server returned 400 Bad Request\n"
+ },
+ {
+  "name": "Nour Al Koddas",
+  "url": "https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Palestine Mubasher",
-  "url": "https://pbc.furrera.ps/palestinelivehd/index.m3u8",
+  "name": "Aliman TV",
+  "url": "https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Althania Syria",
-  "url": "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8",
+  "name": "Al-Hurra Iraq",
+  "url": "https://mbnvvideoingest-i.akamaihd.net/hls/live/1004674/MBNV_ALHURRA_IRAQ/playlist.m3u8",
+  "frame": false,
+  "err": "[out#0/image2 @ 0x5584fd99c7c0] Output file does not contain any stream\nError opening output file /tmp/p24.jpg.\nError opening output files: Invalid argument\n"
+ },
+ {
+  "name": "Al-Hurra",
+  "url": "https://mbnvvideoingest-i.akamaihd.net/hls/live/1004673/MBNV_ALHURRA_MAIN/playlist.m3u8",
+  "frame": false,
+  "err": "[out#0/image2 @ 0x5609b3b9c7c0] Output file does not contain any stream\nError opening output file /tmp/p25.jpg.\nError opening output files: Invalid argument\n"
+ },
+ {
+  "name": "TRT 2 \u24bc",
+  "url": "https://tv-trt2.medya.trt.com.tr/master.m3u8",
+  "frame": false,
+  "err": "(access denied)\nError opening input file https://tv-trt2.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "TRT Spor \u24bc",
+  "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
+  "frame": false,
+  "err": "ess denied)\nError opening input file https://tv-trtspor1.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "TRT Spor 2 \u24bc",
+  "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8",
+  "frame": false,
+  "err": "ess denied)\nError opening input file https://tv-trtspor2.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+ },
+ {
+  "name": "TRT Belgesel",
+  "url": "https://tv-trtbelgesel-dai.medya.trt.com.tr/master.m3u8",
+  "frame": false,
+  "err": "Error reply\nError opening input file https://tv-trtbelgesel-dai.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 5XX Server Error reply\n"
+ },
+ {
+  "name": "TRT World",
+  "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
   "frame": true,
   "err": ""
  },
  {
-  "name": "Al Jazeera Mubasher 2",
-  "url": "https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "El Watania 1",
-  "url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/playlist.m3u8?DVR",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "El Watania 2",
-  "url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/playlist.m3u8?DVR",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Chada TV",
-  "url": "https://edge19.vedge.infomaniak.com/livecast/ik:chadatv/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Yemen Today",
-  "url": "https://video.yementdy.tv/hls/yementoday.m3u8",
-  "frame": true,
-  "err": "[NULL @ 0x55725ea8cac0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55725ea8bc80] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "Afghanistan International",
-  "url": "https://hls.afintl.com/hls/stream.m3u8",
-  "frame": true,
-  "err": "[NULL @ 0x55636b6d1080] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55636b131380] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "Hala TV",
-  "url": "https://stream.panet.com/edge/halaTV/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Kanal 7",
-  "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
+  "name": "TRT EBA Ilkokul",
+  "url": "https://tv-e-okul00.medya.trt.com.tr/master.m3u8",
   "frame": false,
   "err": "timeout"
  },
  {
-  "name": "BRT 1",
-  "url": "https://edge.kuzeykibrissmart.tv/brt1hd/bant1/chunks.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "TJK TV",
-  "url": "https://tjktv-live.tjk.org/tjktv.m3u8",
+  "name": "TRT EBA Lise",
+  "url": "https://tv-e-okul02.medya.trt.com.tr/master.m3u8",
   "frame": false,
-  "err": "[out#0/image2 @ 0x55a03e5b6f80] Output file does not contain any stream\nError opening output file /tmp/p14.jpg.\nError opening output files: Invalid argument\n"
- },
- {
-  "name": "Kanal Firat",
-  "url": "https://live.artidijitalmedya.com/artidijital_kanalfirat/kanalfirat/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Meltem TV",
-  "url": "https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Jordan Archive",
-  "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Archive/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Holy Quran Radio",
-  "url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Sharjah Quran Radio",
-  "url": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Falastini TV",
-  "url": "https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Cine 1",
-  "url": "https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8",
-  "frame": true,
-  "err": ""
- },
- {
-  "name": "Benguturk",
-  "url": "https://tv.ensonhaber.com/benguturk/benguturk.m3u8",
-  "frame": true,
-  "err": "ring period\n[h264 @ 0x55d889edcb40] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x55d88a4a9100] non-existing SPS 0 referenced in buffering period\n"
- },
- {
-  "name": "Haberturk TV",
-  "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
-  "frame": true,
-  "err": "ring period\n[h264 @ 0x559e93a4fac0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x559e9401c100] non-existing SPS 0 referenced in buffering period\n"
+  "err": "timeout"
  }
 ]
