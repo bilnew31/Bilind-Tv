@@ -1,0 +1,73 @@
+"""ڕوویێ ئەپی د Chromium دا، دگەل Nativeەکێ ساختە ۆ GitHubەکێ ساختە."""
+import json, sys, os, http.server, threading, functools
+from playwright.sync_api import sync_playwright
+H=os.path.dirname(os.path.abspath(__file__)); UI=H+'/../app/src/main/assets/ui'; WEB=H+'/../../web'; OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/ui'
+os.makedirs(OUT,exist_ok=True)
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',8899),functools.partial(type('Q',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory=UI)); threading.Thread(target=srv.serve_forever,daemon=True).start()
+rd=lambda f:open(WEB+'/'+f,encoding='utf-8').read()
+MOCK=open(H+'/fake-github.js').read()+"\nconst GH=fakeGithub("+json.dumps({'web/channels.json':rd('channels.json'),'web/films.json':rd('films.json')})+""");window.GH=GH;
+const V={pin:null,tok:null,un:false,draft:'',fails:0,clip:'github_pat_'+'a'.repeat(40),opened:[],tested:[]};window.V=V;
+window.Native={state:()=>JSON.stringify({hasPin:!!V.pin,hasToken:!!V.tok,unlocked:V.un,wait:V.fails>=5?60:0,repo:'bilnew31/Bilind-Tv',branch:'main',version:'1.0'}),
+setPin:p=>{V.pin=p;V.un=true;return true},unlock:p=>{if(p===V.pin){V.un=true;V.fails=0;return true}V.fails++;return false},lock:()=>{V.un=false},saveToken:t=>{V.tok=t;return true},wipe:()=>{V.pin=V.tok=null;V.un=false;V.draft=''},
+saveDraft:s=>{V.draft=s},loadDraft:()=>V.draft,paste:()=>V.clip,clearClip:()=>{V.clip=''},openGithub:u=>V.opened.push(u),
+test:(url,name,film)=>{V.tested.push(url);setTimeout(()=>App.onTest({ok:!url.includes('dead'),err:'سێرڤەر بەرسڤێ نادەت',minutes:film?12:0,url}),50)},
+http:(id,m,p,a,b)=>setTimeout(()=>App.onHttp({id,...GH.req(m,p,b)}),30)};"""
+bad=[]
+def ck(n,c):
+    print('ok  ' if c else 'FAIL',n); 
+    if not c: bad.append(n)
+with sync_playwright() as p:
+    b=p.chromium.launch(); g=b.new_page(viewport={'width':393,'height':800},device_scale_factor=2); errs=[]
+    g.on('pageerror',lambda e:errs.append(str(e))); g.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'ERR_' not in m.text and 'Failed to load' not in m.text else None)
+    def img(r):
+        f=WEB+'/'+r.request.url.split('/web/')[-1].split('?')[0]
+        r.fulfill(path=f) if os.path.exists(f) else r.abort()
+    g.route('https://raw.githubusercontent.com/**',img); g.route('**/*.png',lambda r:img(r) if 'raw.' in r.request.url else r.abort())
+    g.add_init_script(MOCK); g.goto('http://127.0.0.1:8899/index.html')
+    S=lambda n:g.screenshot(path=f'{OUT}/{n}.png'); P=lambda s:[g.click(f'.pad [data-n="{c}"]') for c in s]
+    txt=lambda:g.inner_text('body'); J=lambda f:g.evaluate(f"JSON.parse(GH.file('web/{f}'))")
+    P('1234'); S('01_pin'); g.click('[data-go]'); P('9999'); g.click('[data-go]'); ck('pin mismatch asks again','نە وەک' in txt())
+    P('1234'); g.click('[data-go]'); P('1234'); g.click('[data-go]'); g.wait_for_selector('#tk'); S('02_token')
+    g.click('[data-open]'); ck('token url',all(x in g.evaluate('V.opened[0]') for x in('contents=write','expires_in=365','target_name=bilnew31')))
+    g.fill('#tk','ghp_'+'a'*36); g.click('[data-ok]'); ck('classic token refused','classic' in txt())
+    g.evaluate("GH.fail=m=>m==='POST'?{code:403,msg:'Resource not accessible'}:null"); g.click('[data-paste]'); g.click('[data-ok]'); g.wait_for_timeout(300); ck('read-only token refused','Read and write' in g.inner_text('.msg')); S('02b_token_bad')
+    g.evaluate('GH.fail=null'); g.click('[data-ok]'); g.wait_for_selector('.row'); g.wait_for_timeout(700); S('03_channels'); ck('clipboard cleared',g.evaluate('V.clip')=='')
+    ck('rudaw first','Rudaw' in g.inner_text('.row >> nth=0'))
+    n=g.locator('.row').count(); [ (g.evaluate("document.querySelector('.page').scrollTop=1e6"),g.wait_for_timeout(60)) for _ in range(12)]; ck(f'scroll loads all ({g.locator(".row").count()})',g.locator('.row').count()==len(J('channels.json')['channels']))
+    g.fill('#q','rudaw'); ck('search',g.locator('.row').count()>=1); g.fill('#q','')
+    # کەنالەکێ نوی + لۆگۆ
+    g.click('[data-add]'); g.fill('#n','Duhok <b>TV'); g.fill('#u','https://a.b/dead.m3u8'); g.click('#ts'); g.wait_for_selector('#rs:not([hidden])'); ck('dead link shown','❌' in g.inner_text('#rs'))
+    g.fill('#u','https://a.b/live.m3u8'); g.click('#ts'); g.wait_for_timeout(200); ck('ok link shown','✅' in g.inner_text('#rs'))
+    with g.expect_file_chooser() as fc: g.click('#pk')
+    fc.value.set_files(WEB+'/icon-512.png'); g.wait_for_timeout(400); g.select_option('#c','badinan'); S('04_new_channel'); g.click('[data-b="0"]'); g.wait_for_selector('.pend'); S('05_pending')
+    # دەستکاری، ژێبرن، ڕێز
+    g.click('[data-chip="badinan"]'); ck('name escaped',g.locator('.row b b').count()==0 and 'Duhok <b>TV' in txt())
+    g.click('[data-sort]'); S('06_sort'); first=g.locator('.row').nth(2).get_attribute('data-id'); g.locator('.row').nth(2).locator('[data-up]').click(); ck('moved up',g.locator('.row').nth(1).get_attribute('data-id')==first); g.click('[data-sort]')
+    g.click('[data-chip="all"]'); g.click('.row >> nth=1'); g.click('#dl'); S('07_delete'); g.click('[data-b="0"]'); ck('k24 gone from view','K24' not in g.inner_text('.row >> nth=1'))
+    # فیلم
+    g.click('[data-tab="fi"]'); g.wait_for_timeout(300); S('08_films'); g.click('[data-add]'); g.fill('#n','فیلما نوی'); g.fill('#o','New Film'); g.fill('#u','http://a.b/x.mp4'); g.click('[data-b="0"]'); ck('film must be https','https' in g.inner_text('#toast'))
+    g.fill('#u','https://a.b/x.mp4'); g.click('#ts'); g.wait_for_timeout(200); ck('minutes filled',g.input_value('#m')=='12')
+    with g.expect_file_chooser() as fc: g.click('#pk')
+    fc.value.set_files(WEB+'/promos/gali-electronics.png'); g.wait_for_timeout(400); S('09_new_film'); g.click('[data-b="0"]')
+    # ڕیکلام
+    g.click('[data-tab="pr"]'); g.wait_for_timeout(300); S('10_promos'); g.click('[data-add]')
+    with g.expect_file_chooser() as fc: g.click('#pk')
+    fc.value.set_files(WEB+'/promos/gali-electronics.png'); g.wait_for_timeout(400); g.fill('#n','Shop'); g.fill('#d','2027-02-01'); S('11_new_promo'); g.click('[data-b="0"]')
+    d=g.evaluate('V.draft.length'); ck(f'draft kept ({d})',d>1000)
+    # ژ نوی ڤەکرن: گوهرین دمینن
+    g.evaluate("sessionStorage.x=JSON.stringify(V)"); g.evaluate("Native.lock();App.onLock()"); P('1111'); g.click('[data-go]'); ck('wrong pin','خەلەتە' in txt()); P('1234'); g.click('[data-go]'); g.wait_for_selector('.pend'); ck('pending survives lock','5' in g.inner_text('.pend'))
+    before=J('channels.json'); g.click('[data-save]'); g.wait_for_timeout(250); S('12_changes'); g.evaluate("GH.fail=()=>({code:0})"); g.click('[data-b="1"]'); g.wait_for_timeout(4500); ck('offline message','ئینتەرنێت' in txt()); S('13_offline'); ck('still pending',g.evaluate('JSON.parse(V.draft).ops.length')==5)
+    g.evaluate('GH.fail=null'); g.click('[data-b="0"]'); g.wait_for_timeout(1500); S('14_saved'); c=J('channels.json'); f=J('films.json'); nw=[x for x in c['channels'] if x['id'].startswith('k-duhok')]
+    ck('saved to github',len(nw)==1 and nw[0]['category']=='badinan' and not any(x['id']=='k24' for x in c['channels']) and f['films'][0]['original']=='New Film' and f['films'][0]['minutes']==12 and c['promos'][0]['until']=='2027-02-01')
+    ck('only one commit, pictures stored',g.evaluate("!!GH.file('web/"+nw[0]['logo']+"') && !!GH.file('web/"+f['films'][0]['poster']+"') && GH.commits[GH.head].parent===Object.keys(GH.commits)[0]")); ck('draft empty',g.evaluate('JSON.parse(V.draft).ops.length')==0)
+    g.click('[data-b="0"]'); ck('no pending bar',g.locator('.pend').count()==0)
+    g.click('[data-tab="hi"]'); g.wait_for_selector('[data-h]'); g.wait_for_timeout(200); S('15_history'); g.click('[data-h="1"]'); g.wait_for_selector('[data-b="0"]'); g.wait_for_timeout(250); S('16_restore'); g.click('[data-b="0"]'); g.wait_for_timeout(1500)
+    a=J('channels.json'); ck('restored',[x['id'] for x in a['channels']]==[x['id'] for x in before['channels']] and a['version']==before['version']+2)
+    g.click('[data-tab="se"]'); S('17_settings'); g.click('[data-cadd="fi"]'); g.fill('#n','دۆکیومێنتاری'); g.click('[data-b="0"]'); ck('film category added','دۆکیومێنتاری' in txt()); ck('back leaves tab',g.evaluate('App.back()') and 'کەنال' in g.inner_text('h1')); ck('back at root exits',not g.evaluate('App.back()'))
+    g.evaluate("Native.lock();App.onLock()")
+    for _ in range(5): P('0000'); g.click('[data-go]')
+    ck('locked out after 5',g.locator('.pad [data-n="1"]').is_disabled()); S('18_lockout')
+    # پیڤانێن بچووک: چ تشت ژ شاشەیێ دەرنەکەڤیت
+    g.set_viewport_size({'width':320,'height':600}); g.evaluate('V.fails=0'); g.evaluate('App.onLock()'); P('1234'); g.click('[data-go]'); g.wait_for_selector('.row'); S('19_small'); ck('no sideways scroll',g.evaluate('document.documentElement.scrollWidth')<=320)
+    g.click('[data-sort]'); S('20_small_sort'); ck('no js errors '+str(errs[:3]),not errs); b.close()
+sys.exit(1 if bad else 0)

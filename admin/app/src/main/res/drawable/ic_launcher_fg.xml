@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bilind TV: تیڤی ب ئانتێن و دوگمەیا پلەی (پێشبنەما ئایکۆنا Adaptive) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <group android:pivotX="256" android:pivotY="256" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:strokeColor="#FFB020" android:strokeWidth="26" android:strokeLineCap="round"
+            android:pathData="M256,178 L186,96 M256,178 L326,96" />
+        <path android:fillColor="#FFB020" android:pathData="M164,96a22,22 0 1,0 44,0a22,22 0 1,0 -44,0z" />
+        <path android:fillColor="#FFB020" android:pathData="M304,96a22,22 0 1,0 44,0a22,22 0 1,0 -44,0z" />
+        <path android:fillColor="#0B1020" android:strokeColor="#FFFFFF" android:strokeWidth="18"
+            android:pathData="M144,172h224a52,52 0 0,1 52,52v132a52,52 0 0,1 -52,52h-224a52,52 0 0,1 -52,-52v-132a52,52 0 0,1 52,-52z" />
+        <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="22" android:strokeLineJoin="round"
+            android:pathData="M220,236 L318,290 L220,344 Z" />
+        <path android:fillColor="#D9FFFFFF"
+            android:pathData="M207,420h98a11,11 0 0,1 0,22h-98a11,11 0 0,1 0,-22z" />
+    </group>
+</vector>
