@@ -1,0 +1,25 @@
+ok   token page
+ok   real token accepted, lists loaded
+ok   good link ✅ لینک کار دکەت
+ok   bad link ❌ سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)
+ERROR_CODE_IO_BAD_HTTP_STATUS
+ok   logo from phone
+ok   pending
+ok   locked after restart
+ok   no GitHub access while locked
+ok   wrong pin
+ok   draft survives restart
+ok   save finished هاتە پاشەکەفتکرن ✅
+داخستن
+
+2 گوهرین هاتنە پاشەکەفتکرن. پشتی هەتا 5 خولەکان ئەپێ Bilind TV بگرە ۆ ڤەکە دا ببینی.
+
+ئەگەر خەلەتیەک تێدا بوو، ژ «زڤڕین» دشێی لیستا بەری بزڤڕینی.
+
+باشە
+ok   really on GitHub
+ok   picture on GitHub {'id': 'k-taqikirin-tv-wryl', 'name': 'Taqikirin TV', 'category': 'news', 'logo': 'logos/a-mycadi2c.png', 'url': 'https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8?t=1'}
+ok   restore on GitHub
+ok   token and PIN not readable on the phone
+ok   no crash in log
+ok   token not in phone log
