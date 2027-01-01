@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bilind Admin</string>
+    <string name="t_loading">لینک دهێتە تاقیکرن…</string>
+    <string name="t_ok">✅ کار دکەت</string>
+    <string name="t_bad">❌ کار ناکەت</string>
+    <string name="t_close">زڤڕین</string>
+    <style name="Theme.BilindAdmin" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#0B1026</item>
+        <item name="android:statusBarColor">#0B1026</item>
+        <item name="android:navigationBarColor">#0B1026</item>
+        <item name="colorAccent">#FFB020</item>
+    </style>
+</resources>
