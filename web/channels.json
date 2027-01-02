@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 18,
+  "version": 19,
   "categories": [
     {
       "id": "news",
@@ -73,6 +73,10 @@
     {
       "id": "world",
       "name": "نووچەیێت جیهانی"
+    },
+    {
+      "id": "g-myel08o9",
+      "name": "سریال"
     }
   ],
   "channels": [
@@ -102,7 +106,8 @@
       "name": "Kurdistan TV – کوردستان تیڤی",
       "category": "general",
       "logo": "logos/kurdistantv.png",
-      "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
+      "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8",
+      "hidden": true
     },
     {
       "id": "kurdsat",
@@ -3471,5 +3476,160 @@
       "title": "ڕیکلاما خۆ ل ڤێرێ دانە",
       "until": ""
     }
-  ]
+  ],
+  "config": {
+    "message": {
+      "text": "سلاڤ ژ تاقیکرنێ",
+      "from": "",
+      "until": ""
+    },
+    "theme": "green",
+    "cities": [
+      {
+        "name": "دهۆک",
+        "lat": 36.867,
+        "lon": 42.988
+      },
+      {
+        "name": "زاخۆ",
+        "lat": 37.144,
+        "lon": 42.687
+      },
+      {
+        "name": "ئامێدی",
+        "lat": 37.092,
+        "lon": 43.487
+      },
+      {
+        "name": "ئاکرێ",
+        "lat": 36.741,
+        "lon": 43.893
+      },
+      {
+        "name": "سێمێل",
+        "lat": 36.858,
+        "lon": 42.851
+      },
+      {
+        "name": "هەولێر",
+        "lat": 36.191,
+        "lon": 44.009
+      },
+      {
+        "name": "سلێمانی",
+        "lat": 35.557,
+        "lon": 45.435
+      },
+      {
+        "name": "کەرکووک",
+        "lat": 35.468,
+        "lon": 44.392
+      },
+      {
+        "name": "هەڵەبجە",
+        "lat": 35.178,
+        "lon": 45.986
+      },
+      {
+        "name": "سۆران",
+        "lat": 36.653,
+        "lon": 44.544
+      },
+      {
+        "name": "ڕانیە",
+        "lat": 36.255,
+        "lon": 44.883
+      },
+      {
+        "name": "دەربەندیخان",
+        "lat": 35.113,
+        "lon": 45.693
+      },
+      {
+        "name": "شێخان",
+        "lat": 36.69,
+        "lon": 43.35
+      }
+    ],
+    "groups": [
+      {
+        "id": "ku",
+        "name": "کوردی",
+        "icon": "☀",
+        "color": "#FF3D5A"
+      },
+      {
+        "id": "badinan",
+        "name": "بادینی",
+        "icon": "🏔",
+        "color": "#12A36B"
+      },
+      {
+        "id": "news",
+        "name": "دەنگوباس",
+        "icon": "📰",
+        "color": "#2F6BFF"
+      },
+      {
+        "id": "ar",
+        "name": "عەرەبی",
+        "icon": "🌙",
+        "color": "#0EA5B7"
+      },
+      {
+        "id": "sport",
+        "name": "وەرزش",
+        "icon": "⚽",
+        "color": "#FF8A00"
+      },
+      {
+        "id": "doc",
+        "name": "دۆکیومێنتاری",
+        "icon": "🎬",
+        "color": "#0D9488"
+      },
+      {
+        "id": "rel",
+        "name": "ئایینی و قورئان",
+        "icon": "📖",
+        "color": "#8B5CF6"
+      },
+      {
+        "id": "kids",
+        "name": "زارۆک",
+        "icon": "🧒",
+        "color": "#E11D74"
+      },
+      {
+        "id": "music",
+        "name": "مۆسیقا و هونەر",
+        "icon": "🎵",
+        "color": "#F59E0B"
+      },
+      {
+        "id": "tr",
+        "name": "تورکی",
+        "icon": "🌷",
+        "color": "#DC2626"
+      },
+      {
+        "id": "fa",
+        "name": "فارسی",
+        "icon": "🌹",
+        "color": "#059669"
+      },
+      {
+        "id": "world",
+        "name": "نووچەیێت جیهانی",
+        "icon": "🌍",
+        "color": "#64748B"
+      },
+      {
+        "id": "g-myel08o9",
+        "name": "سریال",
+        "icon": "📺",
+        "color": "#2F6BFF"
+      }
+    ]
+  }
 }
