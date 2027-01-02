@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{889deb9 u0 com.bilind.tv/.MainActivity t5}
