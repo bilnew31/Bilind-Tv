@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.BilindTV" parent="Theme.AppCompat.NoActionBar">
+        <item name="accentA">@color/accent</item>
+        <item name="ringA">#FF8A3D</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorAccent">@color/accent</item>
         <item name="android:windowBackground">@color/bg</item>
@@ -34,5 +36,42 @@
         <item name="android:gravity">center</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">18sp</item>
+    </style>
+    <style name="Accent" />
+    <style name="Accent.Blue">
+        <item name="accentA">#2F6BFF</item>
+        <item name="ringA">#6FA0FF</item>
+        <item name="colorPrimary">#2F6BFF</item>
+        <item name="colorAccent">#2F6BFF</item>
+    </style>
+    <style name="Accent.Green">
+        <item name="accentA">#0F9D63</item>
+        <item name="ringA">#45D99A</item>
+        <item name="colorPrimary">#0F9D63</item>
+        <item name="colorAccent">#0F9D63</item>
+    </style>
+    <style name="Accent.Purple">
+        <item name="accentA">#8B5CF6</item>
+        <item name="ringA">#B79BFF</item>
+        <item name="colorPrimary">#8B5CF6</item>
+        <item name="colorAccent">#8B5CF6</item>
+    </style>
+    <style name="Accent.Orange">
+        <item name="accentA">#E86A00</item>
+        <item name="ringA">#FFB066</item>
+        <item name="colorPrimary">#E86A00</item>
+        <item name="colorAccent">#E86A00</item>
+    </style>
+    <style name="Accent.Cyan">
+        <item name="accentA">#0A8FA3</item>
+        <item name="ringA">#4FD3E6</item>
+        <item name="colorPrimary">#0A8FA3</item>
+        <item name="colorAccent">#0A8FA3</item>
+    </style>
+    <style name="Accent.Pink">
+        <item name="accentA">#E11D74</item>
+        <item name="ringA">#FF7DB4</item>
+        <item name="colorPrimary">#E11D74</item>
+        <item name="colorAccent">#E11D74</item>
     </style>
 </resources>

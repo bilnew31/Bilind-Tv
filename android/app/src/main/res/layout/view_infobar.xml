@@ -82,7 +82,7 @@
                 android:id="@+id/ibLive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@color/accent"
+                android:background="?attr/accentA"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
                 android:text="@string/live_now"
