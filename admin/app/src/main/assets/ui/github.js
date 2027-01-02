@@ -112,7 +112,8 @@ const Git = (Core => {
         return { sha: await commit(cur.sha, entries, message), state };
       });
     }
-    return { info, load, check, save, history, restore };
+    const releases = () => call('GET', '/releases?per_page=100');
+    return { info, load, check, save, history, restore, releases };
   }
   return { make, GitError };
 })(typeof Core !== 'undefined' ? Core : require('./core.js'));

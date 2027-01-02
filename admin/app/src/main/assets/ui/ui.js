@@ -9,6 +9,7 @@ const App = (() => {
   // ---------- http ----------
   let hid = 0; const waiting = new Map();
   const api = (method, path, o) => new Promise(ok => { const id = ++hid; waiting.set(id, ok); Native.http(id, method, path, o.accept, o.body); });
+  const web = url => new Promise(ok => { const id = ++hid; waiting.set(id, ok); Native.fetch(id, url); });
   const git = Git.make(api, env.branch);
   const say = e => ({
     '0': 'ئینتەرنێت نینە. گرێدانێ سەحکە ۆ جارەکا دی تاقی بکە.', '-1': 'پێدڤیە PIN بهێتە نڤیسین.',
@@ -23,7 +24,7 @@ const App = (() => {
   const recompute = () => { const r = Core.apply(base.state, ops); view = r.state; skipped = r.skipped; };
   const persist = () => Native.saveDraft(JSON.stringify({ ops, images }));
   function push(op, msg) { ops = Core.addOp(ops, op); recompute(); gcImages(); persist(); toast(msg || 'هاتە زێدەکرن بۆ گوهرینان'); render(); }
-  function gcImages() { const used = new Set([...Core.images(view), ...ops.flatMap(o => [o.item, o.patch].filter(Boolean).flatMap(x => [x.logo, x.poster, x.image]))]); for (const p of Object.keys(images)) if (!used.has(p)) delete images[p]; }
+  function gcImages() { const used = new Set([...Core.images(view), ...ops.flatMap(o => [o.item, o.patch, o.k === 'cfg' ? { logo: o.key === 'logo' ? o.value : '' } : null].filter(Boolean).flatMap(x => [x.logo, x.poster, x.image]))]); for (const p of Object.keys(images)) if (!used.has(p)) delete images[p]; }
   const changed = id => ops.some(o => o.id === id || (o.item && o.item.id === id));
   const src = p => !p ? '' : /^https?:/.test(p) ? p : (images[p] || fresh[p]) ? `data:image/${p.endsWith('png') ? 'png' : 'jpeg'};base64,${images[p] || fresh[p]}` : RAW + p.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
 
@@ -116,13 +117,13 @@ const App = (() => {
   const catName = (k, id) => (Core.catsOf(view, k).find(c => c.id === id) || {}).name || id;
 
   function items() {
-    const l = Core.listOf(view, tab), full = tab === 'ch' ? Core.display(l) : l, n = q.trim().toLowerCase();
-    return full.map((c, i) => [c, i + 1]).filter(([c]) => (chip === 'all' || (chip === 'ku' ? Core.isKurdish(c) : c.category === chip)) && (!n || [c.name, c.title, c.original, c.url].some(x => (x || '').toLowerCase().includes(n))));
+    const l = Core.listOf(view, tab), full = tab === 'ch' ? Core.display(l, Core.pinnedOf(view)) : l, n = q.trim().toLowerCase();
+    return full.map((c, i) => [c, i + 1]).filter(([c]) => (chip === 'all' || (chip === 'hid' ? c.hidden : chip === 'ku' ? Core.isKurdish(c) : c.category === chip)) && (!n || [c.name, c.title, c.original, c.url].some(x => (x || '').toLowerCase().includes(n))));
   }
   function rowHtml([c, n], k) {
     const pic = k === 'ch' ? c.logo : k === 'fi' ? c.poster : c.image, sub = k === 'ch' ? catName('ch', c.category) : k === 'fi' ? `${c.year ? c.year + ' · ' : ''}${c.minutes || '؟'} خولەک · ${catName('fi', c.category)}` : '';
     const im = pic ? `<img class="lg ${k === 'fi' ? 'w' : ''}" loading="lazy" alt="" src="${esc(src(pic))}">` : `<div class="lg none">${esc((c.name || '?')[0])}</div>`;
-    return `<${sort ? 'div' : 'button'} class="row ${changed(c.id) ? 'new' : ''} ${picked === c.id ? 'pick' : ''}" data-id="${esc(c.id)}"><div class="no">${n}</div>${im}<div class="tx"><b>${esc(title(c))}</b><span>${esc(sub)}</span></div>${sort ? `<div class="mv"><button data-up aria-label="بۆ سەری">▲</button><button data-dn aria-label="بۆ خوارێ">▼</button><button data-to aria-label="بۆ ژمارە">#</button></div>` : ''}</${sort ? 'div' : 'button'}>`;
+    return `<${sort ? 'div' : 'button'} class="row ${changed(c.id) ? 'new' : ''} ${c.hidden ? 'hid' : ''} ${picked === c.id ? 'pick' : ''}" data-id="${esc(c.id)}"><div class="no">${n}</div>${im}<div class="tx"><b>${esc(title(c))}</b><span>${c.hidden ? '🙈 ڤەشارتی · ' : ''}${esc(sub)}</span></div>${sort ? `<div class="mv"><button data-up aria-label="بۆ سەری">▲</button><button data-dn aria-label="بۆ خوارێ">▼</button><button data-to aria-label="بۆ ژمارە">#</button></div>` : ''}</${sort ? 'div' : 'button'}>`;
   }
   function listInto() {
     const l = items(), box = $('.page', app);
@@ -134,7 +135,7 @@ const App = (() => {
     const top = keep ? ($('.page', app) || {}).scrollTop : 0;
     if (tab === 'ch' || tab === 'fi') {
       const l = Core.listOf(view, tab), cats = Core.catsOf(view, tab);
-      const chips = [['all', 'هەمی', l.length], ...(tab === 'ch' ? [['ku', 'کوردی', l.filter(Core.isKurdish).length]] : []), ...cats.map(c => [c.id, c.name, l.filter(x => x.category === c.id).length])].filter(c => c[2] || c[0] === chip);
+      const chips = [['all', 'هەمی', l.length], ...(tab === 'ch' ? [['ku', 'کوردی', l.filter(Core.isKurdish).length]] : []), ...cats.map(c => [c.id, c.name, l.filter(x => x.category === c.id).length]), ['hid', '🙈 ڤەشارتی', l.filter(x => x.hidden).length]].filter(c => c[2] || c[0] === chip);
       app.innerHTML = `<div class="top"><h1>${T[tab]}</h1>${tab === 'fi' && !sort ? '<button class="ib" data-list>لیستە</button>' : ''}<button class="ib ${sort ? 'on' : ''}" data-sort>${sort ? 'تمام' : 'ڕێزکرن'}</button>${sort ? '' : `<button class="ib add" data-add>+ زێدەکرن</button>`}</div>
         <div class="find"><input id="q" type="search" placeholder="ل ناڤی بگەڕە" value="${esc(q)}" aria-label="لێگەڕیان"></div><div class="chips">${chips.map(c => `<button class="chip ${c[0] === chip ? 'on' : ''}" data-chip="${esc(c[0])}">${esc(c[1])}<i>${c[2]}</i></button>`).join('')}</div><div class="page ${sort ? 'sorting' : ''}"></div>${nav()}`;
       listInto();
@@ -142,7 +143,7 @@ const App = (() => {
       const on = $('.chip.on', app); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
     } else if (tab === 'pr') {
       const today = new Date().toISOString().slice(0, 10);
-      app.innerHTML = `<div class="top"><h1>ڕیکلام</h1><button class="ib add" data-add>+ زێدەکرن</button></div><div class="page">${(view.channels.promos || []).map(p => `<div class="card" data-id="${esc(p.id)}"><img class="promo" alt="" src="${esc(src(p.image))}"><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><div style="flex:1"><b>${esc(p.title || 'بێ ناڤ')}</b><p class="mut">${!p.until ? 'هەردەم' : p.until < today ? '<span class="bad">ب دوماهی هات</span>' : 'هەتا ' + esc(p.until.split('-').reverse().join('/'))}</p></div><button class="ib" data-up aria-label="بۆ سەری">▲</button><button class="ib" data-edit>دەستکاری</button></div></div>`).join('') || '<p class="mut" style="padding:40px 0;text-align:center">چ ڕیکلام نینن. جهێ ڕیکلامێ د ئەپی دا ناهێتە نیشادان.</p>'}</div>${nav()}`;
+      app.innerHTML = `<div class="top"><h1>ڕیکلام</h1><button class="ib add" data-add>+ زێدەکرن</button></div><div class="page">${(view.channels.promos || []).map(p => `<div class="card" data-id="${esc(p.id)}"><img class="promo" alt="" src="${esc(src(p.image))}"><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><div style="flex:1"><b>${esc(p.title || 'بێ ناڤ')}</b><p class="mut">${p.from && p.from > today ? 'ژ ' + esc(p.from.split('-').reverse().join('/')) + ' دەست پێ دکەت · ' : ''}${!p.until ? 'هەردەم' : p.until < today ? '<span class="bad">ب دوماهی هات</span>' : 'هەتا ' + esc(p.until.split('-').reverse().join('/'))} · ${p.seconds || (view.channels.config || {}).promoSeconds || 8} چرکە</p></div><button class="ib" data-up aria-label="بۆ سەری">▲</button><button class="ib" data-edit>دەستکاری</button></div></div>`).join('') || '<p class="mut" style="padding:40px 0;text-align:center">چ ڕیکلام نینن. جهێ ڕیکلامێ د ئەپی دا ناهێتە نیشادان.</p>'}</div>${nav()}`;
     } else if (tab === 'hi') historyPage();
     else settings();
     if (keep && $('.page', app)) $('.page', app).scrollTop = top;
@@ -174,7 +175,7 @@ const App = (() => {
   function move(id, ref, after) {
     const l = Core.listOf(view, tab), a = l.find(c => c.id === id), b = l.find(c => c.id === ref);
     if (tab === 'ch') {
-      if (Core.PINNED.includes(id) || Core.PINNED.includes(ref)) return toast('Rudaw، K24 ۆ AVA هەردەم ل پێشیێ دمینن');
+      if (Core.pinnedOf(view).includes(id) || Core.pinnedOf(view).includes(ref)) return toast('ئەڤ کەنالە ژ یێن پێشیێ یە. ل «ڕێکخستن ← کەنالێن پێشیێ» بگوهۆڕە');
       if (Core.isKurdish(a) !== Core.isKurdish(b)) return toast('د ئەپی دا کەنالێن کوردی هەردەم بەری یێن بیانی نە');
     }
     picked = id;
@@ -182,7 +183,7 @@ const App = (() => {
     recompute(); persist(); render(true);
   }
   function moveSheet(id) {
-    const full = tab === 'ch' ? Core.display(Core.listOf(view, 'ch')) : Core.listOf(view, tab), cur = full.findIndex(c => c.id === id);
+    const full = tab === 'ch' ? Core.display(Core.listOf(view, 'ch'), Core.pinnedOf(view)) : Core.listOf(view, tab), cur = full.findIndex(c => c.id === id);
     open(`گوهاستن: ${esc(title(full[cur]))}`, `<label class="f"><span>ژمارا نوی (نوکە ${cur + 1} ژ ${full.length})</span><input id="no" type="number" inputmode="numeric" min="1" max="${full.length}"></label>`, [['بگوهێزە', 'p', () => {
       const n = Math.round(+$('#no').value); if (!(n >= 1 && n <= full.length)) return toast('ژمارەکێ د ناڤبەرا 1 ۆ ' + full.length + ' دا بنڤیسە');
       closeSheet(); if (n - 1 !== cur) move(id, full[n - 1].id, n - 1 > cur);
@@ -201,7 +202,7 @@ const App = (() => {
   function confirmSheet(t, text, yes, fn, back) { open(t, `<p style="white-space:pre-line">${esc(text)}</p>`, [[yes, 'dd', fn]], back); }
 
   // ---------- وێنە ----------
-  const SIZE = { logo: [256, 160, false], poster: [480, 270, true], image: [1280, 400, true] };
+  const SIZE = { brand: [512, 512, false], logo: [256, 160, false], poster: [480, 270, true], image: [1280, 400, true] };
   function pickImage(kind) {
     return new Promise((ok, no) => {
       const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
@@ -249,7 +250,7 @@ const App = (() => {
       ${!film && !old ? `<div class="f"><span>ل کیرێ بیت؟</span><div class="seg"><button type="button" data-ku="1" class="on">کوردی (ل پێشیێ)</button><button type="button" data-ku="0">بیانی</button></div></div>` : ''}
       ${imageField(film ? 'poster' : 'logo', film ? 'w' : '', film ? c.poster : c.logo, film ? 'وێنە (16:9)' : 'لۆگۆ', true)}
       ${film ? '' : `<details ${c.referer || c.userAgent ? 'open' : ''}><summary class="mut" style="min-height:44px">پتر (پترا جاران پێدڤی نینە)</summary><label class="f"><span>Referer</span><input id="rf" class="ltr" value="${esc(c.referer)}"></label><label class="f"><span>User-Agent</span><input id="ua" class="ltr" value="${esc(c.userAgent)}"></label></details>`}
-      ${old ? `<button class="btn d" id="dl" style="width:100%;margin-top:8px">ژێبرنا ${film ? 'فیلمی' : 'کەنالی'}</button>` : ''}`;
+      ${old ? `<button class="btn" id="hd" style="width:100%;margin-top:8px">${c.hidden ? '👁 دیسا دیار بکە' : '🙈 بڤەشێرە (بێی ژێبرن)'}</button><button class="btn d" id="dl" style="width:100%;margin-top:10px">ژێبرنا ${film ? 'فیلمی' : 'کەنالی'}</button>` : ''}`;
     const val = i => ($('#' + i) ? $('#' + i).value.trim() : '');
     open(old ? esc(c.name) : film ? 'فیلمەکێ نوی' : 'کەنالەکێ نوی', html, [[old ? 'گوهرینێ زێدە بکە' : 'زێدە بکە', 'p', () => {
       const url = val('u'), name = val('n');
@@ -281,18 +282,20 @@ const App = (() => {
       Native.test(url, val('n'), film, val('rf'), val('ua'));
     };
     $('#u').oninput = () => $('#rs').hidden = true;
+    if (old) $('#hd').onclick = () => { closeSheet(); push({ k: 'set', in: k, id, patch: { hidden: c.hidden ? null : true }, label: (c.hidden ? 'دیارکرنا «' : 'ڤەشارتنا «') + c.name + '»' }); };
     if (old) $('#dl').onclick = () => confirmSheet(film ? 'ژێبرنا فیلمی' : 'ژێبرنا کەنالی', `«${c.name}»\n\nدەمێ پاشەکەفت بکەی، ژ ئەپێ هەمی کەسان دچیت. پاشی ژ «زڤڕین» دشێی بزڤڕینی.`, 'بەلێ، ژێبە', () => { closeSheet(); push({ k: 'del', in: k, id, label: 'ژێبرنا «' + c.name + '»' }, 'هاتە زێدەکرن بۆ گوهرینان'); }, () => form(k, id));
   }
 
   function promoForm(id) {
     const old = id ? view.channels.promos.find(p => p.id === id) : null, p = old || {};
     open(old ? 'دەستکاریا ڕیکلامێ' : 'ڕیکلامەکا نوی', `${imageField('image', 'x', p.image, 'وێنە (1280×400 باشترە)', false)}<p class="mut" style="margin:-8px 0 16px">ئەگەر پیڤان جودا بیت، ڕەخێن وێنەی دهێنە بڕین. نڤیسینێ د ناڤەڕاستێ دا بهێلە.</p>
-      <label class="f"><span>ناڤێ ڕیکلامدەری</span><input id="n" value="${esc(p.title)}"></label><label class="f"><span>هەتا کیژ ڕۆژێ؟ (ڤالا = هەردەم)</span><input id="d" type="date" value="${esc(p.until)}"></label>
+      <label class="f"><span>ناڤێ ڕیکلامدەری</span><input id="n" value="${esc(p.title)}"></label><div style="display:flex;gap:12px"><label class="f" style="flex:1"><span>ژ ڕۆژا (ڤالا = نوکە)</span><input id="fr" type="date" value="${esc(p.from)}"></label><label class="f" style="flex:1"><span>هەتا ڕۆژا (ڤالا = هەردەم)</span><input id="d" type="date" value="${esc(p.until)}"></label></div><label class="f"><span>چەند چرکەیان بمینیت؟ (ڤالا = 8)</span><input id="sc" type="number" inputmode="numeric" min="3" max="120" value="${esc(p.seconds)}"></label>
       ${old ? '<button class="btn d" id="dl" style="width:100%">ژێبرنا ڕیکلامێ</button>' : ''}`, [[old ? 'گوهرینێ زێدە بکە' : 'زێدە بکە', 'p', () => {
-      const t = $('#n').value.trim(), f = { image: img.path, title: t, until: $('#d').value };
+      const t = $('#n').value.trim(), f = { image: img.path, title: t, until: $('#d').value, from: $('#fr').value || null, seconds: $('#sc').value ? Math.min(120, Math.max(3, parseInt($('#sc').value) || 8)) : null };
+      if (f.from && f.until && f.from > f.until) return toast('ڕۆژا دەستپێکێ دڤێت بەری یا دوماهیێ بیت');
       if (!f.image) return toast('وێنەیەکی هەلبژێرە');
-      if (old) { const patch = Object.fromEntries(Object.entries(f).filter(([a, v]) => v !== (old[a] || ''))); closeSheet(); if (Object.keys(patch).length) push({ k: 'set', in: 'pr', id, patch, label: 'دەستکاریا ڕیکلاما «' + t + '»' }); return; }
-      closeSheet(); push({ k: 'add', in: 'pr', item: { id: Core.newId('pr', t, 0, view.channels.promos || []), ...f }, label: 'ڕیکلاما نوی «' + t + '»' });
+      if (old) { const patch = Object.fromEntries(Object.entries(f).filter(([a, v]) => (v ?? '') !== (old[a] ?? ''))); closeSheet(); if (Object.keys(patch).length) push({ k: 'set', in: 'pr', id, patch, label: 'دەستکاریا ڕیکلاما «' + t + '»' }); return; }
+      closeSheet(); push({ k: 'add', in: 'pr', item: { id: Core.newId('pr', t, 0, view.channels.promos || []), ...Object.fromEntries(Object.entries(f).filter(([, v]) => v !== null)) }, label: 'ڕیکلاما نوی «' + t + '»' });
     }]]);
     const img = wireImage('image', 'promos', p.image);
     if (old) $('#dl').onclick = () => confirmSheet('ڤێ ڕیکلامێ ژێببەم؟', 'دەمێ پاشەکەفت بکەی، ژ ئەپێ هەمی کەسان دچیت.', 'بەلێ، ژێبە', () => { closeSheet(); push({ k: 'del', in: 'pr', id, label: 'ژێبرنا ڕیکلاما «' + (p.title || '') + '»' }); }, () => promoForm(id));
@@ -427,32 +430,221 @@ const App = (() => {
   }
 
   // ---------- ڕێکخستن ----------
+  const cfg = () => view.channels.config || {};
+  const setCfg = (key, value, label) => { ops = Core.addOp(ops, { k: 'cfg', key, value, label }); recompute(); gcImages(); persist(); render(true); };
+  const PAGES = () => [
+    ['ئەپێ Bilind TV', [['🗂', 'پۆلێن کەنالان', 'ناڤ، ڕەنگ، ئایکۆن، ڕێز، ڤەشارتن', groupsPage], ['🍿', 'پۆلێن فیلمان', 'زێدەکرن ۆ گوهۆڕینا ناڤی', () => catsPage()], ['📌', 'کەنالێن پێشیێ', Core.pinnedOf(view).length + ' کەنال', pinnedPage],
+      ['📣', 'پەیام بۆ بینەران', cfg().message ? cfg().message.text : 'چ پەیام نینن', messagePage], ['🎨', 'ڕەنگ ۆ لۆگۆ', (THEMES.find(t => t[0] === (cfg().theme || '')) || THEMES[0])[1], themePage], ['✏️', 'نڤیسینێن ئەپی', 'بخێرهاتن ۆ ناڤێن دوگمەیان', textsPage],
+      ['🌤', 'باژێرێن کەش ۆ هەوایێ', citiesOf().length + ' باژێر', citiesPage], ['🛟', 'سێرڤەرێ یەدەگ', (cfg().servers || [])[0] || 'هێشتا نینە', serverPage]]],
+    ['ئامراز', [['🔎', 'تاقیکرنا هەمی کەنالان', check && check.end ? `${check.bad.size} کار ناکەن` : 'دا بزانی کیژ کار ناکەن', checkPage], ['📊', 'ژمارا داگرتنێن ئەپی', 'ژ GitHub', statsPage]]],
+  ];
   function settings() {
     const ex = git.info.expires ? new Date(git.info.expires.replace(' UTC', 'Z').replace(' ', 'T')) : null, days = ex && !isNaN(ex) ? Math.ceil((ex - Date.now()) / 864e5) : null;
-    const catBox = k => `<div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><h2 style="flex:1">پۆلێن ${k === 'ch' ? 'کەنالان' : 'فیلمان'}</h2>${k === 'fi' || view.channels.dynamicGroups ? `<button class="ib" data-cadd="${k}">+ پۆل</button>` : ''}</div>${k === 'ch' && !view.channels.dynamicGroups ? '<p class="mut">بۆ زێدەکرن ۆ گوهۆڕینا ناڤێ پۆلێن کەنالان، پێدڤیە Bilind TV ب خۆ بهێتە نووکرن. تو دشێی هەر کەنالەکی بێخیە د کیژ پۆلێ دا بڤێی.</p>' : ''}${Core.catsOf(view, k).map(c => { const n = Core.listOf(view, k).filter(x => x.category === c.id).length, ed = k === 'fi' || view.channels.dynamicGroups; return `<div class="ch"><div>${esc(c.name)} <span class="mut">${n}</span></div>${ed ? `<button data-ced="${k}|${esc(c.id)}" style="color:var(--ink);width:auto;padding:0 14px;font-size:14px">دەستکاری</button>` : ''}</div>`; }).join('')}</div>`;
+    const P = PAGES();
     app.innerHTML = `<div class="top"><h1>ڕێکخستن</h1><button class="ib" data-lock>قفلکرن</button></div><div class="page">
       ${days !== null && days < 21 ? `<div class="warn">توکن پشتی ${Math.max(0, days)} ڕۆژان ب دوماهی دهێت. توکنەکێ نوی دانە.</div>` : ''}
-      <div class="card"><h2>گرێدان</h2><p class="mut ltr" style="text-align:start">${esc(env.repo)}${env.branch !== 'main' ? ' · ' + esc(env.branch) : ''}</p>${days !== null ? `<p class="mut">توکن هەتا ${when(ex).split('  ')[0]} کار دکەت</p>` : ''}<div style="display:flex;gap:10px;margin-top:12px"><button class="btn" data-tok>توکنەکێ نوی</button><button class="btn" data-pin>گوهۆڕینا PIN</button></div><button class="btn" data-ref style="width:100%;margin-top:10px">لیستان ژ نوی بخوینە</button></div>
-      ${catBox('fi')}${catBox('ch')}<p class="mut" style="text-align:center">Bilind Admin ${esc(env.version)}</p></div>${nav()}`;
+      ${P.map(([t, l], a) => `<h2 class="sec">${t}</h2><div class="card lst">${l.map(([i, n, d], b) => `<button class="row" data-pg="${a}.${b}"><div class="em">${i}</div><div class="tx"><b>${n}</b><span>${esc(d)}</span></div><div class="no">‹</div></button>`).join('')}</div>`).join('')}
+      <h2 class="sec">ئەپێ ئەدمین</h2><div class="card"><p class="mut ltr" style="text-align:right">${esc(env.repo)}${env.branch !== 'main' ? ' · ' + esc(env.branch) : ''}</p>${days !== null ? `<p class="mut">توکن هەتا ${when(ex).split('  ')[0]} کار دکەت</p>` : ''}<div style="display:flex;gap:10px;margin-top:12px"><button class="btn" data-tok>توکنەکێ نوی</button><button class="btn" data-pin>گوهۆڕینا PIN</button></div><button class="btn" data-ref style="width:100%;margin-top:10px">لیستان ژ نوی بخوینە</button></div>
+      <p class="mut" style="text-align:center">Bilind Admin ${esc(env.version)} · ڕێکخستنێن Bilind TV ژ v6.5 ۆ پێڤە کار دکەن</p></div>${nav()}`;
+    $$('[data-pg]', app).forEach(b => b.onclick = () => { const [x, y] = b.dataset.pg.split('.'); P[x][1][y][3](); });
     $('[data-lock]', app).onclick = () => { Native.lock(); start(); };
     $('[data-tok]', app).onclick = () => tokenPage(true);
     $('[data-ref]', app).onclick = refresh;
     $('[data-pin]', app).onclick = () => pinPad('PINا نوکە', 'بەری هینگێ PINا کەڤن بنڤیسە', p => { if (!Native.unlock(p)) return 'PIN خەلەتە'; newPin(() => { toast('PIN هاتە گوهۆڕین'); render(); }, () => render()); }, { cancel: () => render() });
-    $$('[data-cadd]', app).forEach(b => b.onclick = () => catForm(b.dataset.cadd));
-    $$('[data-ced]', app).forEach(b => b.onclick = () => catForm(...b.dataset.ced.split('|')));
   }
+  const note = '<p class="mut" style="margin:14px 0">ژ بیر نەکە: پشتی گوهۆڕینێ «پاشەکەفتکرن» بکوتە.</p>';
+  /* ▲▼ بۆ لیستێن بچووک */
+  function wireMoves(list, save) {
+    $$('[data-mu],[data-md]', sheet).forEach(b => b.onclick = () => { const i = +(b.dataset.mu ?? b.dataset.md), j = i + ('mu' in b.dataset ? -1 : 1); if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; save(list); });
+  }
+  const mv = i => `<div class="mv"><button data-mu="${i}" aria-label="بۆ سەری">▲</button><button data-md="${i}" aria-label="بۆ خوارێ">▼</button></div>`;
+  const keepTop = fn => { const t = $('.page', sheet) ? $('.page', sheet).scrollTop : 0; fn(); if ($('.page', sheet)) $('.page', sheet).scrollTop = t; };
+
+  // پۆلێن کەنالان
+  const saveGroups = (g, label) => setCfg('groups', g.map(x => { const o = { id: x.id, name: x.name, icon: x.icon, color: x.color }; if (x.hidden) o.hidden = true; if (x.subs) o.subs = x.subs; return o; }), label);
+  function groupsPage() {
+    const g = Core.groupsOf(view);
+    open('پۆلێن کەنالان', `${g.map((x, i) => `<div class="row ${x.hidden ? 'hid' : ''}"><button class="gi" data-ge="${i}" style="background:${esc(x.color)}">${esc(x.icon)}</button><button class="tx" data-ge="${i}"><b>${esc(x.name)}</b><span>${x.hidden ? '🙈 ڤەشارتی' : Core.isCustom(x.id) ? Core.listOf(view, 'ch').filter(c => c.category === x.id).length + ' کەنال · یا تە' : ''}</span></button>${mv(i)}</div>`).join('')}${note}`, [['+ پۆلەکا نوی', 'p', () => groupForm()]]);
+    $$('[data-ge]', sheet).forEach(b => b.onclick = () => groupForm(g[+b.dataset.ge].id));
+    wireMoves(g, l => keepTop(() => { saveGroups(l, 'ڕێزا پۆلێن کەنالان'); groupsPage(); }));
+  }
+  const COLORS = ['#FF3D5A', '#E11D74', '#DC2626', '#FF8A00', '#F59E0B', '#12A36B', '#059669', '#0D9488', '#0EA5B7', '#2F6BFF', '#8B5CF6', '#64748B'];
+  const ICONS = ['📺', '🎬', '🎭', '🎮', '🏆', '🎤', '📚', '🍳', '🏥', '🌾', '🐾', '💼', '👨‍👩‍👧', '🕌', '⭐', '🔥'];
+  function groupForm(id) {
+    const all = Core.groupsOf(view), old = id && all.find(x => x.id === id), x = old || { icon: '📺', color: COLORS[9], name: '' }, own = !old || Core.isCustom(id);
+    let color = x.color; const used = own && old ? Core.listOf(view, 'ch').filter(c => c.category === id).length : 0;
+    const arc = id === 'ar' ? Core.catsOf(view, 'ch').filter(c => c.id.startsWith('ar_')) : [], subs = x.subs || Core.AR_SUBS;
+    open(old ? esc(x.name) : 'پۆلەکا نوی', `<label class="f"><span>ناڤ</span><input id="n" value="${esc(x.name)}"></label>
+      <div class="f"><span>ئایکۆن</span><div class="pal">${ICONS.map(i => `<button type="button" data-ic="${i}">${i}</button>`).join('')}</div><input id="ic" style="margin-top:10px" value="${esc(x.icon)}" aria-label="ئایکۆن"></div>
+      <div class="f"><span>ڕەنگ</span><div class="pal">${[...new Set([...COLORS, x.color])].map(c => `<button type="button" data-co="${c}" class="${c === color ? 'on' : ''}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div></div>
+      ${arc.length ? `<div class="f"><span>دوگمەیێن بچووک د پۆلێ دا</span>${arc.map(c => { const s = subs.find(z => z.id === c.id); return `<div class="ch"><input type="checkbox" class="cb" data-sb="${esc(c.id)}" ${s ? 'checked' : ''} aria-label="${esc(c.name)}"><input data-sn="${esc(c.id)}" value="${esc(s ? s.name : c.name)}" aria-label="ناڤ"></div>`; }).join('')}</div>` : ''}
+      ${old && id !== 'ku' ? `<button class="btn" id="hd" style="width:100%">${x.hidden ? '👁 دیسا دیار بکە' : '🙈 پۆلێ بڤەشێرە'}</button><p class="mut" style="margin-top:6px">کەنالێن وێ د «گەڕیان» ۆ پۆلێن دی دا دمینن.</p>` : ''}
+      ${own ? (old ? (used ? `<p class="mut">${used} کەنال د ڤێ پۆلێ دا نە، لەو ناهێتە ژێبرن.</p>` : '<button class="btn d" id="dl" style="width:100%;margin-top:10px">ژێبرنا پۆلێ</button>') : '<p class="mut">پشتی چێکرنێ، د فۆرما کەنالی دا ڤێ پۆلێ هەلبژێرە. پۆلا ڤالا د ئەپی دا دیار نابیت.</p>') : ''}`, [[old ? 'گوهرینێ زێدە بکە' : 'زێدە بکە', 'p', () => {
+      const name = $('#n').value.trim(), icon = $('#ic').value.trim() || '📺'; if (!name) return toast('ناڤی بنڤیسە');
+      if (all.some(z => z.name === name && z.id !== id)) return toast('ئەڤ ناڤە یێ هەی');
+      if (arc.length) x.subs = arc.filter(c => $(`[data-sb="${c.id}"]`).checked).map(c => ({ id: c.id, name: $(`[data-sn="${c.id}"]`).value.trim() || c.name }));
+      if (old) Object.assign(x, { name, icon, color }); else all.push({ id: 'g-' + Date.now().toString(36), name, icon, color });
+      saveGroups(all, (old ? 'دەستکاریا پۆلا «' : 'پۆلا نوی «') + name + '»'); groupsPage();
+    }]], groupsPage);
+    $$('[data-ic]', sheet).forEach(b => b.onclick = () => $('#ic').value = b.dataset.ic);
+    $$('[data-co]', sheet).forEach(b => b.onclick = () => { color = b.dataset.co; $$('[data-co]', sheet).forEach(z => z.classList.toggle('on', z === b)); });
+    if ($('#hd')) $('#hd').onclick = () => { if (x.hidden) delete x.hidden; else x.hidden = true; saveGroups(all, (x.hidden ? 'ڤەشارتنا پۆلا «' : 'دیارکرنا پۆلا «') + x.name + '»'); groupsPage(); };
+    if ($('#dl')) $('#dl').onclick = () => { saveGroups(all.filter(z => z.id !== id), 'ژێبرنا پۆلا «' + x.name + '»'); groupsPage(); };
+  }
+
+  // پۆلێن فیلمان
+  function catsPage() {
+    const c = Core.catsOf(view, 'fi');
+    open('پۆلێن فیلمان', `${c.map(x => `<button class="row" data-ced="${esc(x.id)}"><div class="tx"><b>${esc(x.name)}</b><span>${Core.listOf(view, 'fi').filter(f => f.category === x.id).length} فیلم</span></div><div class="no">‹</div></button>`).join('')}${note}`, [['+ پۆلەکا نوی', 'p', () => catForm('fi')]]);
+    $$('[data-ced]', sheet).forEach(b => b.onclick = () => catForm('fi', b.dataset.ced));
+  }
+
+  // کەنالێن پێشیێ
+  function pinnedPage() {
+    const ch = Core.listOf(view, 'ch'), ids = Core.pinnedOf(view).filter(i => ch.some(c => c.id === i)), save = l => { setCfg('pinned', l, 'کەنالێن پێشیێ'); pinnedPage(); };
+    open('کەنالێن پێشیێ', `<p class="mut" style="margin-bottom:8px">ئەڤ کەنالێن کوردی د هەر ڕێزەکێ دا بەری هەمیان دهێنە نیشادان.</p>${ids.map((id, i) => { const c = ch.find(z => z.id === id); return `<div class="row"><div class="no">${i + 1}</div><div class="tx"><b>${esc(c.name)}</b></div>${mv(i)}<button class="xb" data-px="${i}" aria-label="ژ پێشیێ ڕاکە">✕</button></div>`; }).join('')}
+      <label class="f" style="margin-top:16px"><span>زێدەکرن</span><input id="pq" placeholder="ناڤێ کەنالەکێ کوردی"></label><div id="pr"></div>${note}`);
+    wireMoves(ids, save);
+    $$('[data-px]', sheet).forEach(b => b.onclick = () => { if (ids.length < 2) return toast('کێمتر ژ ئێکێ نابیت'); ids.splice(+b.dataset.px, 1); save(ids); });
+    $('#pq').oninput = e => { const q = e.target.value.trim().toLowerCase(), l = q ? ch.filter(c => Core.isKurdish(c) && !c.hidden && !ids.includes(c.id) && c.name.toLowerCase().includes(q)).slice(0, 6) : [];
+      $('#pr').innerHTML = l.map(c => `<button class="row" data-pa="${esc(c.id)}"><div class="tx"><b>${esc(c.name)}</b></div><div class="no">+</div></button>`).join('') || (q ? '<p class="mut">چ نەهاتە دیتن.</p>' : '');
+      $$('[data-pa]', sheet).forEach(b => b.onclick = () => ids.length >= 10 ? toast('هەتا 10 کەنالان') : save([...ids, b.dataset.pa])); };
+  }
+
+  // پەیام
+  function messagePage() {
+    const m = cfg().message || {};
+    open('پەیام بۆ بینەران', `<label class="f"><span>پەیام</span><textarea id="n" rows="3" maxlength="160" placeholder="بۆ نموونە: جەژنا وە پیرۆز بیت 🎉">${esc(m.text)}</textarea></label>
+      <div style="display:flex;gap:12px"><label class="f" style="flex:1"><span>ژ ڕۆژا (ڤالا = نوکە)</span><input id="fr" type="date" value="${esc(m.from)}"></label><label class="f" style="flex:1"><span>هەتا ڕۆژا (ڤالا = هەردەم)</span><input id="un" type="date" value="${esc(m.until)}"></label></div>
+      <p class="mut">ل سەرێ ئەپی ب ڕەنگێ سەرەکی دیار دبیت، دەمێ بینەر ئەپی ڤەدکەت.</p>${cfg().message ? '<button class="btn d" id="dl" style="width:100%;margin-top:14px">ژێبرنا پەیامێ</button>' : ''}`, [['دانانا پەیامێ', 'p', () => {
+      const text = $('#n').value.trim().replace(/\s+/g, ' '), from = $('#fr').value, until = $('#un').value; if (!text) return toast('پەیامێ بنڤیسە'); if (from && until && from > until) return toast('ڕۆژا دەستپێکێ دڤێت بەری یا دوماهیێ بیت');
+      closeSheet(); setCfg('message', { text, from, until }, 'پەیام «' + text.slice(0, 30) + '»'); toast('هاتە زێدەکرن بۆ گوهرینان');
+    }]]);
+    if ($('#dl')) $('#dl').onclick = () => { closeSheet(); setCfg('message', null, 'ژێبرنا پەیامێ'); toast('هاتە زێدەکرن بۆ گوهرینان'); };
+  }
+
+  // ڕەنگ ۆ لۆگۆ
+  const THEMES = [['', 'سۆر (یێ ئەسلی)', '#FF3D5A'], ['blue', 'شین', '#2F6BFF'], ['green', 'کەسک', '#0F9D63'], ['purple', 'مۆر', '#8B5CF6'], ['orange', 'پرتەقالی', '#E86A00'], ['cyan', 'فیرۆزەیی', '#0A8FA3'], ['pink', 'پەمبەیی', '#E11D74']];
+  function themePage() {
+    let t = cfg().theme || '';
+    open('ڕەنگ ۆ لۆگۆ', `<div class="f"><span>ڕەنگێ سەرەکی (مێنیو، دوگمە، پەیام)</span><div class="thm">${THEMES.map(x => `<button type="button" data-th="${x[0]}" class="${x[0] === t ? 'on' : ''}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('')}</div></div>
+      ${imageField('brand', 'sq', cfg().logo, 'لۆگۆیێ ناڤ ئەپی (چارگۆشە، PNG)', false)}${cfg().logo ? '<button class="btn" id="lr" style="width:100%;margin:-4px 0 14px">زڤڕین بۆ لۆگۆیێ ئەسلی</button>' : ''}
+      <p class="mut">ڕەنگ جارا دووێ یا ڤەکرنا ئەپی دیار دبیت. ئایکۆنا ل سەر شاشەیا تەلەفزیۆنێ ناهێتە گوهۆڕین.</p>`, [['گوهرینێ زێدە بکە', 'p', () => {
+      const old = cfg().theme || '', logo = cfg().logo || ''; closeSheet();
+      if (img.path !== logo) setCfg('logo', img.path || null, 'لۆگۆیێ ناڤ ئەپی');      // بەری ڕەنگی: دا وێنە نەهێتە پاقژکرن
+      if (t !== old) setCfg('theme', t || null, 'ڕەنگێ سەرەکی: ' + THEMES.find(x => x[0] === t)[1]);
+      toast(t !== old || img.path !== logo ? 'هاتە زێدەکرن بۆ گوهرینان' : 'چ نەهاتە گوهۆڕین');
+    }]]);
+    const img = wireImage('brand', 'logos', cfg().logo);
+    $$('[data-th]', sheet).forEach(b => b.onclick = () => { t = b.dataset.th; $$('[data-th]', sheet).forEach(z => z.classList.toggle('on', z === b)); });
+    if ($('#lr')) $('#lr').onclick = () => { img.path = ''; $('#im').hidden = true; $('#ph').hidden = false; $('#lr').hidden = true; };
+  }
+
+  // نڤیسین
+  const TEXTS = [['welcome', 'پەیاما بخێرهاتنێ', 'بخێر بێی بۆ Bilind TV · {n} کەنال · {k} کەنالێت کوردی'], ['tab_home', 'دوگمە: سەرەکی', 'سەرەکی'], ['tab_cats', 'دوگمە: پۆلێن', 'پۆلێن'], ['tab_films', 'دوگمە: فیلم', 'فیلم'], ['tab_quran', 'دوگمە: قورئان', 'ئایینی و قورئان'], ['tab_kids', 'دوگمە: زارۆک', 'زارۆک'],
+    ['tab_search', 'دوگمە: گەڕیان', 'گەڕیان'], ['tab_fav', 'دوگمە: دلخواز', 'دلخواز'], ['tab_settings', 'دوگمە: ڕێکخستن', 'ڕێکخستن'], ['row_recent', 'ڕێزا دوماهیک کەنالان', '▶ دوماهیک کەنالێت تە دیتین'], ['row_kurdish', 'ڕێزا کوردی', 'کەنالێت کوردی']];
+  function textsPage() {
+    const t = cfg().texts || {};
+    open('نڤیسینێن ئەپی', `<p class="mut" style="margin-bottom:12px">خانەیا ڤالا = نڤیسینا ئەسلی. <span class="ltr">{n}</span> ژمارا کەنالانە ۆ <span class="ltr">{k}</span> یا کەنالێن کوردی. ناڤێن دوگمەیان کورت بهێلە.</p>${TEXTS.map(([k, l, d]) => `<label class="f"><span>${l}</span><input data-tx="${k}" value="${esc(t[k])}" placeholder="${esc(d)}" maxlength="${k === 'welcome' ? 90 : k[0] === 'r' ? 40 : 18}"></label>`).join('')}`, [['گوهرینێ زێدە بکە', 'p', () => {
+      const v = {}; $$('[data-tx]', sheet).forEach(i => { if (i.value.trim()) v[i.dataset.tx] = i.value.trim(); }); closeSheet();
+      if (JSON.stringify(v) === JSON.stringify(t)) return toast('چ نەهاتە گوهۆڕین');
+      setCfg('texts', Object.keys(v).length ? v : null, 'نڤیسینێن ئەپی'); toast('هاتە زێدەکرن بۆ گوهرینان');
+    }]]);
+  }
+
+  // باژێر
+  const CITIES = [['دهۆک', 36.867, 42.988], ['زاخۆ', 37.144, 42.687], ['ئامێدی', 37.092, 43.487], ['ئاکرێ', 36.741, 43.893], ['سێمێل', 36.858, 42.851], ['هەولێر', 36.191, 44.009], ['سلێمانی', 35.557, 45.435], ['کەرکووک', 35.468, 44.392], ['هەڵەبجە', 35.178, 45.986], ['سۆران', 36.653, 44.544], ['ڕانیە', 36.255, 44.883], ['دەربەندیخان', 35.113, 45.693]].map(([name, lat, lon]) => ({ name, lat, lon }));
+  /* باژێرێن ئامادە: گەڕیان ب ئینگلیزی گەلەک جاران باژێرێن کوردی نابینیت */
+  const MORE = [['شێخان', 36.69, 43.35], ['بەردەڕەش', 36.5, 43.58], ['شەنگال', 36.32, 41.87], ['کۆیە', 36.08, 44.63], ['ڕواندز', 36.61, 44.52], ['شەقڵاوە', 36.41, 44.32], ['کەلار', 34.63, 45.32], ['چەمچەماڵ', 35.53, 44.83], ['قەڵادزێ', 36.18, 45.12], ['خانەقین', 34.35, 45.39], ['مووسڵ', 36.34, 43.13], ['بەغدا', 33.31, 44.37],
+    ['ئامەد', 37.91, 40.24], ['وان', 38.5, 43.38], ['قامیشلۆ', 37.05, 41.23], ['کۆبانی', 36.89, 38.35], ['مەهاباد', 36.76, 45.72], ['ورمێ', 37.55, 45.07], ['سنە', 35.31, 47], ['کرماشان', 34.31, 47.06]];
+  const citiesOf = () => Core.clone(cfg().cities || CITIES);
+  function citiesPage() {
+    const c = citiesOf(), save = (l, t) => { setCfg('cities', l, t || 'باژێرێن کەش ۆ هەوایێ'); citiesPage(); };
+    open('باژێرێن کەش ۆ هەوایێ', `<p class="mut" style="margin-bottom:6px">یێ ئێکێ بۆ بینەرێن نوی دهێتە نیشادان.</p>${c.map((x, i) => `<div class="row"><div class="no">${i + 1}</div><div class="tx"><b>${esc(x.name)}</b></div>${mv(i)}<button class="xb" data-cx="${i}" aria-label="ژێبە">✕</button></div>`).join('')}${note}`, [['+ باژێرەکێ نوی', 'p', () => cityForm(c, save)]]);
+    wireMoves(c, l => keepTop(() => save(l)));
+    $$('[data-cx]', sheet).forEach(b => b.onclick = () => { if (c.length < 2) return toast('کێمتر ژ ئێکێ نابیت'); const [x] = c.splice(+b.dataset.cx, 1); keepTop(() => save(c, 'ژێبرنا باژێرێ «' + x.name + '»')); });
+  }
+  function cityForm(list, save) {
+    let pick = null;
+    const more = [...CITIES.map(c => [c.name, c.lat, c.lon]), ...MORE].filter(x => !list.some(c => c.name === x[0]));
+    open('باژێرەکێ نوی', `<div class="f"><span>ئێکێ ئامادە هەلبژێرە</span><div class="wrap">${more.map((x, i) => `<button type="button" class="chip" data-mo="${i}">${esc(x[0])}</button>`).join('')}</div></div><label class="f"><span>یان لێ بگەڕە (ب ئینگلیزی یان عەرەبی)</span><input id="cq" dir="auto" placeholder="Shekhan / شيخان"></label><p class="mut" style="margin:-10px 0 12px">وەلاتی سەحکە. ئەگەر نەهاتە دیتن، ژمارێن جهی ژ Google Maps پێڤە بکە: <span class="ltr">36.69, 43.35</span></p><button class="btn" id="cg" style="width:100%">گەڕیان</button><div id="cr" style="margin:10px 0 16px"></div><label class="f"><span>ناڤ د ئەپی دا (ب کوردی)</span><input id="n"></label>`, [['زێدە بکە', 'p', () => {
+      const name = $('#n').value.trim(); if (!pick) return toast('بەری هینگێ جهەکی هەلبژێرە'); if (!name) return toast('ناڤی بنڤیسە'); if (list.some(x => x.name === name)) return toast('ئەڤ باژێرە یێ هەی');
+      save([...list, { name, lat: pick[0], lon: pick[1] }], 'باژێرێ نوی «' + name + '»');
+    }]], citiesPage);
+    $$('[data-mo]', sheet).forEach(b => b.onclick = () => { const x = more[+b.dataset.mo]; save([...list, { name: x[0], lat: x[1], lon: x[2] }], 'باژێرێ نوی «' + x[0] + '»'); });
+    $('#cg').onclick = async () => {
+      const q = $('#cq').value.trim(); if (q.length < 2) return;
+      const g = q.match(/^(-?\d+(?:\.\d+)?)\s*[,،]\s*(-?\d+(?:\.\d+)?)$/); if (g && Math.abs(g[1]) <= 90 && Math.abs(g[2]) <= 180) { pick = [+g[1], +g[2]]; $('#cr').innerHTML = '<p class="good">جهـ هاتە وەرگرتن. نوکە ناڤی بنڤیسە.</p>'; return; }
+      $('#cr').innerHTML = '<p class="mut">لێ دگەڕیێت…</p>';
+      const r = await web('https://geocoding-api.open-meteo.com/v1/search?count=40&language=' + (/[\u0600-\u06ff]/.test(q) ? 'ar' : 'en') + '&name=' + encodeURIComponent(q)); if (!$('#cr')) return;
+      let l = []; try { l = JSON.parse(r.body).results || []; } catch (e) {}
+      // عیراق ۆ جیران ل پێشیێ: هەمان ناڤ ل گەلەک وەلاتان هەیە
+      const near = ['IQ', 'TR', 'SY', 'IR']; l = l.map((x, i) => [x, near.includes(x.country_code) ? near.indexOf(x.country_code) : 9, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]).slice(0, 8);
+      $('#cr').innerHTML = l.map((x, i) => `<button class="row" data-ci="${i}"><div class="tx"><b>${esc(x.name)}</b><span>${esc([x.admin1, x.country].filter(Boolean).join(' · '))}</span></div></button>`).join('') || `<p class="mut">${r.code ? 'چ نەهاتە دیتن. ب نڤیسینەکا دی تاقی بکە.' : 'ئینتەرنێت نینە.'}</p>`;
+      $$('[data-ci]', sheet).forEach(b => b.onclick = () => { const x = l[+b.dataset.ci]; pick = [+x.latitude.toFixed(3), +x.longitude.toFixed(3)]; $$('[data-ci]', sheet).forEach(z => z.classList.toggle('pick', z === b)); if (!$('#n').value) $('#n').value = x.name; });
+    };
+  }
+
+  // سێرڤەرێ یەدەگ
+  function serverPage() {
+    const s = (cfg().servers || [])[0] || '';
+    open('سێرڤەرێ یەدەگ', `<p class="mut" style="margin-bottom:12px">ئەگەر GitHub کار نەکەت، ئەپ لیست ۆ وێنەیان ژ ڤێرێ دخوینیت. بۆ نموونە ناڤونیشانێ Cloudflare Pages.</p><label class="f"><span>ناڤونیشان</span><input id="u" class="ltr" inputmode="url" autocapitalize="off" value="${esc(s)}" placeholder="https://bilind-tv.pages.dev"></label><p class="msg" role="status"></p>${s ? '<button class="btn d" id="dl" style="width:100%;margin-top:10px">ژێبرنا سێرڤەری</button>' : ''}`, [['پشکنین ۆ زێدەکرن', 'p', async b => {
+      const u = $('#u').value.trim().replace(/\/+$/, ''), m = $('.msg', sheet); if (!/^https:\/\/\S+\.\S+$/.test(u)) return toast('ناڤونیشان دڤێت ب https:// دەست پێ بکەت');
+      b.disabled = true; m.className = 'msg mut'; m.textContent = 'دهێتە پشکنین…'; const r = await web(u + '/channels.json'); if (!$('#u')) return; b.disabled = false;
+      let n = 0; try { n = JSON.parse(r.body).channels.length; } catch (e) {}
+      if (!n) { m.className = 'msg bad'; m.textContent = 'لیستا کەنالان ل ڤی ناڤونیشانی نەهاتە دیتن.'; return; }
+      closeSheet(); setCfg('servers', [u], 'سێرڤەرێ یەدەگ'); toast(`باشە: ${n} کەنال ل وێرێ هەنە`);
+    }]]);
+    if ($('#dl')) $('#dl').onclick = () => { closeSheet(); setCfg('servers', null, 'ژێبرنا سێرڤەرێ یەدەگ'); toast('هاتە زێدەکرن بۆ گوهرینان'); };
+  }
+
+  // ژمارا داگرتنێن
+  async function statsPage() {
+    open('ژمارا داگرتنێن ئەپی', '<div class="load"><div class="spin"></div></div>');
+    try {
+      const r = await git.releases(); if (sheet.hidden || !$('.load', sheet)) return;
+      const l = r.map(x => ({ n: x.name || x.tag_name, d: x.published_at, c: (x.assets || []).filter(a => a.name === 'Bilind-TV.apk').reduce((a, b) => a + b.download_count, 0) }));
+      $('.page', sheet).innerHTML = `<div class="card" style="text-align:center"><div class="big">${l.reduce((a, b) => a + b.c, 0)}</div><p class="mut">هەمی داگرتن</p></div>${l.slice(0, 12).map(x => `<div class="ch"><div>${esc(x.n)}<br><span class="mut">${when(x.d).split('  ')[0]}</span></div><b>${x.c}</b></div>`).join('')}<p class="mut" style="margin-top:14px">ئەڤە ژمارا داگرتنێ یە، نە یا کەسان: هەر ئاپدەیتەک ژی دهێتە هژمارتن، ۆ ئێک کەس دشێت پتر ژ جارەکێ داگریت.</p>`;
+    } catch (e) { if (!sheet.hidden) $('.page', sheet).innerHTML = `<p class="bad" style="white-space:pre-line">${esc(say(e))}</p>`; }
+  }
+
+  // ---------- تاقیکرنا هەمی کەنالان ----------
+  let check = null, onCheckCb = null;       // {total, done, bad: Map(id → خەلەتی), end}
+  function runCheck(list) {
+    list = list || Core.listOf(view, 'ch').filter(c => !c.hidden);
+    check = { total: list.length, done: 0, bad: new Map(), end: false }; Native.keepOn(true);
+    onCheckCb = r => { if (r.done) { check.end = true; Native.keepOn(false); onCheckCb = null; if (onCheckPage()) checkPage(); return; } check.done++; if (r.err) check.bad.set(r.id, r.err); if (onCheckPage()) { $('#ck').textContent = `${check.done} ژ ${check.total}`; $('#cb').style.width = check.done / check.total * 100 + '%'; $('#cn').textContent = check.bad.size ? `${check.bad.size} کار ناکەن` : ''; } };
+    Native.startCheck(JSON.stringify(list.map(c => ({ id: c.id, url: c.url, referer: c.referer || '', agent: c.userAgent || '' })))); checkPage();
+  }
+  const onCheckPage = () => !sheet.hidden && !!$('#ck');
+  function checkPage() {
+    const ch = Core.listOf(view, 'ch');
+    if (!check) return open('تاقیکرنا هەمی کەنالان', `<p>ئەپ لینکێ هەر ${ch.filter(c => !c.hidden).length} کەنالان تاقی دکەت ۆ لیستەکا یێن کار ناکەن نیشا تە ددەت. چەند خولەکەک پێ دچیت.</p><p class="mut" style="margin-top:10px">چ کەنال ب خۆ ناهێنە ژێبرن یان ڤەشارتن: بڕیار یا تە یە.</p>`, [['دەست پێ بکە', 'p', () => runCheck()]]);
+    if (!check.end) return open('تاقیکرن…', `<div class="load" style="height:50vh"><div class="big" id="ck">${check.done} ژ ${check.total}</div><div class="bar"><i id="cb" style="width:${check.done / check.total * 100}%"></i></div><p class="bad" id="cn"></p><p class="mut">ژ ئەپی دەرنەکەڤە هەتا ب دوماهی بهێت.</p></div>`, [['ڕاوەستە', '', () => { Native.stopCheck(); Native.keepOn(false); onCheckCb = null; check.end = true; check.part = check.done < check.total; checkPage(); }]]);
+    const l = [...check.bad].map(([id, err]) => [ch.find(c => c.id === id), err]).filter(x => x[0]), vis = l.filter(x => !x[0].hidden), net = check.done > 20 && l.length > check.done * .6;
+    open(`${l.length} کەنال کار ناکەن`, `${check.part ? `<div class="warn">تنێ ${check.done} ژ ${check.total} هاتنە تاقیکرن.</div>` : ''}${net ? '<div class="warn">گەلەک کەنال بەرسڤێ نادەن. دبیت ئینتەرنێتا تە لاواز بیت: پشتی دەمەکی جارەکا دی تاقی بکە.</div>' : ''}${l.length ? `<p class="mut" style="margin-bottom:6px">دبیت هندەک تنێ نوکە گرتی بن. بەری بڕیارێ ب ▶ سەحکێ.</p>${l.map(([c, e]) => `<div class="row ${c.hidden ? 'hid' : ''}"><button class="tx" data-ko="${esc(c.id)}"><b>${esc(c.name)}</b><span class="${c.hidden ? '' : 'bad'}">${c.hidden ? '🙈 ڤەشارتی' : esc(e)}</span></button><div class="mv"><button data-kt="${esc(c.id)}" aria-label="تاقیکرن">▶</button><button data-kh="${esc(c.id)}" aria-label="${c.hidden ? 'دیار بکە' : 'بڤەشێرە'}">${c.hidden ? '👁' : '🙈'}</button></div></div>`).join('')}${vis.length > 1 && !net ? `<button class="btn" id="ka" style="width:100%;margin-top:16px">هەر ${vis.length} هەمیان بڤەشێرە</button>` : ''}${note}` : '<p class="good">هەمی کەنال بەرسڤێ ددەن ✅</p>'}`,
+      [['هەمیان ژ نوی تاقی بکە', '', () => runCheck()], ...(l.length ? [['تنێ ڤان', 'p', () => runCheck(l.map(x => x[0]))]] : [])]);
+    const hide = (c, on) => { ops = Core.addOp(ops, { k: 'set', in: 'ch', id: c.id, patch: { hidden: on ? true : null }, label: (on ? 'ڤەشارتنا «' : 'دیارکرنا «') + c.name + '»' }); };
+    const redo = () => { recompute(); persist(); render(true); keepTop(checkPage); };
+    $$('[data-kt]', sheet).forEach(b => b.onclick = () => { const c = ch.find(x => x.id === b.dataset.kt); onTestCb = r => { if (r.ok && r.url === c.url && check) { check.bad.delete(c.id); toast('«' + c.name + '» کار دکەت'); if (!sheet.hidden) keepTop(checkPage); } }; Native.test(c.url, c.name, false, c.referer || '', c.userAgent || ''); });
+    $$('[data-kh]', sheet).forEach(b => b.onclick = () => { const c = ch.find(x => x.id === b.dataset.kh); hide(c, !c.hidden); redo(); });
+    $$('[data-ko]', sheet).forEach(b => b.onclick = () => { form('ch', b.dataset.ko); onBack = checkPage; });
+    if ($('#ka')) $('#ka').onclick = () => confirmSheet(`${vis.length} کەنالان بڤەشێرم؟`, 'ژ ئەپی دیار نابن، بەلێ ژێ ناچن. هەر دەمێ بڤێی ژ «🙈 ڤەشارتی» دشێی دیار بکەی.', 'بەلێ، بڤەشێرە', () => { vis.forEach(([c]) => hide(c, true)); redo(); }, checkPage);
+  }
+
   function catForm(k, id) {
     const cats = Core.catsOf(view, k), c = id && cats.find(x => x.id === id), used = id ? Core.listOf(view, k).filter(x => x.category === id).length : 0;
     open(c ? 'دەستکاریا پۆلێ' : 'پۆلەکا نوی', `<label class="f"><span>ناڤ</span><input id="n" value="${esc(c ? c.name : '')}"></label>${c ? (used ? `<p class="mut">${used} تشت د ڤێ پۆلێ دا نە، لەو ناهێتە ژێبرن.</p>` : '<button class="btn d" id="dl" style="width:100%">ژێبرنا پۆلێ</button>') : '<p class="mut">پۆل د ئەپی دا دیار نابیت هەتا تشتەک تێدا نەبیت.</p>'}`, [[c ? 'گوهرینێ زێدە بکە' : 'زێدە بکە', 'p', () => {
       const name = $('#n').value.trim(); if (!name) return toast('ناڤی بنڤیسە'); if (cats.some(x => x.name === name && x.id !== id)) return toast('ئەڤ ناڤە یێ هەی');
-      closeSheet(); if (!c) push({ k: 'cat+', in: k, id: 'c' + Date.now().toString(36), name, label: 'پۆلا نوی «' + name + '»' }); else if (name !== c.name) push({ k: 'cat~', in: k, id, name, label: 'ناڤێ پۆلێ «' + name + '»' });
-    }]]);
+      closeSheet(); if (!c) push({ k: 'cat+', in: k, id: 'c' + Date.now().toString(36), name, label: 'پۆلا نوی «' + name + '»' }); else if (name !== c.name) push({ k: 'cat~', in: k, id, name, label: 'ناڤێ پۆلێ «' + name + '»' }); catsPage();
+    }]], catsPage);
     if ($('#dl')) $('#dl').onclick = () => { closeSheet(); push({ k: 'cat-', in: k, id, label: 'ژێبرنا پۆلا «' + c.name + '»' }); };
   }
 
   setTimeout(start, 0);
   return {
     onHttp(r) { const f = waiting.get(r.id); waiting.delete(r.id); if (f) { if (r.code === -1) { start(); } f(r); } },
+    onCheck(r) { if (onCheckCb) onCheckCb(r); },
     onTest(r) { if (onTestCb) onTestCb(r); },
     onBatch() { imp = null; resumeImport(); },
     onLock() { start(); },

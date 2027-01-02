@@ -42,7 +42,7 @@ object Weather {
     /** ب ناڤی: دا ئەگەر لیستا باژێران بهێتە گوهۆڕین، باژێرێ بکارئینەری وەک خۆ بمینیت */
     fun cityIndex(ctx: Context): Int {
         val p = ctx.getSharedPreferences("bilind", Context.MODE_PRIVATE)
-        val name = p.getString("cityName", null) ?: defaults.getOrNull(p.getInt("city", 0))?.name
+        val name = p.getString("cityName", null) ?: if (p.contains("city")) defaults.getOrNull(p.getInt("city", 0))?.name else null   // بینەرێ نوی: باژێرێ ئێکێ
         return cities.indexOfFirst { it.name == name }.coerceAtLeast(0)
     }
     fun saveCity(ctx: Context, i: Int) = ctx.getSharedPreferences("bilind", Context.MODE_PRIVATE).edit().putInt("city", i).putString("cityName", cities[i].name).apply()

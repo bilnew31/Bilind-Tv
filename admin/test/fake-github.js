@@ -20,6 +20,7 @@
         if (pa === '/git/commits') { const c = sha('c'); commits[c] = { tree: b.tree, parent: b.parents[0], msg: b.message, date: new Date().toISOString(), author: b.author.name }; return ok({ sha: c }, 201); }
         if (method === 'PATCH') { if (g.beforePatch) { const f = g.beforePatch; g.beforePatch = null; f(); } if (commits[b.sha].parent !== g.head) return er(422, 'Update is not a fast forward'); g.head = b.sha; return ok({}); }
         if ((m = pa.match(/^\/git\/trees\/(\w+)/))) return ok({ tree: Object.entries(trees[commits[m[1]].tree]).map(([p, s]) => ({ path: p, sha: s, type: 'blob' })) });
+        if (pa === '/releases') return ok([{ name: 'v6.5', tag_name: 'build-44', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Bilind-TV.apk', download_count: 12 }] }, { name: 'v6.4', tag_name: 'build-43', published_at: '2026-12-31T10:00:00Z', assets: [{ name: 'Bilind-TV.apk', download_count: 30 }, { name: 'x', download_count: 99 }] }]);
         if (pa === '/commits') { const r = []; for (let c = g.head; c; c = commits[c].parent) { const f = u.searchParams.get('path'), par = commits[c].parent; if (trees[commits[c].tree][f] !== (par ? trees[commits[par].tree][f] : undefined)) r.push({ sha: c, commit: { message: commits[c].msg, committer: { date: commits[c].date }, author: { name: commits[c].author } } }); } return ok(r); }
         return er(500, 'no route ' + method + pa);
       } };
