@@ -1,0 +1,128 @@
+ok   token page
+ok   real token accepted, lists loaded
+ok   good link ✅ لینک کار دکەت
+ok   bad link ❌ سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)
+ERROR_CODE_IO_BAD_HTTP_STATUS
+ok   logo from phone
+ok   pending
+ok   locked after restart
+ok   no GitHub access while locked
+ok   wrong pin
+ok   draft survives restart
+ok   save finished هاتە پاشەکەفتکرن ✅
+داخستن
+
+2 گوهرین هاتنە پاشەکەفتکرن. پشتی هەتا 5 خولەکان ئەپێ Bilind TV بگرە ۆ ڤەکە دا ببینی.
+
+ئەگەر خەلەتیەک تێدا بوو، ژ «زڤڕین» دشێی لیستا بەری بزڤڕینی.
+
+باشە
+ok   really on GitHub
+ok   picture on GitHub {'id': 'k-taqikirin-tv-qgze', 'name': 'Taqikirin TV', 'category': 'news', 'logo': 'logos/a-myekw0h5.png', 'url': 'https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8?t=1'}
+ok   restore on GitHub
+FAIL M3U file opened from the phone
+ok   batch finished
+ok   4 work, 2 explained 4 فیلم کار دکەن
+داخستن
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+2 خولەک
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+3 خولەک
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+6 خولەک
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+6 خولەک
+2 کار ناکەن
+Broken
+سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)
+Liv
+ok   list saved
+ok   films on GitHub [('Gran Dillama', 2013, 2, 'cmyekzydu0'), ('Coffee Run', 2020, 3, 'cmyekzydu0'), ('Monkaa', 2027, 6, 'cmyekzydu1'), ('Bennu', 2027, 6, 'cmyekzydu1')]
+ok   downloads ژمارا داگرتنێن ئەپی
+داخستن
+83
+
+هەمی داگرتن
+
+Bilind TV – build 43
+31/12/2026
+11
+Bilind TV – build 42
+31/12/2026
+2
+Bilind TV – build 41
+29/12/2026
+3
+Bilind TV – b
+ok   city search Erbil
+Erbil Governorate · Iraq
+Erbil International Airport
+Erbil Governorate · Iraq
+Koşuyolu
+Mardin · Republic of Türkiye
+Erbildi
+Elazığ · Republic of Türkiye
+Yibelken
+Awdal · Somalia
+ok   all channels checked 201s 64 کەنال کار ناکەن
+ok   rudaw alive 64
+ok   dead ones are really dead in the player
+ok   settings saved
+ok   settings on GitHub {'name': 'شێخان', 'lat': 36.69, 'lon': 43.35}
+ok   token and PIN not readable on the phone
+ok   no crash in log
+ok   token not in phone log
+n VM
+01-02 15:32:11.033  6949  6949 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:11.037  6949  6949 I AndroidRuntime: Using default boot image
+01-02 15:32:11.037  6949  6949 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:11.115  6949  6949 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:12.154  6949  6949 D AndroidRuntime: Shutting down VM
+01-02 15:32:14.076  6966  6966 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:14.079  6966  6966 I AndroidRuntime: Using default boot image
+01-02 15:32:14.079  6966  6966 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:14.161  6966  6966 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:15.211  6966  6966 D AndroidRuntime: Shutting down VM
+01-02 15:32:17.138  6984  6984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:17.142  6984  6984 I AndroidRuntime: Using default boot image
+01-02 15:32:17.142  6984  6984 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:17.222  6984  6984 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:18.271  6984  6984 D AndroidRuntime: Shutting down VM
+01-02 15:32:20.194  7002  7002 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:20.197  7002  7002 I AndroidRuntime: Using default boot image
+01-02 15:32:20.197  7002  7002 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:20.279  7002  7002 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:21.317  7002  7002 D AndroidRuntime: Shutting down VM
+01-02 15:32:23.223  7021  7021 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:23.227  7021  7021 I AndroidRuntime: Using default boot image
+01-02 15:32:23.227  7021  7021 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:23.307  7021  7021 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:24.345  7021  7021 D AndroidRuntime: Shutting down VM
+01-02 15:32:26.268  7040  7040 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:26.271  7040  7040 I AndroidRuntime: Using default boot image
+01-02 15:32:26.271  7040  7040 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:26.351  7040  7040 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:27.413  7040  7040 D AndroidRuntime: Shutting down VM
+01-02 15:32:29.320  7058  7058 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:29.333  7058  7058 I AndroidRuntime: Using default boot image
+01-02 15:32:29.334  7058  7058 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:29.417  7058  7058 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:30.445  7058  7058 D AndroidRuntime: Shutting down VM
+01-02 15:32:32.358  7077  7077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:32.361  7077  7077 I AndroidRuntime: Using default boot image
+01-02 15:32:32.361  7077  7077 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:32.442  7077  7077 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:33.481  7077  7077 D AndroidRuntime: Shutting down VM
+01-02 15:32:35.405  7096  7096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 15:32:35.408  7096  7096 I AndroidRuntime: Using default boot image
+01-02 15:32:35.408  7096  7096 I AndroidRuntime: Leaving lock profiling enabled
+01-02 15:32:35.489  7096  7096 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 15:32:36.549  7096  7096 D AndroidRuntime: Shutting down VM
