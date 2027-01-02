@@ -52,6 +52,30 @@ test('restore brings back an old list with its deleted pictures, and can itself 
 test('errors: offline, expired token, no write permission keep the repo untouched', async () => {
   const [g, git] = mk(), h = g.head; for (const c of [0, 401, 403, 404]) { g.fail = m => (m === 'POST' ? { code: c } : null); await A.rejects(git.save([ch('k-a')], {}, 'x'), e => e.code === c); await A.rejects(git.check(), e => e.code === c); } A.equal(g.head, h);
 });
+const L = require(ui + 'list.js');
+test('M3U list: names, years, groups, http, duplicates, IPTV accounts', () => {
+  const l = L.parse(`\uFEFF#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-logo="https://a.b/p,1.jpg" group-title="Kurdish Films",Bekas (2012) 1080p
+https://x.y/bekas.mp4
+#EXTINF:0 group-title="عربي",فيلم، تجربة
+#EXTVLCOPT:http-user-agent=x
+http://x.y/b.mp4|User-Agent=q
+#EXTINF:-1,Same again
+https://x.y/b.mp4
+#EXTINF:-1 group-title="VOD",Paid
+http://iptv.host:8080/movie/user1/pass1/12345.mkv
+#EXTINF:-1,No link
+rubbish
+1917
+My Film | https://x.y/c.mp4
+https://x.y/d/The.Great.Trip.2019.720p.WEB-DL.mp4
+https://x.y/get.php?username=a&password=b`);
+  A.deepEqual(l.map(x => [x.name, x.year, x.group, x.url, x.account]), [
+    ['Bekas', 2012, 'Kurdish Films', 'https://x.y/bekas.mp4', false], ['فيلم، تجربة', 0, 'عربي', 'https://x.y/b.mp4', false], ['Paid', 0, 'VOD', 'https://iptv.host:8080/movie/user1/pass1/12345.mkv', true],
+    ['My Film', 0, '', 'https://x.y/c.mp4', false], ['The Great Trip', 2019, '', 'https://x.y/d/The.Great.Trip.2019.720p.WEB-DL.mp4', false], ['get php', 0, '', 'https://x.y/get.php?username=a&password=b', true]]);
+  A.equal(l[0].logo, 'https://a.b/p,1.jpg'); A.equal(L.cleanName('1917').name, '1917'); A.equal(L.cleanName('2012').name, '2012'); A.equal(L.cleanName('Blade Runner 2049 (2017)').name, 'Blade Runner 2049');
+  A.equal(L.decode(new Uint8Array([0xDD, 0xED, 0xE1, 0xE3]).buffer), 'فيلم'); A.equal(L.decode(new TextEncoder().encode('کوردی ڤ').buffer), 'کوردی ڤ');
+});
 test('weak internet: lost requests are retried, a lost answer after saving still counts as saved', async () => {
   const [g, git] = mk(); let n = 0; g.fail = () => (++n % 2 ? { code: 0 } : null); await git.load(); g.fail = null;
   const real = g.req.bind(g); g.req = (m, p, b) => { const r = real(m, p, b); return m === 'PATCH' ? { code: 0, body: '' } : r; };

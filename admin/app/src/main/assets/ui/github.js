@@ -53,7 +53,7 @@ const Git = (Core => {
     }
 
     /** ops + images{path: base64} → ئێک commit */
-    async function save(ops, images, message) {
+    async function save(ops, images, message, progress) {
       const blobs = {};
       return retry(async () => {
         const cur = await load();
@@ -68,9 +68,15 @@ const Git = (Core => {
         }
         if (!entries.length) return { sha: cur.sha, state: cur.state, skipped, nothing: true };
         const used = new Set(Core.images(state));
-        for (const [p, b64] of Object.entries(images)) {
-          if (!used.has(p)) continue;
-          blobs[p] = blobs[p] || (await call('POST', '/git/blobs', { content: b64, encoding: 'base64' })).sha;
+        const need = Object.entries(images).filter(([p]) => used.has(p)); let n = 0;
+        for (const [p, b64] of need) {
+          if (!blobs[p]) {
+            const t = Date.now();
+            blobs[p] = (await call('POST', '/git/blobs', { content: b64, encoding: 'base64' })).sha;
+            if (progress) progress(++n, need.length);
+            // GitHub پتر ژ 80 نڤیسینان د خولەکەکێ دا قەبویل ناکەت
+            if (need.length > 40) await new Promise(r => setTimeout(r, Math.max(0, 850 - (Date.now() - t))));
+          }
           entries.push(entry('web/' + p, { sha: blobs[p] }));
         }
         const sha = await commit(cur.sha, entries, message);

@@ -4,6 +4,10 @@
     <string name="t_loading">لینک دهێتە تاقیکرن…</string>
     <string name="t_ok">✅ کار دکەت</string>
     <string name="t_bad">❌ کار ناکەت</string>
+    <string name="b_title">فیلم دهێنە تاقیکرن</string>
+    <string name="b_count">%1$d ژ %2$d  ·  %3$d کار دکەن</string>
+    <string name="b_hint">ژ ئەپی دەرنەکەڤە هەتا ب دوماهی بهێت</string>
+    <string name="b_stop">ڕاوەستە ۆ یێن تاقیکری نیشا بدە</string>
     <string name="t_close">زڤڕین</string>
     <style name="Theme.BilindAdmin" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">#0B1026</item>
