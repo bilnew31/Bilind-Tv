@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 15,
+  "version": 16,
   "categories": [
     {
       "id": "news",
@@ -3461,7 +3461,7 @@
   "promos": [
     {
       "id": "gali",
-      "image": "promos/gali-electronics.png",
+      "image": "promos/a-mye83j00.jpg",
       "title": "Gali Electronics",
       "until": ""
     },
