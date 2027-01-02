@@ -41,6 +41,10 @@ class MainActivity : AppCompatActivity() {
         chooser?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
         chooser = null
     }
+    private val batch = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        child = false
+        if (r.data?.getBooleanExtra("long", false) == true) { vault.lock(); call("onLock", JSONObject()) } else call("onBatch", JSONObject())
+    }
     private val test = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val d = r.data
         call("onTest", JSONObject().apply {
@@ -90,7 +94,8 @@ class MainActivity : AppCompatActivity() {
             override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
                 chooser?.onReceiveValue(null)
                 chooser = cb
-                runCatching { pick.launch("image/*") }.onFailure { chooser = null; cb.onReceiveValue(null) }
+                val image = p.acceptTypes.any { it.startsWith("image") }
+                runCatching { pick.launch(if (image) "image/*" else "*/*") }.onFailure { chooser = null; cb.onReceiveValue(null) }
                 return true
             }
         }
@@ -102,7 +107,9 @@ class MainActivity : AppCompatActivity() {
         web.loadUrl("https://appassets.androidplatform.net/ui/index.html")
     }
 
-    override fun onStop() { super.onStop(); vault.away() }
+    /** دەمێ پەنجەرەکا مە ب خۆ ڤەکری بیت (تاقیکرن)، قفل دەمی ناهژمێریت */
+    private var child = false
+    override fun onStop() { super.onStop(); if (!child) vault.away() }
     override fun onStart() { super.onStart(); if (vault.back()) call("onLock", JSONObject()) }
 
     private fun call(fn: String, o: JSONObject) {
@@ -122,12 +129,24 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface fun unlock(pin: String) = vault.unlock(pin)
         @JavascriptInterface fun lock() = vault.lock()
         @JavascriptInterface fun saveToken(t: String): Boolean = vault.unlocked && runCatching { vault.saveToken(t.trim()) }.isSuccess
-        @JavascriptInterface fun wipe() { vault.wipe(); draft.delete() }
+        @JavascriptInterface fun wipe() { vault.wipe(); draft.delete(); File(filesDir, BatchActivity.FILE).delete() }
 
         @JavascriptInterface fun saveDraft(s: String) { if (vault.unlocked) runCatching {
             val t = File(filesDir, "draft.tmp"); t.writeText(s); t.renameTo(draft)
         } }
         @JavascriptInterface fun loadDraft(): String = if (vault.unlocked && draft.exists()) runCatching { draft.readText() }.getOrDefault("") else ""
+
+        // ---- لیستا فیلمان ----
+        private val batchFile = File(filesDir, BatchActivity.FILE)
+        @JavascriptInterface fun startBatch(items: String) {
+            if (!vault.unlocked) return
+            batchFile.writeText(items)
+            resumeBatch()
+        }
+        @JavascriptInterface fun resumeBatch() { runOnUiThread { child = true; batch.launch(Intent(this@MainActivity, BatchActivity::class.java)) } }
+        @JavascriptInterface fun loadBatch(): String = if (vault.unlocked && batchFile.exists()) runCatching { batchFile.readText() }.getOrDefault("") else ""
+        @JavascriptInterface fun clearBatch() { batchFile.delete() }
+        @JavascriptInterface fun keepOn(on: Boolean) { runOnUiThread { web.keepScreenOn = on } }
 
         @JavascriptInterface fun paste(): String {
             val cm = getSystemService(ClipboardManager::class.java)

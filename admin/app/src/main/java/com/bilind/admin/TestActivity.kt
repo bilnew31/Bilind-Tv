@@ -78,15 +78,7 @@ class TestActivity : AppCompatActivity() {
                 }
                 override fun onPlayerError(e: PlaybackException) {
                     ui.removeCallbacks(late)
-                    fail(when (e.errorCode) {
-                        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> "سێرڤەر بەرسڤێ نادەت، یان ئینتەرنێت نینە"
-                        PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> "سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)"
-                        PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND -> "ل ڤی لینکی چ نینە"
-                        in 3000..3999 -> "ئەڤ لینکە نە یێ پەخشێ یە (m3u8)"
-                        in 4000..4999 -> "مۆبایل نەشێت ڤی جۆرێ ڤیدیۆیێ ڤەکەت"
-                        in 6000..6999 -> "پەخش ب DRM هاتیە قفلکرن"
-                        else -> "خەلەتیەک چێبوو"
-                    } + "\n" + e.errorCodeName)
+                    fail(reason(e) + "\n" + e.errorCodeName)
                 }
             })
             val item = MediaItem.Builder().setUri(url)
@@ -108,6 +100,17 @@ class TestActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** خەلەتیا پلەیەری ب کوردی */
+        fun reason(e: PlaybackException): String = when (e.errorCode) {
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> "سێرڤەر بەرسڤێ نادەت، یان ئینتەرنێت نینە"
+            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> "سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)"
+            PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND -> "ل ڤی لینکی چ نینە"
+            in 3000..3999 -> "ئەڤ لینکە نە یێ پەخشێ یە (m3u8)"
+            in 4000..4999 -> "مۆبایل نەشێت ڤی جۆرێ ڤیدیۆیێ ڤەکەت"
+            in 6000..6999 -> "پەخش ب DRM هاتیە قفلکرن"
+            else -> "خەلەتیەک چێبوو"
+        }
+
         /** هەمان User-Agent یێ Bilind TV */
         const val UA = "Mozilla/5.0 (Linux; Android 12; SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
     }

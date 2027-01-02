@@ -11,6 +11,7 @@ window.Native={state:()=>JSON.stringify({hasPin:!!V.pin,hasToken:!!V.tok,unlocke
 setPin:p=>{V.pin=p;V.un=true;return true},unlock:p=>{if(p===V.pin){V.un=true;V.fails=0;return true}V.fails++;return false},lock:()=>{V.un=false},saveToken:t=>{V.tok=t;return true},wipe:()=>{V.pin=V.tok=null;V.un=false;V.draft=''},
 saveDraft:s=>{V.draft=s},loadDraft:()=>V.draft,paste:()=>V.clip,clearClip:()=>{V.clip=''},openGithub:u=>V.opened.push(u),
 test:(url,name,film)=>{V.tested.push(url);setTimeout(()=>App.onTest({ok:!url.includes('dead'),err:'سێرڤەر بەرسڤێ نادەت',minutes:film?12:0,url}),50)},
+keepOn(){},bt:'',startBatch(s){const a=JSON.parse(s);V.batches=(V.batches||0)+1;this.bt=JSON.stringify(a.map(x=>'ok' in x?x:{...x,ok:!x.url.includes('dead'),err:x.url.includes('dead')?'سێرڤەر بەرسڤێ نادەت':'',minutes:90,poster:x.url.includes('dead')?undefined:V.jpg}));setTimeout(()=>App.onBatch({}),50)},loadBatch(){return this.bt},clearBatch(){this.bt=''},
 http:(id,m,p,a,b)=>setTimeout(()=>App.onHttp({id,...GH.req(m,p,b)}),30)};"""
 bad=[]
 def ck(n,c):
@@ -64,10 +65,24 @@ with sync_playwright() as p:
     g.click('[data-tab="hi"]'); g.wait_for_selector('[data-h]'); g.wait_for_timeout(200); S('15_history'); g.click('[data-h="1"]'); g.wait_for_selector('[data-b="0"]'); g.wait_for_timeout(250); S('16_restore'); g.click('[data-b="0"]'); g.wait_for_timeout(1500)
     a=J('channels.json'); ck('restored',[x['id'] for x in a['channels']]==[x['id'] for x in before['channels']] and a['version']==before['version']+2)
     g.click('[data-tab="se"]'); S('17_settings'); g.click('[data-cadd="fi"]'); g.fill('#n','دۆکیومێنتاری'); g.click('[data-b="0"]'); ck('film category added','دۆکیومێنتاری' in txt()); ck('back leaves tab',g.evaluate('App.back()') and 'کەنال' in g.inner_text('h1')); ck('back at root exits',not g.evaluate('App.back()'))
+    # لیستەکا فیلمان
+    import base64; g.evaluate("j=>{V.jpg=j}",base64.b64encode(open(WEB+'/'+J('films.json')['films'][1]['poster'],'rb').read()).decode())
+    g.click('[data-tab="fi"]'); g.wait_for_timeout(200); S('21_films_list_button'); had=J('films.json'); g.click('[data-list]'); g.wait_for_timeout(250); S('22_list_start')
+    g.evaluate("V.clip='hello'"); g.click('#lp'); ck('empty list explained','نەهاتنە' in g.inner_text('#lm')); g.evaluate("V.clip='https://a.b/x.m3u'"); g.click('#lp'); ck('list link explained','داگرە' in g.inner_text('#lm'))
+    m='#EXTM3U\n'+''.join(f'#EXTINF:-1 group-title="{c}",{c} Film {i} (20{10+i})\nhttps://x.y/{c}{i}.mp4\n' for c in('Kurdi','Arabic','English') for i in range(4))+'#EXTINF:-1 group-title="English",Broken\nhttps://x.y/dead.mp4\n#EXTINF:-1,Acc\nhttp://h/movie/u/p/1.mp4\n#EXTINF:-1,Have\n'+had['films'][0]['url']+'\n'
+    open('/tmp/l.m3u','w').write(m)
+    with g.expect_file_chooser() as fc: g.click('#lf')
+    fc.value.set_files('/tmp/l.m3u'); g.wait_for_selector('[data-g]'); g.wait_for_timeout(250); S('23_list_groups'); ck('duplicate and account told','بەری نوکە' in g.inner_text('#sheet') and 'IPTV' in g.inner_text('#sheet')); ck('13 found','13' in g.inner_text('#sheet h1'))
+    g.select_option('[data-g="0"]','?'); g.fill('.gr input','فیلمێن کوردی'); g.press('.gr input','Enter'); g.click('[data-b="0"]'); g.wait_for_selector('.imp'); g.wait_for_timeout(300); S('24_list_review')
+    ck('12 work, 1 not',g.locator('.imp').count()==12 and 'Broken' in g.inner_text('#sheet')); g.evaluate("Native.lock();App.onLock()"); P('1234'); g.click('[data-go]'); g.wait_for_selector('.imp'); ck('list survives lock',g.locator('.imp').count()==12)
+    g.locator('.imp input[type=checkbox]').nth(3).uncheck(); g.locator('.imp .b > input').nth(0).fill('فیلمەک'); g.evaluate("document.querySelector('#rb').scrollIntoView()"); S('25_list_bad'); ck('button count','(11)' in g.inner_text('[data-b="0"]')); g.click('[data-b="0"]'); g.wait_for_timeout(300); S('26_list_added')
+    g.click('[data-save]'); g.click('[data-b="1"]'); g.wait_for_selector('#sheet h1:has-text("✅")'); f=J('films.json'); nf=f['films'][:11]; cn={c['id']:c['name'] for c in f['categories']}
+    ck('11 saved in list order',len(f['films'])==len(had['films'])+11 and nf[0]['name']=='فیلمەک' and nf[1]['name']=='Kurdi Film 1' and nf[1]['year']==2011 and nf[1]['minutes']==90 and nf[-1]['name']=='English Film 3')
+    ck('categories',[cn[x['category']] for x in (nf[0],nf[4],nf[-1])]==['فیلمێن کوردی','Arabic','English']); ck('posters stored',all(g.evaluate("p=>!!GH.file('web/'+p)",x['poster']) for x in nf) and len({x['poster'] for x in nf})==11); ck('list cleared',g.evaluate('Native.loadBatch()')==''); g.click('[data-b="0"]')
     g.evaluate("Native.lock();App.onLock()")
     for _ in range(5): P('0000'); g.click('[data-go]')
     ck('locked out after 5',g.locator('.pad [data-n="1"]').is_disabled()); S('18_lockout')
     # پیڤانێن بچووک: چ تشت ژ شاشەیێ دەرنەکەڤیت
-    g.set_viewport_size({'width':320,'height':600}); g.evaluate('V.fails=0'); g.evaluate('App.onLock()'); P('1234'); g.click('[data-go]'); g.wait_for_selector('.row'); S('19_small'); ck('no sideways scroll',g.evaluate('document.documentElement.scrollWidth')<=320)
+    g.set_viewport_size({'width':320,'height':600}); g.evaluate('V.fails=0'); g.evaluate('App.onLock()'); P('1234'); g.click('[data-go]'); g.wait_for_selector('.row'); S('19_small'); g.click('[data-tab="fi"]'); S('19b_small_films'); g.click('[data-tab="ch"]'); ck('no sideways scroll',g.evaluate('document.documentElement.scrollWidth')<=320)
     g.click('[data-sort]'); S('20_small_sort'); ck('no js errors '+str(errs[:3]),not errs); b.close()
 sys.exit(1 if bad else 0)
