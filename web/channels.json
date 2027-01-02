@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 16,
+  "version": 17,
   "categories": [
     {
       "id": "news",
@@ -78,7 +78,7 @@
   "channels": [
     {
       "id": "rudaw",
-      "name": "Rudaw – ڕووداو",
+      "name": "Rudaw TAQI",
       "category": "news",
       "logo": "logos/rudaw.png",
       "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"
@@ -565,6 +565,13 @@
       "category": "general",
       "logo": "logos/westazerbaijantvirib.png",
       "url": "https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8"
+    },
+    {
+      "id": "k-taqikirin-tv-qgze",
+      "name": "Taqikirin TV",
+      "category": "news",
+      "logo": "logos/a-myekw0h5.png",
+      "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8?t=1"
     },
     {
       "id": "w-alghadtv-eg",
