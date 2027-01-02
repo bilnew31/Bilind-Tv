@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ڕەنگێ سەرەکی ۆ ئەلقەیا لۆگۆیێن کوردی؛ ژ Bilind Admin دهێنە هەلبژارتن -->
+    <attr name="accentA" format="color" />
+    <attr name="ringA" format="color" />
+</resources>

@@ -17,6 +17,7 @@ jobs:
       - name: Build debug APK
         run: |
           sed -i "s#Bilind-Tv/main/web#Bilind-Tv/${GITHUB_REF_NAME}/web#" android/app/build.gradle*
+          [ -f reports/backup-test ] && sed -i "s#/web/channels.json#/nope/channels.json#" android/app/build.gradle.kts
           cd android && chmod +x gradlew && set -o pipefail && ./gradlew assembleDebug --no-daemon 2>&1 | tee build.log || { grep -E "^e: |error:|AAPT" build.log | head -30 | while read -r l; do echo "::error::$l"; done; exit 1; }
       - name: KVM
         run: |
@@ -29,7 +30,7 @@ jobs:
           arch: x86
           profile: ${{ contains(github.ref_name, 'phone') && 'pixel_4' || 'tv_1080p' }}
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash scripts/emulator_test.sh ${{ contains(github.ref_name, 'phone') && 'phone' || 'tv' }}
+          script: bash scripts/emulator_test.sh ${{ contains(github.ref_name, 'phone') && 'phone' || 'tv' }} ${{ contains(github.ref_name, 'cfg') && 'cfg' || '' }}
       - name: Save
         if: always()
         run: |

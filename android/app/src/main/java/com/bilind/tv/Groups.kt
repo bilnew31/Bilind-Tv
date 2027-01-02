@@ -9,6 +9,8 @@ data class Group(
     val name: String,
     val color: Int,
     val subs: List<Pair<String, String>> = emptyList(),
+    val hidden: Boolean = false,
+    val custom: Boolean = false,      // ژ Bilind Admin هاتیە زێدەکرن
     val match: (Channel) -> Boolean
 )
 
@@ -24,7 +26,8 @@ object Groups {
     fun isQuran(c: Channel) = c.category == "religion" || quranRx.containsMatchIn(c.name)
     fun isKids(c: Channel) = c.category == "kids" || kidsRx.containsMatchIn(c.name)
 
-    val all = listOf(
+    /** پۆلێن ئەسلی یێن ئەپی */
+    val defaults = listOf(
         Group("ku", "☀", "کوردی", 0xFFFF3D5A.toInt()) { isKurdish(it) },
         Group("badinan", "🏔", "بادینی", 0xFF12A36B.toInt()) { it.category == "badinan" },
         Group("news", "📰", "دەنگوباس", 0xFF2F6BFF.toInt()) { it.category == "news" || it.category == "world" },
@@ -40,8 +43,12 @@ object Groups {
         Group("world", "🌍", "نووچەیێت جیهانی", 0xFF64748B.toInt()) { it.category == "world" },
     )
 
+    /** پۆلێن دیار، ب ڕێزا Bilind Admin */
+    val all: List<Group> get() = Config.groups.filter { !it.hidden }
+    val ku: Group get() = Config.groups.firstOrNull { it.id == "ku" } ?: defaults[0]
+
     /** پۆلا سەرەکی یا کەنالی (بۆ شریتێ زانیاریێ) */
-    fun of(c: Channel): Group = all.drop(1).firstOrNull { it.match(c) } ?: all[0]
+    fun of(c: Channel): Group = all.firstOrNull { it.custom && it.match(c) } ?: all.firstOrNull { it.id != "ku" && it.match(c) } ?: ku
 
     fun byId(id: String?) = all.firstOrNull { it.id == id }
 }

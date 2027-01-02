@@ -11,6 +11,19 @@ which ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
 adb shell am start -n $A/.MainActivity; sleep 14; shot 01_home
+if [ "$2" = cfg ]; then
+  # ڕێکخستنێن Bilind Admin: پۆل، ڕەنگ، پەیام، پێشی، لۆگۆ … جارا دووێ ڕەنگ دهێتە دیتن
+  adb shell am force-stop $A; sleep 1; adb shell am start -n $A/.MainActivity; sleep 1; shot 20_splash; sleep 13; shot 21_home
+  if [ "$1" = phone ]; then
+    python3 scripts/tap_text.py "GROUPS" >> $O/taps.txt; sleep 3; shot 22_groups
+    python3 scripts/tap_text.py "تاقیکرنا پۆلێ" >> $O/taps.txt; sleep 3; shot 23_custom
+  else
+    k BACK; sleep 1; k DPAD_LEFT; k DPAD_CENTER; sleep 3; shot 22_groups; k DPAD_CENTER; sleep 3; shot 23_first_group; k BACK; sleep 1; k BACK; sleep 2
+    k DPAD_DOWN DPAD_DOWN; sleep 2; shot 24_rows; k DPAD_CENTER; sleep 14; shot 25_player
+  fi
+  adb logcat -d | grep -E "FATAL|E AndroidRuntime" | tail -40 > $O/log.txt; echo "pid $(adb shell pidof $A)" >> $O/log.txt
+  exit 0
+fi
 if [ "$1" = phone ]; then
   # موبایل: دوگمەیا «فیلم» د شریتێ خوارێ دا (سێیەم ژ لایێ ڕاستێ)
   W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); X=${W%x*}; Y=${W#*x}

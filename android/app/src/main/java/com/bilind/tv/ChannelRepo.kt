@@ -4,8 +4,6 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 data class Category(val id: String, val name: String)
 
@@ -22,7 +20,7 @@ data class Channel(
     val extra: String = ""      // تنێ بۆ فیلمان: ناڤێ ئەسڵی و مۆلەت
 )
 
-data class Promo(val id: String, val image: String, val title: String)
+data class Promo(val id: String, val image: String, val title: String, val seconds: Int = 0)
 
 data class ChannelData(
     val categories: List<Category>,
@@ -32,13 +30,12 @@ data class ChannelData(
 
 /** وێنە و لۆگۆ: https ← وەک خۆ؛ ئەگەر د ناڤ ئەپی دا هەبیت ← ژ ئەپی؛ ئەگەر نە ← ژ سێرڤەری */
 object Media {
-    private val base = BuildConfig.CHANNELS_URL.substringBeforeLast('/') + "/"
     private val inAssets = mutableMapOf<String, Boolean>()
     fun url(ctx: Context, path: String): String {
         if (path.startsWith("https://")) return path
         val clean = path.trimStart('/')
         val has = inAssets.getOrPut(clean) { runCatching { ctx.assets.open(clean).close(); true }.getOrDefault(false) }
-        return if (has) "file:///android_asset/$clean" else base + clean
+        return if (has) "file:///android_asset/$clean" else Servers.active + clean
     }
 }
 
@@ -52,30 +49,18 @@ object ChannelRepo {
 
     suspend fun load(ctx: Context): ChannelData = withContext(Dispatchers.IO) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val fromNet = runCatching { download(BuildConfig.CHANNELS_URL) }.getOrNull()
-        val parsedNet = fromNet?.let { runCatching { parse(it) }.getOrNull() }
-        if (parsedNet != null && parsedNet.channels.isNotEmpty()) {
-            prefs.edit().putString(CACHE_KEY, fromNet).apply()
-            return@withContext parsedNet
-        }
+        Servers.fetch("channels.json") { s ->
+            val d = parse(s)
+            if (d.channels.isEmpty()) error("empty")
+            prefs.edit().putString(CACHE_KEY, s).apply()
+            Config.update(ctx, JSONObject(s))
+            d
+        }?.let { return@withContext it }
         prefs.getString(CACHE_KEY, null)?.let { cached ->
             runCatching { parse(cached) }.getOrNull()?.let { return@withContext it }
         }
         val bundled = ctx.assets.open("channels.json").bufferedReader().use { it.readText() }
         parse(bundled)
-    }
-
-    private fun download(url: String): String {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = 8000
-        c.readTimeout = 8000
-        c.setRequestProperty("Cache-Control", "no-cache")
-        try {
-            if (c.responseCode != 200) error("HTTP ${c.responseCode}")
-            return c.inputStream.bufferedReader().use { it.readText() }
-        } finally {
-            c.disconnect()
-        }
     }
 
     private fun parse(json: String): ChannelData {
@@ -86,8 +71,7 @@ object ChannelRepo {
             val o = cats!!.getJSONObject(it)
             Category(o.getString("id"), o.getString("name"))
         }
-        val channels = (0 until chs.length()).map {
-            val o = chs.getJSONObject(it)
+        val channels = (0 until chs.length()).map { chs.getJSONObject(it) }.filter { !it.optBoolean("hidden") }.map { o ->
             Channel(
                 id = o.getString("id"),
                 name = o.getString("name"),
@@ -99,12 +83,12 @@ object ChannelRepo {
                 userAgent = o.optString("userAgent", "")
             )
         }.filter { it.url.startsWith("http") }
-        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+        val today = Config.today()
         val pr = root.optJSONArray("promos")
         val promos = (0 until (pr?.length() ?: 0)).map {
             val o = pr!!.getJSONObject(it)
-            Triple(Promo(o.optString("id"), o.optString("image"), o.optString("title")), o.optString("until", ""), 0)
-        }.filter { (p, until, _) -> p.image.isNotBlank() && (until.isBlank() || until >= today) }.map { it.first }
+            Triple(Promo(o.optString("id"), o.optString("image"), o.optString("title"), o.optInt("seconds", 0).coerceIn(0, 120)), o.optString("from", ""), o.optString("until", ""))
+        }.filter { (p, from, until) -> p.image.isNotBlank() && (from.isBlank() || from <= today) && (until.isBlank() || until >= today) }.map { it.first }
         return ChannelData(categories, channels, promos)
     }
 

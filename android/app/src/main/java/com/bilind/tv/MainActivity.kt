@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity() {
     private var numbers = mapOf<String, Int>()
     private var favs = mutableSetOf<String>()
     private var shown: List<Channel> = emptyList()
-    private var group: Group = Groups.all[0]
+    private var group: Group = Groups.ku
     private var sub = "all"
     private var editMode = false
     private var picked: String? = null
@@ -77,6 +77,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Config.paint(this)
         setContentView(R.layout.activity_main)
         rows = findViewById(R.id.rows)
         tiles = findViewById(R.id.tiles)
@@ -132,6 +133,7 @@ class MainActivity : AppCompatActivity() {
         setupWeather()
 
         buildMenu()
+        applyLogo()
         startClock()
         // شاشەیا دەستپێکێ: ~2 چرکە
         val splash = findViewById<View>(R.id.splash)
@@ -145,6 +147,7 @@ class MainActivity : AppCompatActivity() {
             val filmsJob = async { FilmRepo.load(this@MainActivity) }
             val data = ChannelRepo.load(this@MainActivity)
             films = filmsJob.await()
+            applyConfig()
             progress.visibility = View.GONE
             original = data.channels
             promos = data.promos
@@ -152,8 +155,9 @@ class MainActivity : AppCompatActivity() {
             buildRows()
             tiles.adapter?.notifyDataSetChanged()
             startPromos()
-            hero.findViewById<TextView>(R.id.welcomeText).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
-            findViewById<TextView>(R.id.topWelcome).text = getString(R.string.welcome, channels.size, channels.count { Groups.isKurdish(it) })
+            val hello = Config.welcome(this@MainActivity, channels.size, channels.count { Groups.isKurdish(it) })
+            hero.findViewById<TextView>(R.id.welcomeText).text = hello
+            findViewById<TextView>(R.id.topWelcome).text = hello
             showTab(Tab.HOME)
             if (savedInstanceState == null && prefs.getBoolean("startLast", false)) {
                 prefs.getString("lastId", null)?.let { id -> channels.firstOrNull { it.id == id }?.let { openPlayer(it) } }
@@ -198,6 +202,36 @@ class MainActivity : AppCompatActivity() {
         MenuItem(Tab.SETTINGS, "⚙", R.string.tab_settings)
     )
 
+    private val textKeys = mapOf(Tab.HOME to "tab_home", Tab.CATS to "tab_cats", Tab.FILMS to "tab_films", Tab.QURAN to "tab_quran",
+        Tab.KIDS to "tab_kids", Tab.SEARCH to "tab_search", Tab.FAV to "tab_fav", Tab.SETTINGS to "tab_settings")
+
+    /** موبایل: ناڤێ کورت بۆ قورئانێ، دا نەهێتە بڕین */
+    private fun menuLabel(m: MenuItem) = Config.text(this, textKeys.getValue(m.tab), if (!tv && m.tab == Tab.QURAN) R.string.tab_quran_short else m.label)
+
+    /** ڕێکخستنێن ژ Bilind Admin، پشتی هاتنا لیستێ */
+    private fun applyConfig() {
+        for (id in listOf(R.id.menu, R.id.bottomBar)) {
+            val box = findViewById<LinearLayout>(id)
+            for (i in 0 until box.childCount) menuItems.firstOrNull { it.tab == box.getChildAt(i).tag }
+                ?.let { box.getChildAt(i).findViewById<TextView>(R.id.mlabel).text = menuLabel(it) }
+        }
+        if (tv) findViewById<LinearLayout>(R.id.side).let { s -> s.post { fitMenu(s, findViewById(R.id.menu)) } }
+        group = Groups.ku
+        applyLogo()
+        loadWeather()
+        findViewById<TextView>(R.id.message).apply {
+            val m = Config.message?.takeIf { it.active(Config.today()) }
+            text = m?.text.orEmpty()
+            visibility = if (m != null) View.VISIBLE else View.GONE
+        }
+    }
+
+    private fun applyLogo() {
+        if (Config.logo.isBlank()) return
+        val side = findViewById<LinearLayout>(R.id.side).getChildAt(0) as? ImageView
+        for (v in listOfNotNull(side, findViewById(R.id.splashLogo))) v.load(Media.url(this, Config.logo)) { error(R.drawable.ic_launcher) }
+    }
+
     private fun buildMenu() {
         val side = findViewById<LinearLayout>(R.id.side)
         val menu = findViewById<LinearLayout>(R.id.menu)
@@ -207,7 +241,7 @@ class MainActivity : AppCompatActivity() {
             for (m in menuItems) {
                 val v = layoutInflater.inflate(R.layout.item_menu, menu, false)
                 v.findViewById<TextView>(R.id.micon).text = m.icon
-                v.findViewById<TextView>(R.id.mlabel).setText(m.label)
+                v.findViewById<TextView>(R.id.mlabel).text = menuLabel(m)
                 v.tag = m.tab
                 v.setOnClickListener { showTab(m.tab) }
                 menu.addView(v)
@@ -272,8 +306,7 @@ class MainActivity : AppCompatActivity() {
                 v.setPadding(0, 0, 0, 0)
                 v.findViewById<TextView>(R.id.micon).text = m.icon
                 v.findViewById<TextView>(R.id.mlabel).apply {
-                    // موبایل: ناڤێ کورت، دا نەهێتە بڕین
-                    setText(if (m.tab == Tab.QURAN) R.string.tab_quran_short else m.label)
+                    text = menuLabel(m); maxLines = 1
                     visibility = View.VISIBLE; textSize = 9f
                     (layoutParams as LinearLayout.LayoutParams).marginStart = 0
                 }
@@ -343,9 +376,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ================= شاشەیا سەرەکی =================
-    /** کەنالێت کوردی ل دەستپێکێ (Rudaw، K24، AVA ئێکەم)، پاشی یێت دی ب ڕێزا ژمارێ */
+    /** کەنالێت کوردی ل دەستپێکێ (یێن Config.pinned ئێکەم)، پاشی یێت دی ب ڕێزا ژمارێ */
     private fun kurdishFirst(list: List<Channel>): List<Channel> {
-        val pin = listOf("rudaw", "k24", "ava")
+        val pin = Config.pinned
         val ku = list.filter { Groups.isKurdish(it) }
         return pin.mapNotNull { id -> ku.firstOrNull { it.id == id } } + ku.filter { it.id !in pin } + list.filter { !Groups.isKurdish(it) }
     }
@@ -354,12 +387,14 @@ class MainActivity : AppCompatActivity() {
         if (channels.isEmpty()) return
         val list = mutableListOf<Row>()
         val recent = UserPrefs.recent(this).mapNotNull { id -> channels.firstOrNull { it.id == id } }
-        if (recent.isNotEmpty()) list += Row(getString(R.string.row_recent), recent, CardKind.RECENT)
-        list += Row("☀ " + getString(R.string.row_kurdish), kurdishFirst(channels.filter { Groups.isKurdish(it) }), CardKind.ROUND)
-        for (g in Groups.all.drop(1)) {
+        if (recent.isNotEmpty()) list += Row(Config.text(this, "row_recent", R.string.row_recent), recent, CardKind.RECENT)
+        list += Row("${Groups.ku.icon} " + Config.text(this, "row_kurdish", R.string.row_kurdish), kurdishFirst(channels.filter { Groups.isKurdish(it) }), CardKind.ROUND)
+        val filmRow = Row("🍿 " + Config.text(this, "tab_films", R.string.tab_films), films.films, CardKind.FILM)
+        for (g in Groups.all.filter { it.id != "ku" }) {
             list += Row("${g.icon} ${g.name}", kurdishFirst(channels.filter(g.match)))
-            if (g.id == "doc") list += Row("🍿 " + getString(R.string.tab_films), films.films, CardKind.FILM)
+            if (g.id == "doc") list += filmRow
         }
+        if (filmRow !in list) list += filmRow
         rowsAdapter.rows = list.filter { it.channels.isNotEmpty() }
         if (!focusedOnce) onChannelFocus(recent.firstOrNull() ?: channels.first())
     }
@@ -807,7 +842,7 @@ class MainActivity : AppCompatActivity() {
             if (promos.isEmpty()) return
             promoIndex = (promoIndex + 1) % promos.size
             showPromo()
-            ui.postDelayed(this, 8000)
+            ui.postDelayed(this, promoTime())
         }
     }
 
@@ -827,8 +862,10 @@ class MainActivity : AppCompatActivity() {
         promoIndex = 0
         showPromo()
         ui.removeCallbacks(nextPromo)
-        if (promos.size > 1) ui.postDelayed(nextPromo, 8000)
+        if (promos.size > 1) ui.postDelayed(nextPromo, promoTime())
     }
+
+    private fun promoTime(): Long = ((promos.getOrNull(promoIndex)?.seconds?.takeIf { it > 0 } ?: Config.promoSeconds).coerceAtLeast(3)) * 1000L
 
     private fun showPromo() {
         val p = promos.getOrNull(promoIndex) ?: return

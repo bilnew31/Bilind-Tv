@@ -14,7 +14,7 @@ object Weather {
     data class Day(val weekday: Int, val code: Int, val max: Int, val min: Int)
     data class Now(val temp: Int, val code: Int, val humidity: Int, val wind: Int, val max: Int, val min: Int, val days: List<Day>)
 
-    val cities = listOf(
+    val defaults = listOf(
         City("دهۆک", 36.867, 42.988), City("زاخۆ", 37.144, 42.687), City("ئامێدی", 37.092, 43.487),
         City("ئاکرێ", 36.741, 43.893), City("سێمێل", 36.858, 42.851), City("هەولێر", 36.191, 44.009),
         City("سلێمانی", 35.557, 45.435), City("کەرکووک", 35.468, 44.392), City("هەڵەبجە", 35.178, 45.986),
@@ -37,8 +37,15 @@ object Weather {
         else -> "⛈️" to "بروسک و باران"
     }
 
-    fun cityIndex(ctx: Context) = ctx.getSharedPreferences("bilind", Context.MODE_PRIVATE).getInt("city", 0).coerceIn(0, cities.size - 1)
-    fun saveCity(ctx: Context, i: Int) = ctx.getSharedPreferences("bilind", Context.MODE_PRIVATE).edit().putInt("city", i).apply()
+    val cities: List<City> get() = Config.cities
+
+    /** ب ناڤی: دا ئەگەر لیستا باژێران بهێتە گوهۆڕین، باژێرێ بکارئینەری وەک خۆ بمینیت */
+    fun cityIndex(ctx: Context): Int {
+        val p = ctx.getSharedPreferences("bilind", Context.MODE_PRIVATE)
+        val name = p.getString("cityName", null) ?: defaults.getOrNull(p.getInt("city", 0))?.name
+        return cities.indexOfFirst { it.name == name }.coerceAtLeast(0)
+    }
+    fun saveCity(ctx: Context, i: Int) = ctx.getSharedPreferences("bilind", Context.MODE_PRIVATE).edit().putInt("city", i).putString("cityName", cities[i].name).apply()
 
     suspend fun load(city: City): Now? = withContext(Dispatchers.IO) {
         try {

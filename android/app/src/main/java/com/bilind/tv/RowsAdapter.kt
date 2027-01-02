@@ -208,10 +208,12 @@ class TilesAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         VH(LayoutInflater.from(parent.context).inflate(R.layout.item_tile, parent, false))
 
-    override fun getItemCount() = Groups.all.size
+    /** پۆلەکا نوی یا ڤالا دیار نابیت */
+    private val shown get() = Groups.all.filter { !it.custom || counts(it).isNotEmpty() }
+    override fun getItemCount() = shown.size
 
     override fun onBindViewHolder(h: VH, position: Int) {
-        val g = Groups.all[position]
+        val g = shown[position]
         val list = counts(g)
         val d = h.itemView.resources.displayMetrics.density
         val dark = (g.color and 0xFEFEFE shr 1) or 0xFF000000.toInt()
