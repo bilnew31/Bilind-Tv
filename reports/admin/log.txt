@@ -1,0 +1,76 @@
+ok   token page
+ok   real token accepted, lists loaded
+ok   good link ✅ لینک کار دکەت
+ok   bad link ❌ سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)
+ERROR_CODE_IO_BAD_HTTP_STATUS
+ok   logo from phone
+ok   pending
+ok   locked after restart
+ok   no GitHub access while locked
+ok   wrong pin
+ok   draft survives restart
+ok   save finished هاتە پاشەکەفتکرن ✅
+داخستن
+
+2 گوهرین هاتنە پاشەکەفتکرن. پشتی هەتا 5 خولەکان ئەپێ Bilind TV بگرە ۆ ڤەکە دا ببینی.
+
+ئەگەر خەلەتیەک تێدا بوو، ژ «زڤڕین» دشێی لیستا بەری بزڤڕینی.
+
+باشە
+ok   really on GitHub
+ok   picture on GitHub {'id': 'k-taqikirin-tv-3a6r', 'name': 'Taqikirin TV', 'category': 'news', 'logo': 'logos/a-myef7khg.png', 'url': 'https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8?t=1'}
+ok   restore on GitHub
+ok   M3U file opened from the phone
+ok   batch finished
+ok   4 work, 2 explained 4 فیلم کار دکەن
+داخستن
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+2 خولەک
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+3 خولەک
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+6 خولەک
+ئەنیمەیشنێن نوی
++ فیلمێن ئینگلیزی
++ Animation
+6 خولەک
+2 کار ناکەن
+Broken
+سێرڤەری لینک ڕەتکر (گرتی یان ژێبری یە)
+Liv
+ok   list saved
+ok   films on GitHub [('Gran Dillama', 2013, 2, 'cmyef9jtv0'), ('Coffee Run', 2020, 3, 'cmyef9jtv0'), ('Monkaa', 2027, 6, 'cmyef9jtv1'), ('Bennu', 2027, 6, 'cmyef9jtv1')]
+ok   token and PIN not readable on the phone
+ok   no crash in log
+ok   token not in phone log
+01-02 12:52:06.234  6627  6627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:52:06.247  6627  6627 I AndroidRuntime: Using default boot image
+01-02 12:52:06.247  6627  6627 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:52:06.406  6627  6627 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+01-02 12:52:07.318  6627  6627 D AndroidRuntime: Shutting down VM
+01-02 12:52:13.761  6789  6789 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:52:13.764  6789  6789 I AndroidRuntime: Using default boot image
+01-02 12:52:13.764  6789  6789 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:52:13.844  6789  6789 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:52:14.906  6789  6789 D AndroidRuntime: Shutting down VM
+01-02 12:52:18.316  6880  6880 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:52:18.322  6880  6880 I AndroidRuntime: Using default boot image
+01-02 12:52:18.322  6880  6880 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:52:18.517  6880  6880 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:52:19.617  6880  6880 D AndroidRuntime: Shutting down VM
+01-02 12:52:22.590  7118  7118 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:52:22.595  7118  7118 I AndroidRuntime: Using default boot image
+01-02 12:52:22.595  7118  7118 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:52:22.735  7118  7118 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:52:23.809  7118  7118 D AndroidRuntime: Shutting down VM
+01-02 12:52:27.009  7152  7152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:52:27.013  7152  7152 I AndroidRuntime: Using default boot image
+01-02 12:52:27.013  7152  7152 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:52:27.091  7152  7152 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:52:28.125  7152  7152 D AndroidRuntime: Shutting down VM
