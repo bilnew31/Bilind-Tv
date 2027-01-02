@@ -1,6 +1,6 @@
 {
   "app": "Bilind TV",
-  "version": 15,
+  "version": 16,
   "categories": [
     {
       "id": "news",
@@ -73,6 +73,10 @@
     {
       "id": "world",
       "name": "نووچەیێت جیهانی"
+    },
+    {
+      "id": "g-test",
+      "name": "تاقیکرنا پۆلێ"
     }
   ],
   "channels": [
@@ -88,7 +92,8 @@
       "name": "Kurdistan 24 – کوردستان ٢٤",
       "category": "news",
       "logo": "logos/k24.png",
-      "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8"
+      "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
+      "hidden": true
     },
     {
       "id": "kurdsatnews",
@@ -107,7 +112,7 @@
     {
       "id": "kurdsat",
       "name": "Kurdsat – کوردسات",
-      "category": "general",
+      "category": "g-test",
       "logo": "logos/kurdsat.png",
       "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"
     },
@@ -268,7 +273,7 @@
     {
       "id": "nrt",
       "name": "NRT – ئێن ئاڕ تی",
-      "category": "news",
+      "category": "g-test",
       "logo": "logos/nrt.png",
       "url": "https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8"
     },
@@ -1472,21 +1477,21 @@
     {
       "id": "w-247boxtv-ir",
       "name": "247 Box TV",
-      "category": "fa",
+      "category": "g-test",
       "logo": "logos/w/247boxtv-ir.png",
       "url": "https://hls.247box.live/hls/stream.m3u8"
     },
     {
       "id": "w-4music-fr",
       "name": "4 Music",
-      "category": "fa",
+      "category": "g-test",
       "logo": "logos/w/t-4music-fr.png",
       "url": "https://musichls.persiana.live/hls/stream.m3u8"
     },
     {
       "id": "w-afntv-ir",
       "name": "AFN TV",
-      "category": "fa",
+      "category": "g-test",
       "logo": "logos/w/afntv-ir.png",
       "url": "https://bozztv.com/1gbw5/tintv2/tintv2/playlist.m3u8"
     },
@@ -3461,7 +3466,7 @@
   "promos": [
     {
       "id": "gali",
-      "image": "promos/gali-electronics.png",
+      "image": "promos/a-mye83j00.jpg",
       "title": "Gali Electronics",
       "until": ""
     },
@@ -3471,5 +3476,83 @@
       "title": "ڕیکلاما خۆ ل ڤێرێ دانە",
       "until": ""
     }
-  ]
+  ],
+  "config": {
+    "groups": [
+      {
+        "id": "ku",
+        "name": "کوردستان",
+        "icon": "🌞",
+        "color": "#C2410C"
+      },
+      {
+        "id": "sport",
+        "name": "تۆپ و وەرزش",
+        "icon": "🏆",
+        "color": "#14532D"
+      },
+      {
+        "id": "g-test",
+        "name": "تاقیکرنا پۆلێ",
+        "icon": "🎭",
+        "color": "#7C3AED"
+      },
+      {
+        "id": "music",
+        "hidden": true
+      },
+      {
+        "id": "ar",
+        "subs": [
+          {
+            "id": "ar_iq",
+            "name": "عێراق"
+          },
+          {
+            "id": "ar_jo",
+            "name": "ئوردن"
+          }
+        ]
+      },
+      {
+        "id": "g-empty",
+        "name": "ڤالا",
+        "icon": "🕳",
+        "color": "#111111"
+      }
+    ],
+    "pinned": [
+      "ava",
+      "rudaw"
+    ],
+    "message": {
+      "text": "🎉 جەژنا وە پیرۆز بیت! ئەڤە پەیامەکا تاقیکرنێ یە بۆ هەمی بینەرێن Bilind TV",
+      "from": "2026-01-01",
+      "until": "2030-01-01"
+    },
+    "promoSeconds": 4,
+    "texts": {
+      "welcome": "سڵاڤ! {n} کەنال · {k} کوردی",
+      "tab_cats": "GROUPS",
+      "tab_films": "سینەما"
+    },
+    "cities": [
+      {
+        "name": "شێخان",
+        "lat": 36.69,
+        "lon": 43.35
+      },
+      {
+        "name": "دهۆک",
+        "lat": 36.867,
+        "lon": 42.988
+      }
+    ],
+    "theme": "blue",
+    "logo": "logos/rudaw.png",
+    "servers": [
+      "https://raw.githubusercontent.com/bilnew31/Bilind-Tv/test-phone-cfg65a/web"
+    ],
+    "groupsBroken": 5
+  }
 }
