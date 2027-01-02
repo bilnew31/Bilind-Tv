@@ -12,7 +12,7 @@ android {
         minSdk = 24
         targetSdk = 35
         versionCode = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
-        versionName = "1.1"
+        versionName = "1.2"
         buildConfigField("String", "REPO", "\"bilnew31/Bilind-Tv\"")
         // بۆ تاقیکرنێ: -Pbranch=test-... دا کو لیستا ڕاستەقینە نەهێتە گوهۆڕین
         buildConfigField("String", "BRANCH", "\"${(project.findProperty("branch") as String?) ?: "main"}\"")

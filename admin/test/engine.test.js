@@ -81,6 +81,26 @@ test('weak internet: lost requests are retried, a lost answer after saving still
   const real = g.req.bind(g); g.req = (m, p, b) => { const r = real(m, p, b); return m === 'PATCH' ? { code: 0, body: '' } : r; };
   await git.save([ch('k-a')], {}, 'x'); A(J(g, 'channels.json').channels.some(x => x.id === 'k-a'));
 });
+const cf = (key, value) => ({ k: 'cfg', key, value, label: key });
+test('settings: saved, replaced, removed, and restored with the list', async () => {
+  const [g, git] = mk(), first = g.head; const gs = Core.groupsOf({ channels: J(g, 'channels.json') }); A.equal(gs.length, 12);
+  const mine = [gs[0], { id: 'g-abc', name: 'سریال', icon: '🎭', color: '#112233' }, ...gs.slice(1).map(x => x.id === 'sport' ? { ...x, name: 'تۆپ' } : x)];
+  let ops = Core.addOp([], cf('groups', gs)); ops = Core.addOp(ops, ch('k-a', { category: 'g-abc' })); ops = Core.addOp(ops, cf('groups', mine)); A.equal(ops.length, 2);
+  ops = Core.addOp(ops, cf('message', { text: 'سلاڤ', from: '', until: '2027-02-01' })); ops = Core.addOp(ops, cf('theme', 'blue'));
+  await git.save(ops, {}, 'x'); let c = J(g, 'channels.json');
+  A.equal(c.config.groups[1].id, 'g-abc'); A.equal(c.categories.find(x => x.id === 'g-abc').name, 'سریال'); A.equal(c.categories.find(x => x.id === 'sport').name, 'تۆپ'); A.equal(c.config.theme, 'blue'); A.equal(c.config.message.text, 'سلاڤ');
+  await A.rejects(git.save([cf('groups', gs)], {}, 'x').then(() => { const d = J(g, 'channels.json'); A(d.categories.some(x => x.id === 'g-abc'), 'category in use must stay'); throw { ok: 1 }; }), e => e.ok === 1);
+  await git.save([{ k: 'del', in: 'ch', id: 'k-a' }, cf('groups', gs)], {}, 'x'); A(!J(g, 'channels.json').categories.some(x => x.id === 'g-abc'));
+  await git.save([cf('groups', null), cf('message', null), cf('theme', null)], {}, 'x'); A.equal(J(g, 'channels.json').config, undefined);
+  await git.restore(first, 'back'); A.deepEqual(J(g, 'channels.json').channels, JSON.parse(R('channels.json')).channels);
+});
+test('bad settings are refused', async () => {
+  const [g, git] = mk(), h = g.head; for (const o of [cf('servers', ['http://x']), cf('groups', [{ id: 'g-1', name: 'a', color: 'red' }]), cf('cities', [{ name: 'x', lat: 400, lon: 1 }]), cf('message', { text: 'a', until: '1/2/2027' })]) await A.rejects(git.save([o], {}, 'x'), e => e.code === -10); A.equal(g.head, h);
+});
+test('group list here equals the one in the TV app', () => {
+  const k = fs.readFileSync(__dirname + '/../../android/app/src/main/java/com/bilind/tv/Groups.kt', 'utf8'), m = [...k.matchAll(/Group\("(\w+)", "([^"]+)", "([^"]+)", 0xFF(\w{6})/g)].map(x => ({ id: x[1], icon: x[2], name: x[3], color: '#' + x[4] }));
+  A.deepEqual(Core.GROUPS, m);
+});
 test('op list: add+edit merges, add+delete cancels, edits merge', () => {
   let o = Core.addOp([], ch('k-a')); o = Core.addOp(o, { k: 'set', in: 'ch', id: 'k-a', patch: { name: 'N', referer: null }, label: 'e' }); A.equal(o.length, 1); A.equal(o[0].item.name, 'N');
   o = Core.addOp(o, { k: 'move', in: 'ch', id: 'k-a', ref: 'rudaw' }); o = Core.addOp(o, { k: 'del', in: 'ch', id: 'k-a', label: 'd' }); A.equal(o.length, 0);

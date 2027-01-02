@@ -48,7 +48,7 @@ def remote(f):
     r=urllib.request.Request(f'https://api.github.com/repos/{REPO}/contents/{f}?ref={BR}',headers={'Authorization':'Bearer '+TK,'Accept':'application/vnd.github.raw+json'}); b=urllib.request.urlopen(r).read(); return json.loads(b) if f.endswith('json') else b
 import signal
 def late(*_): raise SystemExit('too long')
-signal.signal(signal.SIGALRM,late); signal.alarm(780)
+signal.signal(signal.SIGALRM,late); signal.alarm(1300)
 try:
     adb('shell','settings','put','global','hide_error_dialogs','1'); time.sleep(20); adb('shell','am','force-stop','com.google.android.apps.nexuslauncher')
     adb('install','-r','admin/app/build/outputs/apk/debug/app-debug.apk'); adb('push','web/icon-512.png','/sdcard/Download/mylogo.png'); adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file:///sdcard/Download/mylogo.png')
@@ -97,6 +97,20 @@ try:
     S=Image.new('RGB',(960,540))
     for i,x in enumerate(nf): S.paste(Image.open(io.BytesIO(remote('web/'+x['poster']))),(i%2*480,i//2*270))
     S.save(O+'/26_posters.jpg',quality=85); w.click('[data-b="0"]'); time.sleep(1); shot('27_films')
+    # ڕێکخستن: هەمی کەنال، پەیام، پۆل، باژێر، داگرتن
+    w.click('[data-tab="se"]'); time.sleep(.5); shot('30_settings'); row=lambda n:w.js("[...document.querySelectorAll('#app .row')].find(r=>r.querySelector('b')?.textContent==="+json.dumps(n)+").click()")
+    row('ژمارا داگرتنێن ئەپی'); ck('downloads',w.wait("+(document.querySelector('#sheet .big')||{}).textContent>0",20),w.js("document.querySelector('#sheet').innerText")[:160]); shot('31_stats'); w.js('App.back()')
+    row('پەیام بۆ بینەران'); w.fill('#n','سلاڤ ژ تاقیکرنێ'); w.click('[data-b="0"]'); row('ڕەنگ ۆ لۆگۆ'); w.click('[data-th="green"]'); w.click('[data-b="0"]')
+    row('باژێرێن کەش ۆ هەوایێ'); w.click('[data-b="0"]'); w.fill('#cq','Erbil'); w.click('#cg'); ck('city search',w.wait("!!document.querySelector('[data-ci]')",20),w.js("document.querySelector('#cr').innerText")); shot('32_city'); w.js("[...document.querySelectorAll('[data-mo]')].find(b=>b.textContent==='شێخان').click()"); w.js('App.back()')
+    row('پۆلێن کەنالان'); w.click('[data-b="0"]'); w.fill('#n','سریال'); w.click('[data-b="0"]'); time.sleep(.3); shot('33_groups'); w.js('App.back()')
+    row('تاقیکرنا هەمی کەنالان'); w.click('[data-b="0"]'); t0=time.time(); time.sleep(12); shot('34_checking'); ck('all channels checked',w.wait("!!document.querySelector('[data-kh]')",420),f'{time.time()-t0:.0f}s '+w.js("document.querySelector('#sheet h1').textContent")); shot('35_dead')
+    dead=w.js("JSON.stringify([...document.querySelectorAll('#sheet [data-ko]')].map(b=>[b.dataset.ko,b.querySelector('span').textContent]))"); open(O+'/dead.json','w').write(dead); dead=json.loads(dead); ck('rudaw alive',not any(x[0]=='rudaw' for x in dead),len(dead))
+    # یەکسانی: ئەوا ل لیستێ دا یە، د پلەیەری ژی دا کار ناکەت؟
+    bad=0
+    for i,_ in dead[:6]:
+        w.click(f'[data-kt="{i}"]'); time.sleep(9); adb('shell','input','keyevent','4'); time.sleep(1.5)
+    left=w.js("document.querySelectorAll('#sheet [data-ko]').length"); ck('dead ones are really dead in the player',len(dead)-left==0,len(dead)-left)
+    w.click('[data-kh]'); w.js('App.back()'); w.click('[data-save]'); w.click('[data-b="1"]'); ck('settings saved',w.wait("document.querySelector('#sheet h1')?.textContent.includes('✅')",60)); c=remote('web/channels.json'); k=c['config']; ck('settings on GitHub',k['theme']=='green' and k['message']['text'].startswith('سلاڤ') and k['groups'][-1]['name']=='سریال' and k['cities'][-1]=={'name':'شێخان','lat':36.69,'lon':43.35} and [x['id'] for x in c['channels'] if x.get('hidden')]==[dead[0][0]],k['cities'][-1]); w.click('[data-b="0"]')
     p=sp.run("adb shell run-as com.bilind.admin cat shared_prefs/vault.xml",shell=True,capture_output=True,text=True).stdout; ck('token and PIN not readable on the phone',len(p)>50 and TK not in p and '2580' not in p)
 except BaseException as e: ck('crashed '+repr(e)[:400],False); shot('99_crash')
 c=adb('logcat','-d'); ck('no crash in log','FATAL EXCEPTION' not in c); ck('token not in phone log',TK not in c)

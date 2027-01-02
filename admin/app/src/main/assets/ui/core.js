@@ -8,9 +8,22 @@ const Core = (() => {
   const catsOf = (s, k) => { const f = s[fileOf(k)]; return f.categories || (f.categories = []); };
   const isKurdish = c => !c.id.startsWith('w-');
   const PINNED = ['rudaw', 'k24', 'ava'];
+  const pinnedOf = s => ((s.channels.config || {}).pinned || PINNED);
+
+  /* هەمان پۆلێن ئەسلی یێن Groups.kt */
+  const GROUPS = [['ku', '☀', 'کوردی', '#FF3D5A'], ['badinan', '🏔', 'بادینی', '#12A36B'], ['news', '📰', 'دەنگوباس', '#2F6BFF'], ['ar', '🌙', 'عەرەبی', '#0EA5B7'],
+    ['sport', '⚽', 'وەرزش', '#FF8A00'], ['doc', '🎬', 'دۆکیومێنتاری', '#0D9488'], ['rel', '📖', 'ئایینی و قورئان', '#8B5CF6'], ['kids', '🧒', 'زارۆک', '#E11D74'],
+    ['music', '🎵', 'مۆسیقا و هونەر', '#F59E0B'], ['tr', '🌷', 'تورکی', '#DC2626'], ['fa', '🌹', 'فارسی', '#059669'], ['world', '🌍', 'نووچەیێت جیهانی', '#64748B']]
+    .map(([id, icon, name, color]) => ({ id, icon, name, color }));
+  const AR_SUBS = [['ar_iq', 'عیراقی'], ['ar_gulf', 'خەلیجی'], ['ar_eg', 'میسری'], ['ar_lb', 'لوبنانی']].map(([id, name]) => ({ id, name }));
+  const isCustom = id => id.startsWith('g-');
+  function groupsOf(s) {
+    const c = (s.channels.config || {}).groups || [], out = c.map(g => ({ ...(GROUPS.find(d => d.id === g.id) || {}), ...g }));
+    return clone([...out, ...GROUPS.filter(d => !out.some(g => g.id === d.id))]);
+  }
 
   /* هەمان ڕێزا ئەپێ Bilind TV: Rudaw، K24، AVA، پاشی کوردی، پاشی یێن دی */
-  function display(list) {
+  function display(list, PINNED) {
     const ku = list.filter(isKurdish);
     return [...PINNED.map(i => ku.find(c => c.id === i)).filter(Boolean), ...ku.filter(c => !PINNED.includes(c.id)), ...list.filter(c => !isKurdish(c))];
   }
@@ -25,6 +38,22 @@ const Core = (() => {
   }
 
   function applyOp(s, op) {
+    if (op.k === 'cfg') {
+      const c = s.channels, v = op.value;
+      const cfg = c.config || (c.config = {});
+      if (v === null || v === undefined || (Array.isArray(v) && !v.length)) delete cfg[op.key]; else cfg[op.key] = clone(v);
+      if (!Object.keys(cfg).length) delete c.config;
+      if (op.key === 'groups') {
+        const cats = catsOf(s, 'ch'), gs = v || [];
+        gs.forEach(g => {
+          const cat = cats.find(x => x.id === g.id);
+          if (isCustom(g.id)) { if (cat) cat.name = g.name; else cats.push({ id: g.id, name: g.name }); }
+          else if (cat && g.name !== (GROUPS.find(d => d.id === g.id) || {}).name) cat.name = g.name;
+        });
+        for (let i = cats.length - 1; i >= 0; i--) if (isCustom(cats[i].id) && !gs.some(g => g.id === cats[i].id) && !c.channels.some(x => x.category === cats[i].id)) cats.splice(i, 1);
+      }
+      return true;
+    }
     if (op.k === 'cat+') { const c = catsOf(s, op.in); if (c.some(x => x.id === op.id)) return false; c.push({ id: op.id, name: op.name }); return true; }
     if (op.k === 'cat~') { const c = catsOf(s, op.in).find(x => x.id === op.id); if (!c) return false; c.name = op.name; return true; }
     if (op.k === 'cat-') {
@@ -66,6 +95,7 @@ const Core = (() => {
   function addOp(ops, op) {
     // پتر ژ ئێک دەستکاری ل سەر هەمان تشتی دبنە ئێک
     const last = ops[ops.length - 1];
+    if (op.k === 'cfg') return [...ops.filter(o => !(o.k === 'cfg' && o.key === op.key)), op];
     if (op.k === 'set') {
       const a = ops.findLast ? ops.findLast(o => o.in === op.in && (o.id === op.id || (o.item && o.item.id === op.id)) && (o.k === 'set' || o.k === 'add')) : null;
       if (a && a.k === 'add') { for (const [k, v] of Object.entries(op.patch)) { if (v === null) delete a.item[k]; else a.item[k] = v; } a.label = op.label; return ops; }
@@ -103,6 +133,11 @@ const Core = (() => {
         if (!cats.has(x.category)) e.push('پۆلا نەنیاس: ' + x.name);
       });
     }
+    const g = c.config || {}, day = d => !d || /^\d{4}-\d\d-\d\d$/.test(d);
+    (g.groups || []).forEach(x => { if (!x.id || (!x.name && !GROUPS.some(d => d.id === x.id)) || (x.color && !/^#[0-9a-f]{6}$/i.test(x.color))) e.push('پۆل: ' + (x.name || x.id)); });
+    (g.cities || []).forEach(x => { if (!x.name || !(Math.abs(x.lat) <= 90) || !(Math.abs(x.lon) <= 180)) e.push('باژێر: ' + x.name); });
+    (g.servers || []).forEach(x => { if (!/^https:\/\/\S+$/.test(x)) e.push('سێرڤەر: ' + x); });
+    if (g.message && (!day(g.message.from) || !day(g.message.until))) e.push('ڕێکەفتا پەیامێ');
     (c.promos || []).forEach(x => { if (!x.image) e.push('ڕیکلامەک بێ وێنە'); if (x.until && !/^\d{4}-\d\d-\d\d$/.test(x.until)) e.push('ڕێکەفت: ' + x.title); });
     return e;
   }
@@ -114,8 +149,8 @@ const Core = (() => {
   }
 
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const images = s => [...s.channels.channels.map(c => c.logo), ...(s.channels.promos || []).map(p => p.image), ...s.films.films.map(f => f.poster)]
+  const images = s => [(s.channels.config || {}).logo, ...s.channels.channels.map(c => c.logo), ...(s.channels.promos || []).map(p => p.image), ...s.films.films.map(f => f.poster)]
     .filter(p => p && !/^https?:/.test(p)).map(p => p.replace(/^\/+/, ''));
-  return { clone, apply, addOp, validate, serialize, display, isKurdish, newId, listOf, catsOf, fileOf, same, images, PINNED };
+  return { clone, apply, addOp, validate, serialize, display, isKurdish, newId, listOf, catsOf, fileOf, same, images, PINNED, pinnedOf, GROUPS, AR_SUBS, groupsOf, isCustom };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

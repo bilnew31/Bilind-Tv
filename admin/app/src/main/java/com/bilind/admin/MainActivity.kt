@@ -146,6 +146,20 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface fun resumeBatch() { runOnUiThread { child = true; batch.launch(Intent(this@MainActivity, BatchActivity::class.java)) } }
         @JavascriptInterface fun loadBatch(): String = if (vault.unlocked && batchFile.exists()) runCatching { batchFile.readText() }.getOrDefault("") else ""
         @JavascriptInterface fun clearBatch() { batchFile.delete() }
+        // ---- تاقیکرنا هەمی کەنالان ----
+        private var checking: kotlinx.coroutines.Job? = null
+        @JavascriptInterface fun startCheck(items: String) {
+            checking?.cancel()
+            checking = lifecycleScope.launch {
+                runCatching { Checker.run(this@MainActivity, org.json.JSONArray(items)) { id, err -> call("onCheck", JSONObject().put("id", id).put("err", err)) } }
+                    .onSuccess { call("onCheck", JSONObject().put("done", true)) }
+            }
+        }
+        @JavascriptInterface fun stopCheck() { checking?.cancel() }
+        @JavascriptInterface fun fetch(id: Int, url: String) {
+            lifecycleScope.launch { call("onHttp", withContext(Dispatchers.IO) { Checker.text(url) }.put("id", id)) }
+        }
+
         @JavascriptInterface fun keepOn(on: Boolean) { runOnUiThread { web.keepScreenOn = on } }
 
         @JavascriptInterface fun paste(): String {
